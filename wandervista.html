@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderVista — Tamil Nadu Heritage OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.35s ease-out both; }
+    .card-lift { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .card-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(6, 78, 59, 0.16); }
+    .hero-zoom { transition: transform 6s ease; }
+    .hero-wrap:hover .hero-zoom { transform: scale(1.04); }
+    /* Noticeable Emerald Green + Slate Navy Theme for Light Mode */
+    html.light body { background-color: #0B1220 !important; color: #F1F5F9 !important; }
+    html.light #sidebar { background-color: #0F172A !important; border-color: #1E293B !important; color: #F1F5F9 !important; }
+    html.light #sidebar .sidebar-label { color: #E2E8F0; }
+    html.light #sidebar .text-slate-600 { color: #CBD5E1 !important; }
+    html.light #sidebar .text-slate-500 { color: #94A3B8 !important; }
+    /* Active only: crisp black/dark text on light emerald background (no hover effect) */
+    html.light #sidebar button.bg-emerald-50,
+    html.light #sidebar button.bg-emerald-50 .sidebar-label {
+      background-color: #ECFDF5 !important;
+      color: #000000 !important;
+    }
+    /* Hover on any sidebar button or link: crisp black text & icon so it is clearly visible */
+    html.light #sidebar button:hover,
+    html.light #sidebar a:hover {
+      background-color: #E2E8F0 !important;
+      color: #000000 !important;
+    }
+    html.light #sidebar button:hover .sidebar-label,
+    html.light #sidebar button:hover svg,
+    html.light #sidebar button:hover span,
+    html.light #sidebar a:hover .sidebar-label,
+    html.light #sidebar a:hover svg,
+    html.light #sidebar a:hover span {
+      background-color: transparent !important;
+      color: #000000 !important;
+    }
+    /* Apply the exact same Deep Slate Navy theme to ALL main cards & sections */
+    html.light main section.bg-white,
+    html.light main div.bg-white,
+    html.light main button.bg-white,
+    html.light main form.bg-white,
+    html.light #modal-body,
+    html.light #modal-body .bg-white {
+      background-color: #0F172A !important;
+      border-color: #1E293B !important;
+      color: #F1F5F9 !important;
+    }
+    html.light main section .bg-slate-50,
+    html.light main section .bg-slate-100,
+    html.light #modal-body .bg-slate-50,
+    html.light #modal-body .bg-slate-100 {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+      color: #F1F5F9 !important;
+    }
+    html.light main .text-slate-600,
+    html.light main .text-slate-700,
+    html.light main .text-slate-500,
+    html.light main .text-slate-400,
+    html.light #modal-body .text-slate-600,
+    html.light #modal-body .text-slate-500,
+    html.light #modal-body .text-slate-400 {
+      color: #CBD5E1 !important;
+    }
+    /* Fix ALL dropdowns, inputs & textareas so text is always crisp & readable */
+    html.light select,
+    html.light select option,
+    html.light input[type="text"],
+    html.light input[type="email"],
+    html.light input[type="tel"],
+    html.light input[type="date"],
+    html.light input[type="number"],
+    html.light input[type="password"],
+    html.light textarea {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+      color: #F1F5F9 !important;
+    }
+    html.light main .bg-emerald-50\/70,
+    html.light main .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+    }
+    html.light main .text-emerald-800,
+    html.light main .text-emerald-900,
+    html.light main .text-emerald-700 {
+      color: #6EE7B7 !important;
+    }
+    /* Same crisp black text on light hover across buttons, cards & links */
+    html.light main button:hover,
+    html.light main a:hover,
+    html.light header button:hover,
+    html.light #modal-body button:hover,
+    html.light #modal-body a:hover {
+      background-color: #E2E8F0 !important;
+      color: #000000 !important;
+    }
+    html.light main button:hover *,
+    html.light main a:hover *,
+    html.light header button:hover *,
+    html.light #modal-body button:hover *,
+    html.light #modal-body a:hover * {
+      background-color: transparent !important;
+      color: #000000 !important;
+    }
+    html.light header {
+      background-color: rgba(15, 23, 42, 0.96) !important;
+      border-color: #1E293B !important;
+      color: #F1F5F9 !important;
+    }
+    /* Hide scrollbar visually across all browsers while keeping scrolling enabled */
+    * {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;     /* Firefox */
+    }
+    *::-webkit-scrollbar {
+      display: none;             /* Chrome, Safari, Edge, Opera */
+      width: 0;
+      height: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen">
+  <div class="min-h-screen w-full flex">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-300/80 dark:border-slate-800 flex flex-col justify-between transition-all duration-200 sticky top-0 h-screen">
+      <div class="p-4 space-y-6 overflow-y-auto">
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <div class="text-sm font-extrabold tracking-tight text-emerald-800 dark:text-emerald-400 truncate">WanderVista</div>
+              <div class="text-[10px] text-slate-500 truncate">Tamil Nadu Heritage OS</div>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" title="Collapse Sidebar">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Destinations (Strictly Left-Aligned) -->
+        <div class="space-y-1">
+          <div class="sidebar-label px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Destinations</div>
+          <button data-dest="thiruvannamalai" onclick="selectDest('thiruvannamalai')" class="dest-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <i data-lucide="flame" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Thiruvannamalai</span>
+            </span>
+            <span class="sidebar-label text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">1°</span>
+          </button>
+          <button data-dest="thanjavur" onclick="selectDest('thanjavur')" class="dest-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Thanjavur</span>
+            </span>
+          </button>
+          <button data-dest="trichy" onclick="selectDest('trichy')" class="dest-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Trichy (Srirangam)</span>
+            </span>
+          </button>
+          <button data-dest="kumbakonam" onclick="selectDest('kumbakonam')" class="dest-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">Kumbakonam</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="space-y-1">
+          <div class="sidebar-label px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Quick Actions</div>
+          <button onclick="openNearbyModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition text-left">
+            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Explore Nearby Places</span>
+          </button>
+          <button onclick="openPhotosModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Photos</span>
+          </button>
+          <a href="#hotels" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="hotel" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Top Hotels &amp; Contacts</span>
+          </a>
+          <a href="#reviews" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="message-square-plus" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Visitor Reviews</span>
+          </a>
+          <button onclick="openTravelBookingModal('flight')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition text-left">
+            <i data-lucide="plane-takeoff" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Flights, Bus &amp; Rapido</span>
+          </button>
+          <button onclick="openGuideBookingModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="user-check" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Private Guide Booking</span>
+          </button>
+          <button onclick="openMyBookingsModal()" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+              <span class="sidebar-label truncate">My Bookings</span>
+            </span>
+          </button>
+          <button onclick="openBudgetModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Budget Calculator</span>
+          </button>
+          <button onclick="openChecklistModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">e-Visa &amp; Checklist</span>
+          </button>
+          <button onclick="openSosModal()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition text-left">
+            <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Emergency &amp; SOS</span>
+          </button>
+          <button onclick="printTripSummary()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-left">
+            <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">Print Itinerary</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="sidebar-label p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20">
+          <div class="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            International Concierge
+          </div>
+          <p class="text-[11px] text-emerald-700/80 dark:text-emerald-300/70 mt-0.5">English-speaking guides, e-Visa tips &amp; airport transfers.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- TOPBAR -->
+      <header class="h-16 bg-white/95 dark:bg-slate-900/90 backdrop-blur border-b border-slate-300/80 dark:border-slate-800 px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-20">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> Tamil Nadu Sacred Heritage
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="lang-select" onchange="changeLang(this.value)" class="text-xs font-semibold px-3 py-2 rounded-xl border border-[#E2DAC8] dark:border-slate-700 bg-[#FAF8F3] dark:bg-slate-800">
+            <option value="en">EN — English</option>
+            <option value="fr">FR — Français</option>
+            <option value="de">DE — Deutsch</option>
+            <option value="es">ES — Español</option>
+            <option value="ja">JA — 日本語</option>
+            <option value="ta">TA — தமிழ்</option>
+          </select>
+          <select id="curr-select" onchange="changeCurrency(this.value)" class="text-xs font-semibold px-3 py-2 rounded-xl border border-[#E2DAC8] dark:border-slate-700 bg-[#FAF8F3] dark:bg-slate-800">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+          <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Toggle Dark Mode">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main id="app-content" class="flex-1 w-full p-4 lg:p-6 space-y-8 overflow-x-hidden"></main>
+    </div>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
+    <div id="modal-body" class="w-full max-w-5xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-fade-up"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <script>
+    const FALLBACK_IMG = 'https://placehold.co/800x600/0f2e24/d1fae5?text=Temple+Heritage+View';
+
+    const CURRENCY = {
+      USD: { sym: '$', rate: 1 / 84 },
+      EUR: { sym: '€', rate: 1 / 91 },
+      GBP: { sym: '£', rate: 1 / 106 },
+      INR: { sym: '₹', rate: 1 }
+    };
+
+    const HOTEL_IMG_POOL = [
+      'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80'
+    ];
+
+    const ADMIN_DEFAULT_PHOTOS = [
+      { caption: 'Daytime Aerial View — Arunachaleswarar Temple & Hill', file: 'images/360_F_1942405748_EmuO5YchvUV9W0TQfoHJxjv7CQhKBDkB.jpg' },
+      { caption: 'Karthigai Deepam Festival — Sacred Flame on Arunachala Hill', file: 'images/imgonline-com-ua-Auto-Contrast-N.webp' },
+      { caption: 'Temple Tank Lamps & Twin Gopurams at Dusk', file: 'images/New-Project-29-1.jpg' },
+      { caption: 'Eastern Raja Gopuram Evening View', file: 'images/caption.jpg' },
+      { caption: 'Illuminated Temple Complex — Night Aerial View', file: 'images/Madurai-1.webp' },
+      { caption: 'Full Temple Night Panorama', file: 'images/1750757213_qcDqTnW2fL.webp' },
+      { caption: 'Girivalam (Giripradakshina) 14 km Complete Route Map', file: 'images/Giripradakshina-rout-map-1024x1024.jpg' },
+      { caption: 'Eight Lingams Satellite Map — Thiruvannamalai', file: 'images/giri-blog.webp' },
+      { caption: 'Tiruvannamalai Pournami Pooja & Pilgrimage Guide', file: 'images/tiruvannamalai-pournami-girivalam-guide.webp' },
+      { caption: 'Official Girivalam 14 km Highway Signboard Map', file: 'images/1750761661_pLNHy0DrJN.webp' }
+    ];
+
+    const DESTINATIONS = {
+      thiruvannamalai: {
+        name: 'Thiruvannamalai',
+        templeName: 'Arulmigu Arunachaleswarar (Annamalaiyar) Temple',
+        tagline: 'Sacred Fire Element (Agni Lingam) at the foot of Arunachala Hill',
+        heroImg: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Thiruvannamalai_Annamalaiyar_Temple.jpg',
+        timings: '05:30 AM – 12:30 PM & 03:30 PM – 09:30 PM',
+        guideRateINR: 3500,
+        quickFacts: {
+          era: '9th – 17th Century (Chola & Vijayanagara)',
+          area: '24 Acres (10 Hectares)',
+          tower: '217 ft (66 m) — 11 Tiers',
+          deity: 'Lord Shiva (Agni / Fire Lingam)'
+        },
+        festivals: 'Karthigai Deepam (Nov/Dec — 3M+ pilgrims), Pournami Girivalam (Monthly Full Moon), Panguni Uthiram & Maha Shivaratri.',
+        bestSeason: 'November – February (Cooler evenings ideal for walking)',
+        poojaSchedule: 'Ushatkalam (5:30 AM) • Kalashanti (8:00 AM) • Uchikalam (10:00 AM) • Sayarakshai (5:30 PM) • Arthajamam (9:00 PM)',
+        howToReach: 'Air: Chennai Airport (MAA) ~190 km / Bengaluru (BLR) ~200 km • Rail: Tiruvannamalai (TNM) • Road: Direct AC buses & cabs from Chennai, Bengaluru & Pondicherry.',
+        about: {
+          en: 'Spanning 24 acres at the base of the sacred Arunachala Hill, Arunachaleswarar Temple is one of the largest Shiva temples in the world. Representing the Fire (Agni) element of the Pancha Bhoota Sthalams, its 217-foot Rajagopuram towers over the ancient town. Millions gather for the 14 km barefoot Girivalam circumambulation every full moon (Pournami).',
+          fr: 'Situé au pied de la colline sacrée d’Arunachala, le temple d’Arunachaleswarar est l’un des plus grands temples dédiés à Shiva au monde, symbolisant l’élément Feu (Agni).',
+          de: 'Am Fuße des heiligen Arunachala-Hügels gelegen, gehört der Arunachaleswarar-Tempel zu den größten Shiva-Tempeln der Welt und symbolisiert das Element Feuer (Agni).',
+          es: 'Ubicado al pie de la sagrada colina Arunachala, el Templo Arunachaleswarar es uno de los templos de Shiva más grandes del mundo, representando el elemento Fuego (Agni).',
+          ja: '聖なるアルナーチャラ山の麓に広がるアルナーチャレーシュワラル寺院は、火（アグニ）のエレメントを象徴する世界最大級のシヴァ寺院です。',
+          ta: 'புனித அருணாசல மலையின் அடிவாரத்தில் 24 ஏக்கர் பரப்பளவில் அமைந்துள்ள அருள்மிகு அருணாசலேசுவரர் திருக்கோவில், பஞ்சபூதத் தலங்களில் அக்னி தலமாகப் போற்றப்படுகிறது.'
+        },
+        highlights: ['217 ft Eastern Rajagopuram', '14 km Sacred Girivalam Walk', '1,000-Pillared Mandapam', 'Karthigai Deepam Festival'],
+        itinerary: [
+          { time: '06:00 AM', act: 'Early morning darshan & temple architecture walk' },
+          { time: '10:30 AM', act: 'Sri Ramana Ashramam & Virupaksha Cave meditation' },
+          { time: '04:00 PM', act: 'Sunset excursion to Sathanur Dam (Sathanur Aanai)' },
+          { time: '07:00 PM', act: 'Evening Aarti & peaceful Girivalam stretch' }
+        ],
+        cuisine: ['South Indian Filter Coffee', 'Ghee Roast Dosa', 'Sakkarai Pongal', 'Banana Leaf Meals'],
+        photos: [
+          { caption: 'Eastern Rajagopuram View', url: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Thiruvannamalai_Annamalaiyar_Temple.jpg' },
+          { caption: 'Arunachala Hill & Gopurams', url: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_Panorama.jpg' },
+          { caption: 'Tower Architecture Detail', url: 'https://upload.wikimedia.org/wikipedia/commons/7/7e/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg' },
+          { caption: 'Sacred Arunachala Backdrop', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Arunachala_hill_Tiruvannamalai.jpg/800px-Arunachala_hill_Tiruvannamalai.jpg' }
+        ],
+        hotels: [
+          { name: 'Sparsa Resort Tiruvannamalai', rating: 4.6, priceINR: 6800, phone: '+91 4175 237 444', email: 'reservations@sparsaresorts.com', tags: ['Pool', 'Spa', 'Hill View'] },
+          { name: 'Athena Hotel', rating: 4.5, priceINR: 4900, phone: '+91 4175 238 000', email: 'info@athenahotel.in', tags: ['Boutique', 'Restaurant'] },
+          { name: 'Arunai Anantha Resort', rating: 4.4, priceINR: 5200, phone: '+91 4175 298 111', email: 'stay@arunaianantha.com', tags: ['Garden', 'Yoga'] },
+          { name: 'Hotel Himalayaa', rating: 4.3, priceINR: 3400, phone: '+91 4175 250 123', email: 'bookings@hotelhimalayaa.com', tags: ['AC', 'Near Temple'] },
+          { name: 'Ramakrishna Hotel', rating: 4.2, priceINR: 2800, phone: '+91 4175 224 555', email: 'desk@ramakrishnatvm.com', tags: ['Veg Dining', 'Wi-Fi'] },
+          { name: 'Hotel Ashreya', rating: 4.2, priceINR: 3200, phone: '+91 4175 236 888', email: 'stay@hotelashreya.in', tags: ['Family', 'Parking'] },
+          { name: 'The Banian Residency', rating: 4.1, priceINR: 2600, phone: '+91 4175 229 333', email: 'hello@banianresidency.com', tags: ['Clean', 'Wi-Fi'] },
+          { name: 'Hotel Arpanaa', rating: 4.1, priceINR: 2900, phone: '+91 4175 235 444', email: 'info@hotelarpanaa.com', tags: ['Central', '24h Desk'] },
+          { name: 'Sree Kamatchi Residency', rating: 4.0, priceINR: 2200, phone: '+91 4175 227 999', email: 'kamatchi@tvmstay.in', tags: ['Budget', 'Walkable'] },
+          { name: 'Aishwarya Residency', rating: 4.0, priceINR: 2100, phone: '+91 4175 221 777', email: 'stay@aishwaryatvm.com', tags: ['Temple View', 'AC'] }
+        ],
+        nearby: [
+          {
+            name: 'Sathanur Dam (Sathanur Aanai)',
+            distance: '35 km',
+            drive: '1 hr drive from Thiruvannamalai',
+            timings: '06:30 AM – 06:00 PM',
+            fee: '₹20 – ₹50 per person',
+            bestTime: 'Early Morning / Sunset (Oct – Mar)',
+            duration: '2 – 3 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sathanur_Dam.jpg/800px-Sathanur_Dam.jpg',
+            desc: 'Scenic dam built across the Thenpennai River surrounded by lush parks, filming spots, and a crocodile farm.',
+            history: 'Constructed in 1958 across the Thenpennai River among the Chennakesava Hills, Sathanur Dam is one of the largest irrigation reservoirs in Tamil Nadu.',
+            highlights: ['Panoramic reservoir bridge walk', 'Large manicured botanical gardens', 'Freshwater crocodile farm', 'Peaceful sunset viewpoints'],
+            reach: 'Hire a private AC cab (approx. 1 hr) from Thiruvannamalai town or take a local bus towards Chengam/Sathanur.',
+            tips: 'Carry water, sunscreen, and a hat. Light snacks are available near the park gate.'
+          },
+          {
+            name: 'Javvathu Hills (Javadhu Malai)',
+            distance: '72 km',
+            drive: '2 hrs drive from Thiruvannamalai',
+            timings: 'Open 24 hrs (Daytime travel advised)',
+            fee: 'Free entry',
+            bestTime: 'Nov – Feb (Cool misty weather)',
+            duration: 'Half to Full Day',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Arunachala_hill_Tiruvannamalai.jpg/800px-Arunachala_hill_Tiruvannamalai.jpg',
+            desc: 'Cool Eastern Ghats hill range with waterfalls, tribal villages, Beemanmadavu Falls, and Kavalur Observatory.',
+            history: 'One of the largest hill ranges in the Eastern Ghats, home to indigenous Malayali tribal communities and pristine sandalwood forests.',
+            highlights: ['Beemanmadavu Waterfalls', 'Vainu Bappu Astronomical Observatory (Kavalur)', 'Jamunamarathur eco-tourism viewpoints'],
+            reach: 'Best reached by private SUV/car from Thiruvannamalai via Polur.',
+            tips: 'Fuel up before climbing the ghat road; mobile signal is patchy in deep forest stretches.'
+          },
+          {
+            name: 'Parvathamalai',
+            distance: '28 km',
+            drive: '50 min drive from Thiruvannamalai',
+            timings: '05:00 AM – 04:00 PM (Trek start)',
+            fee: 'Free entry',
+            bestTime: 'Early Morning (6 AM climb)',
+            duration: '5 – 6 hours (round trip trek)',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Arunachala_hill_Tiruvannamalai.jpg/800px-Arunachala_hill_Tiruvannamalai.jpg',
+            desc: 'Famous trekking peak (4,560 ft) featuring a hilltop Shiva temple and dramatic iron-ladder climbs with panoramic views.',
+            history: 'Revered as a mystical Siddhar peak, the ancient Mallikarjunaswamy shrine sits on a narrow rock ledge overlooking endless plains.',
+            highlights: ['Iron-ladder cliff ascent', '360° sunrise panorama', 'Ancient hilltop Shiva temple'],
+            reach: 'Drive to Thenmathimangalam or Kadaladi base village, where the trail begins.',
+            tips: 'Wear sturdy hiking shoes, carry at least 2L of water, and avoid trekking during heavy rain.'
+          },
+          {
+            name: 'Sri Ramana Ashramam',
+            distance: '2 km',
+            drive: '10 min drive from Thiruvannamalai',
+            timings: '05:30 AM – 09:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning / Dusk',
+            duration: '1.5 – 2 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Thiruvannamalai_Annamalaiyar_Temple.jpg',
+            desc: 'Peaceful spiritual retreat at the base of Arunachala Hill, dedicated to the revered sage Sri Ramana Maharshi.',
+            history: 'Established around the shrine of Bhagavan Sri Ramana Maharshi (1879–1950), attracting seekers and international visitors from around the globe.',
+            highlights: ['Old Meditation Hall', 'Hike up to Virupaksha Cave & Skandashram', 'Vast spiritual library & bookstall'],
+            reach: 'Quick auto-rickshaw ride (5–10 mins) from the main temple.',
+            tips: 'Maintain complete silence inside the meditation halls; modest dress is required.'
+          },
+          {
+            name: 'Gingee Fort (Senji Kottai)',
+            distance: '38 km',
+            drive: '1 hr drive from Thiruvannamalai',
+            timings: '09:00 AM – 05:00 PM',
+            fee: '₹25 (Indians) / ₹300 (Foreigners)',
+            bestTime: 'Morning (before noon heat)',
+            duration: '3 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_Panorama.jpg',
+            desc: 'Dramatic Chola-era hill fortress spanning three rocky peaks, nicknamed the "Troy of the East".',
+            history: 'Fortified by the Cholas, Vijayanagara kings, Marathas, and French, Gingee Fort is an ASI-protected monument of immense strategic scale.',
+            highlights: ['Rajagiri Citadel climb', 'Kalyana Mahal stepped tower', 'Royal granaries & stone cannons'],
+            reach: '1-hour drive east along the Thiruvannamalai–Tindivanam highway.',
+            tips: 'Start early to beat the heat; carry drinking water as there are no stalls on top of the fort.'
+          },
+          {
+            name: 'Chengam (Sri Rishabapureeswarar Temple)',
+            distance: '33 km',
+            drive: '45 min drive from Thiruvannamalai',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning / Evening',
+            duration: '1.5 – 2 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/7/7e/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg',
+            desc: 'Historic town west of Thiruvannamalai along the Thenpennai corridor, famous for its ancient Chola-era Shiva temple and gateway to Sathanur Dam.',
+            history: 'Chengam (also known as Senkamma) holds deep Chola and Pandya historical inscriptions and serves as a major pilgrimage and agricultural hub in the district.',
+            highlights: ['Ancient Sri Rishabapureeswarar Temple', 'Gateway to Sathanur Dam & Jawadhu foothills', 'Traditional Tamil town markets'],
+            reach: '45-minute drive west from Thiruvannamalai along NH 77 (Krishnagiri highway).',
+            tips: 'Easily combined with Sathanur Dam on a single trip.'
+          },
+          {
+            name: 'Seshadri Swamigal Ashram',
+            distance: '2.5 km',
+            drive: '10 min drive from Arunachaleswarar Temple',
+            timings: '05:30 AM – 12:30 PM & 03:30 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning / Evening',
+            duration: '1 – 1.5 hours',
+            mapQuery: 'Seshadri Swamigal Ashram, Tiruvannamalai, Tamil Nadu',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Thiruvannamalai_Annamalaiyar_Temple.jpg',
+            desc: 'Peaceful spiritual ashram dedicated to the revered saint Sri Seshadri Swamigal, known for its serene meditation hall, lush gardens, and proximity to Sri Ramana Ashramam.',
+            history: 'Sri Seshadri Swamigal (1870–1929) was a contemporary of Sri Ramana Maharshi who spent nearly 40 years in Thiruvannamalai guiding seekers and devotees.',
+            highlights: ['Sacred Samadhi & Meditation Hall', 'Calm shaded courtyard & gardens', 'Walkable from Sri Ramana Ashramam'],
+            reach: 'Located on the Girivalam road (Chengam Road), just 10 minutes by auto from the main temple.',
+            tips: 'Ideal stop to combine with Sri Ramana Ashramam during your Girivalam walk.'
+          },
+          {
+            name: 'Padavedu Renugambal Temple',
+            distance: '48 km',
+            drive: '1 hr 15 min drive from Thiruvannamalai',
+            timings: '05:30 AM – 09:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_Panorama.jpg',
+            desc: 'Ancient Shakti Peetham set amidst lush hills and valleys, revered as the sacred abode of Goddess Renugambal.',
+            history: 'Historically associated with the Sambuvarayar dynasty, Padavedu is dotted with ancient ruins, step-tanks, and scenic hill backdrops.',
+            highlights: ['Sacred Renugambal Amman shrine', 'Lush green valley scenery', 'Historic Sambuvarayar ruins nearby'],
+            reach: 'Drive north from Thiruvannamalai via Polur.',
+            tips: 'Carry water and light snacks; weekends and Aadi month are very busy.'
+          },
+          {
+            name: 'Virupaksha Cave & Skandashram',
+            distance: '3 km',
+            drive: '15 min walk from Sri Ramana Ashramam',
+            timings: '08:00 AM – 04:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning',
+            duration: '2 hours (round trip)',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Arunachala_hill_Tiruvannamalai.jpg/800px-Arunachala_hill_Tiruvannamalai.jpg',
+            desc: 'Serene hillside cave on Arunachala Hill where Sri Ramana Maharshi meditated for 17 years, offering sweeping town and temple views.',
+            history: 'Shaped like the sacred syllable Om, this quiet rock cave has welcomed saints and seekers for centuries.',
+            highlights: ['Om-shaped meditation cave', 'Panoramic view of Annamalaiyar Temple', 'Peaceful shaded hill trail'],
+            reach: 'Stone-stepped footpath starting directly behind Sri Ramana Ashramam.',
+            tips: 'Wear comfortable footwear and start early before the midday sun.'
+          },
+          {
+            name: 'Kovilur & Thennangur Panduranga Temple',
+            distance: '65 km',
+            drive: '1.5 hrs drive from Thiruvannamalai',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning / Evening',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Thiruvannamalai_Annamalaiyar_Temple.jpg',
+            desc: 'Beautiful marble-and-granite temple near Vandavasi inspired by Puri Jagannath architecture, known for devotional bhajans and peace.',
+            history: 'Built with serene modern-traditional craftsmanship dedicated to Lord Panduranga and Goddess Rakumai.',
+            highlights: ['Unique white dome architecture', 'Soulful evening bhajans', 'Spotless peaceful courtyard'],
+            reach: '1.5-hour drive northeast of Thiruvannamalai via Cheyyar / Vandavasi road.',
+            tips: 'Great peaceful stop on the drive between Thiruvannamalai and Chennai.'
+          }
+        ]
+      },
+      thanjavur: {
+        name: 'Thanjavur',
+        templeName: 'Brihadeeswarar (Peruvudaiyar) Temple',
+        tagline: 'UNESCO World Heritage Chola Architectural Masterpiece',
+        heroImg: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+        timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+        guideRateINR: 3500,
+        quickFacts: {
+          era: '1010 CE (Raja Raja Chola I)',
+          area: '40 Acres (UNESCO Site)',
+          tower: '216 ft (66 m) Granite Vimana',
+          deity: 'Lord Shiva (Brihadeeswarar)'
+        },
+        festivals: 'Maha Shivaratri, Sadhaya Vizha (Raja Raja Chola Birth Anniversary), Aippasi Annabhishekam & Natyanjali Dance Festival.',
+        bestSeason: 'October – March',
+        poojaSchedule: 'Thiruvanandal (6:00 AM) • Kalashanti (9:00 AM) • Uchikalam (12:00 PM) • Sayarakshai (6:00 PM) • Arthajamam (8:30 PM)',
+        howToReach: 'Air: Trichy Airport (TRZ) ~55 km • Rail: Thanjavur Junction (TJ) • Road: Well connected by NH highways from Chennai, Madurai & Trichy.',
+        about: {
+          en: 'Built by Emperor Raja Raja Chola I in 1010 CE, the Brihadeeswarar Temple is crowned by an 80-ton granite cupola atop a 216-foot vimana. It is celebrated for its shadow-free architecture, towering Nandi statue, and vibrant Chola frescoes.',
+          fr: 'Construit en 1010 par l’empereur Raja Raja Chola Ier, ce temple classé à l’UNESCO est un chef-d’œuvre de l’architecture dravidienne.',
+          de: 'Der im Jahr 1010 n. Chr. von Raja Raja Chola I. erbaute Brihadeeswarar-Tempel ist ein UNESCO-Weltkulturerbe.',
+          es: 'Construido en el año 1010 d.C., el Templo Brihadeeswarar es Patrimonio de la Humanidad por la UNESCO.',
+          ja: '1010年にチョーラ朝のラージャラージャ1世によって建てられた世界遺産の寺院です。',
+          ta: 'கி.பி. 1010-ஆம் ஆண்டு மாமன்னர் ராஜராஜ சோழனால் கட்டப்பட்ட தஞ்சை பெரிய கோவில், உலகப் பாரம்பரியச் சின்னமாகத் திகழ்கிறது.'
+        },
+        highlights: ['216 ft Granite Vimana', 'UNESCO Heritage Site', 'Thanjavur Maratha Palace', 'Bronze Casting Art'],
+        itinerary: [
+          { time: '07:00 AM', act: 'Golden-hour visit to Brihadeeswarar Temple' },
+          { time: '11:00 AM', act: 'Thanjavur Maratha Palace & Art Gallery' },
+          { time: '03:30 PM', act: 'Excursion to Darasuram Airavatesvara Temple' }
+        ],
+        cuisine: ['Thanjavur Degree Coffee', 'Kumbakonam Kadappa', 'Banana Leaf Sadhya'],
+        photos: [
+          { caption: 'Main Vimana at Golden Hour', url: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG' },
+          { caption: 'Temple Courtyard View', url: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg' }
+        ],
+        hotels: [
+          { name: 'Svatma — Heritage Boutique Hotel', rating: 4.8, priceINR: 9500, phone: '+91 4362 273 222', email: 'reservations@svatma.in', tags: ['Luxury', 'Spa', 'Heritage'] },
+          { name: 'Sangam Hotel Thanjavur', rating: 4.4, priceINR: 5400, phone: '+91 4362 239 451', email: 'thanjavur@sangamhotels.com', tags: ['Pool', 'Bar'] },
+          { name: 'Ideal River View Resort', rating: 4.3, priceINR: 4800, phone: '+91 4362 250 533', email: 'stay@idealresorts.com', tags: ['Riverfront', 'Garden'] },
+          { name: 'Gnanam Hotel', rating: 4.2, priceINR: 3100, phone: '+91 4362 278 501', email: 'info@gnanamhotel.com', tags: ['Central', 'Veg'] },
+          { name: 'Great Trails Riverview by GRT', rating: 4.6, priceINR: 7200, phone: '+91 4362 250 533', email: 'reservations@grthotels.com', tags: ['Resort', 'Pool', 'River View'] },
+          { name: 'Hotel Parisutham', rating: 4.3, priceINR: 4500, phone: '+91 4362 231 801', email: 'stay@hotelparisutham.com', tags: ['Pool', 'Family', 'Wi-Fi'] },
+          { name: 'Quality Inn VIHA', rating: 4.4, priceINR: 5200, phone: '+91 4362 272 222', email: 'info@qualityinnviha.com', tags: ['Boutique', 'Dining'] },
+          { name: 'Hotel Oriental Towers', rating: 4.2, priceINR: 3900, phone: '+91 4362 230 724', email: 'bookings@orientaltowers.in', tags: ['Central', 'Restaurant'] },
+          { name: 'PL.A. Residency Thanjavur', rating: 4.1, priceINR: 2800, phone: '+91 4362 274 700', email: 'desk@plaresidency.com', tags: ['Near Junction', 'AC'] },
+          { name: 'Hotel Victoriyah', rating: 4.0, priceINR: 2500, phone: '+91 4362 230 095', email: 'stay@hotelvictoriyah.com', tags: ['Budget', 'Parking'] }
+        ],
+        nearby: [
+          {
+            name: 'Gangaikonda Cholapuram',
+            distance: '70 km',
+            drive: '1.5 hrs drive from Thanjavur',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning / Late Afternoon',
+            duration: '2 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'UNESCO Chola temple built by Rajendra Chola I featuring graceful curved tower architecture.',
+            history: 'Built in 1035 CE to commemorate Rajendra Chola I’s victorious march to the Ganges river.',
+            highlights: ['Graceful curved 180 ft vimana', 'Intricate Chola stone sculptures', 'Peaceful UNESCO courtyard'],
+            reach: '1.5-hour drive northeast of Thanjavur.',
+            tips: 'Combine with Darasuram on the same day trip.'
+          },
+          {
+            name: 'Thanjavur Maratha Palace & Art Gallery',
+            distance: '2 km',
+            drive: '10 min drive from Brihadeeswarar Temple',
+            timings: '09:00 AM – 06:00 PM',
+            fee: '₹50 per person',
+            bestTime: 'Morning',
+            duration: '2 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'Historic royal complex housing the Darbar Hall, Bell Tower, and world-famous Chola bronze gallery.',
+            history: 'Originally built by the Nayaks in the 16th century and later expanded by the Maratha rulers of Thanjavur.',
+            highlights: ['Royal Darbar Hall', 'Chola Bronze Art Gallery', 'Arsenal & Bell Tower views'],
+            reach: '10-minute auto ride from Thanjavur Old Bus Stand.',
+            tips: 'Photography ticket is charged separately inside the Art Gallery.'
+          },
+          {
+            name: 'Saraswathi Mahal Library',
+            distance: '2.2 km',
+            drive: '10 min drive from Temple',
+            timings: '10:00 AM – 01:00 PM & 01:30 PM – 05:30 PM',
+            fee: 'Free entry (Museum ₹20)',
+            bestTime: 'Late Morning',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'One of the oldest libraries in Asia holding rare palm-leaf manuscripts in Tamil, Sanskrit, and Marathi.',
+            history: 'Developed under the Nayak and Maratha kings, especially Raja Serfoji II.',
+            highlights: ['Rare palm-leaf manuscripts', 'Ancient medical & astronomy texts', 'Historic map collection'],
+            reach: 'Located inside the Thanjavur Maratha Palace complex.',
+            tips: 'Closed on Wednesdays and public holidays.'
+          },
+          {
+            name: 'Airavatesvara Temple (Darasuram)',
+            distance: '38 km',
+            drive: '55 min drive from Thanjavur',
+            timings: '06:00 AM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Golden Hour (4:30 PM)',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'UNESCO Great Living Chola Temple famous for its horse-drawn chariot mandapam and musical steps.',
+            history: 'Built by Rajaraja Chola II in the 12th century CE showcasing exquisite miniature carvings.',
+            highlights: ['Musical stone steps', 'Chariot-shaped front hall', 'Intricate pillar carvings'],
+            reach: 'On the Thanjavur–Kumbakonam highway near Darasuram.',
+            tips: 'Ask a local guide to point out the hidden optical illusion carvings.'
+          },
+          {
+            name: 'Thiruvaiyaru (Panchanatheeswarar Temple)',
+            distance: '13 km',
+            drive: '25 min drive from Thanjavur',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Serene riverside town known as the birthplace of Carnatic music icon Saint Thyagaraja.',
+            history: 'Ancient Chola shrine along the banks of the five rivers including the Kaveri.',
+            highlights: ['Saint Thyagaraja Samadhi', 'Acoustic echo mandapam', 'Peaceful Kaveri riverbank'],
+            reach: '25-minute bus or cab ride north of Thanjavur.',
+            tips: 'Visit in January to witness the famous Thyagaraja Aradhana music festival.'
+          },
+          {
+            name: 'Swamimalai Murugan Temple',
+            distance: '32 km',
+            drive: '45 min drive from Thanjavur',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'One of the six sacred abodes (Arupadaiveedu) of Lord Murugan, surrounded by traditional bronze-casting artisans.',
+            history: 'Famous hillock temple where Lord Murugan explained the meaning of Om (Pranava) to Lord Shiva.',
+            highlights: ['60 sacred stone steps', 'Lost-wax Chola bronze workshops', 'Panoramic delta view'],
+            reach: 'Short detour off the Thanjavur–Kumbakonam road.',
+            tips: 'Stop by a certified bronze workshop to watch artisans sculpt statues by hand.'
+          },
+          {
+            name: 'Punnainallur Mariamman Temple',
+            distance: '8 km',
+            drive: '20 min drive from Thanjavur',
+            timings: '05:30 AM – 09:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning / Evening',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Revered 17th-century temple dedicated to Goddess Mariamman with a deity formed from sacred anthill clay.',
+            history: 'Built by the Maratha king Venkoji Maharaj after receiving a divine dream.',
+            highlights: ['Vibrant Tamil shrine architecture', 'Healing faith traditions', 'Peaceful village atmosphere'],
+            reach: '20-minute auto or bus ride east of Thanjavur.',
+            tips: 'Weekdays are much quieter than busy Tuesdays and Fridays.'
+          },
+          {
+            name: 'Alangudi Guru Bhagavan Temple',
+            distance: '52 km',
+            drive: '1 hr 15 min drive from Thanjavur',
+            timings: '06:00 AM – 01:00 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'Prominent Navagraha shrine dedicated to Jupiter (Guru), drawing pilgrims from across South India.',
+            history: 'One of the 275 Paadal Petra Sthalams praised in ancient Tamil Tevaram hymns.',
+            highlights: ['Sacred Navagraha Guru shrine', 'Traditional temple tank', 'Historic stone inscriptions'],
+            reach: 'Accessible by private cab via Needamangalam.',
+            tips: 'Thursdays are the most crowded due to special Guru poojas.'
+          },
+          {
+            name: 'Manora Fort',
+            distance: '65 km',
+            drive: '1.5 hrs drive from Thanjavur',
+            timings: '09:00 AM – 05:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Late Afternoon (Sunset)',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Unique eight-storey hexagonal coastal tower overlooking the calm waters of the Bay of Bengal.',
+            history: 'Built by Maratha ruler Serfoji II in 1814 to celebrate the British victory over Napoleon.',
+            highlights: ['8-storey hexagonal minaret', 'Scenic Bay of Bengal coastline', 'Peaceful coastal park'],
+            reach: 'Drive south from Thanjavur via Pattukkottai.',
+            tips: 'Great offbeat photo spot with almost zero tourist crowds.'
+          },
+          {
+            name: 'Kallanai Dam (Grand Anicut)',
+            distance: '38 km',
+            drive: '50 min drive from Thanjavur',
+            timings: '06:00 AM – 06:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Sunset (4:30 – 6:00 PM)',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+            desc: '2,000-year-old ancient stone dam across the Kaveri river still actively irrigating the delta.',
+            history: 'Constructed by Chola king Karikala Chola in the 2nd century CE — one of the oldest working dams in the world.',
+            highlights: ['Ancient Chola hydraulic engineering', 'Kaveri river breeze', 'Shaded park & viewpoints'],
+            reach: 'Easy 50-minute drive on the Thanjavur–Trichy river road.',
+            tips: 'Ideal stop when traveling between Thanjavur and Trichy.'
+          }
+        ]
+      },
+      trichy: {
+        name: 'Trichy (Srirangam)',
+        templeName: 'Srirangam Ranganathaswamy Temple',
+        tagline: 'World’s Largest Functioning Hindu Temple Complex',
+        heroImg: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+        timings: '06:00 AM – 09:00 PM',
+        guideRateINR: 3200,
+        quickFacts: {
+          era: '1st – 17th Century CE',
+          area: '156 Acres (Largest Functioning Temple)',
+          tower: '236 ft (72 m) Rajagopuram',
+          deity: 'Lord Vishnu (Ranganatha)'
+        },
+        festivals: 'Vaikunta Ekadasi (Dec/Jan — 21-day festival), Panguni Brahmotsavam, Chithirai Car Festival & Float Festival.',
+        bestSeason: 'October – March',
+        poojaSchedule: 'Vishwaroopa Darshan (6:00 AM) • Morning Pooja (7:30 AM) • Uchikalam (12:00 PM) • Evening Aarti (6:30 PM)',
+        howToReach: 'Air: Trichy Intl Airport (TRZ) ~12 km • Rail: Srirangam (SRGM) / Trichy Jn (TPJ) • Road: Direct highways from Chennai & Madurai.',
+        about: {
+          en: 'Spread across 156 acres on a Kaveri river island, Sri Ranganathaswamy Temple boasts 21 colorful gopurams including the towering 236-foot Rajagopuram, making it the largest functioning Hindu temple complex in the world.',
+          fr: 'S’étendant sur 156 acres sur une île de la rivière Kaveri, le temple de Srirangam est le plus grand complexe de temples hindous en activité au monde.',
+          de: 'Der Srirangam-Tempel erstreckt sich über 156 Hektar und ist der größte aktive Hindu-Tempelkomplex der Welt.',
+          es: 'Con 156 acres, el templo de Srirangam es el complejo de templos hindúes en funcionamiento más grande del mundo.',
+          ja: '156エーカーの広さを誇る世界最大の現役ヒンドゥー教寺院群です。',
+          ta: 'காவிரி ஆற்றின் நடுவே 156 ஏக்கர் பரப்பளவில் அமைந்துள்ள ஸ்ரீரங்கம் ரங்கநாதசுவாமி கோவில் உலகின் மிகப்பெரிய செயல்படும் இந்து கோவில் வளாகமாகும்.'
+        },
+        highlights: ['236 ft Rajagopuram', '21 Ornate Gopurams', 'Sesharaya Mandapam Carvings', 'Rockfort Viewpoint'],
+        itinerary: [
+          { time: '06:30 AM', act: 'Srirangam temple corridors & rooftop view' },
+          { time: '11:00 AM', act: 'Kallanai Dam (Grand Anicut) excursion' },
+          { time: '04:30 PM', act: 'Climb Rockfort Ucchi Pillayar for sunset' }
+        ],
+        cuisine: ['Trichy Puliyodarai', 'Kaveri Filter Coffee', 'Thayir Vadai'],
+        photos: [
+          { caption: 'Aerial View of Srirangam', url: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg' },
+          { caption: 'Magnificent Stone Pillars', url: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Magnificent_stone_pillars_of_the_Srirangam_temple%2C_South_India.jpg' }
+        ],
+        hotels: [
+          { name: 'Courtyard by Marriott Trichy', rating: 4.7, priceINR: 7800, phone: '+91 431 407 7000', email: 'reservations@marriotttrichy.com', tags: ['5-Star', 'Pool'] },
+          { name: 'Sangam Hotel Trichy', rating: 4.4, priceINR: 5100, phone: '+91 431 241 4700', email: 'trichy@sangamhotels.com', tags: ['Pool', 'Spa'] },
+          { name: 'SRM Hotel Trichy', rating: 4.2, priceINR: 4300, phone: '+91 431 242 1200', email: 'stay@srmhotels.com', tags: ['Airport Close', 'Lawn'] },
+          { name: 'Grand Gardenia Trichy', rating: 4.5, priceINR: 5600, phone: '+91 431 404 5000', email: 'info@grandgardenia.in', tags: ['Luxury', 'Dining', 'Wi-Fi'] },
+          { name: 'Red Fox Hotel Trichy', rating: 4.3, priceINR: 3800, phone: '+91 431 424 1111', email: 'stay@redfoxtrichy.com', tags: ['Modern', 'Gym', 'Central'] },
+          { name: 'Hotel Vijayarani', rating: 4.2, priceINR: 3400, phone: '+91 431 246 7777', email: 'bookings@hotelvijayarani.com', tags: ['Near Temple', 'Family'] },
+          { name: 'Breeze Residency', rating: 4.3, priceINR: 4100, phone: '+91 431 241 4414', email: 'info@breezeresidency.com', tags: ['Pool', 'Restaurant'] },
+          { name: 'PL.A. Rathna Residency', rating: 4.1, priceINR: 2900, phone: '+91 431 246 1122', email: 'desk@plarathna.com', tags: ['Junction', 'AC'] },
+          { name: 'Femina Hotel Trichy', rating: 4.0, priceINR: 2700, phone: '+91 431 241 4501', email: 'stay@feminahotel.in', tags: ['Shopping', 'Dining'] },
+          { name: 'Hotel Mayas Trichy', rating: 4.0, priceINR: 2400, phone: '+91 431 246 2121', email: 'hello@hotelmayas.com', tags: ['Budget', '24h Desk'] }
+        ],
+        nearby: [
+          {
+            name: 'Kallanai Dam (Grand Anicut)',
+            distance: '18 km',
+            drive: '35 min drive from Trichy',
+            timings: '06:00 AM – 06:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Late Afternoon',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+            desc: 'One of the oldest water-diversion structures in the world still in use, built by Karikala Chola ~2,000 years ago.',
+            history: 'Constructed across the Kaveri river in the 2nd century CE by the Chola dynasty.',
+            highlights: ['2,000-year-old engineering marvel', 'Kaveri river breeze & park', 'Karikala Chola memorial'],
+            reach: 'Short 35-minute cab ride from Trichy.',
+            tips: 'Ideal stop on the way to Thanjavur.'
+          },
+          {
+            name: 'Rockfort Ucchi Pillayar Temple',
+            distance: '4 km',
+            drive: '15 min drive from Srirangam',
+            timings: '06:00 AM – 08:00 PM',
+            fee: '₹3 (Footwear deposit)',
+            bestTime: 'Sunrise / Sunset',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Magnificent_stone_pillars_of_the_Srirangam_temple%2C_South_India.jpg',
+            desc: 'Dramatic 273-foot ancient rock fortress topped by a Ganesha temple with 360° views of Trichy and Srirangam.',
+            history: 'Standing atop rock estimated at over a billion years old, fortified by the Nayaks and Cholas.',
+            highlights: ['417 rock-cut steps climb', 'Thayumanaswamy rock-cut shrine', 'Panoramic city sunset view'],
+            reach: '15-minute auto ride from Srirangam across the Kaveri bridge.',
+            tips: 'Carry water and socks if climbing in the afternoon heat.'
+          },
+          {
+            name: 'Jambukeswarar Temple (Thiruvanaikaval)',
+            distance: '2 km',
+            drive: '8 min drive from Srirangam',
+            timings: '05:30 AM – 01:00 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+            desc: 'Pancha Bhoota Sthalam representing the Water (Neer) element, featuring an underground spring inside the sanctum.',
+            history: 'Built by Chola king Kocengannan around 1,800 years ago near the banks of the Kaveri.',
+            highlights: ['Underground water lingam', '5 concentric courtyard walls', 'Peaceful stone corridors'],
+            reach: 'Very close to Srirangam — 5 to 8 minutes by auto.',
+            tips: 'Combine with Srirangam Temple on the same morning.'
+          },
+          {
+            name: 'Samayapuram Mariamman Temple',
+            distance: '12 km',
+            drive: '25 min drive from Srirangam',
+            timings: '05:30 AM – 09:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Magnificent_stone_pillars_of_the_Srirangam_temple%2C_South_India.jpg',
+            desc: 'One of the most visited and vibrant Shakti temples in Tamil Nadu, dedicated to Goddess Mariamman.',
+            history: 'Originally consecrated by the Vijayanagara rulers with a deity made from sacred clay and herbs.',
+            highlights: ['Golden temple vimana', 'Massive pilgrim gatherings', 'Traditional Tamil festival culture'],
+            reach: '25-minute drive north on the Trichy–Chennai highway (NH 38).',
+            tips: 'Use the special entry lane during peak weekends if short on time.'
+          },
+          {
+            name: 'Mukkombu (Upper Anaicut)',
+            distance: '18 km',
+            drive: '35 min drive from Trichy',
+            timings: '08:00 AM – 06:30 PM',
+            fee: '₹20 per person',
+            bestTime: 'Late Afternoon (4 PM)',
+            duration: '2 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+            desc: 'Scenic picnic island where the Kaveri splits into the Kollidam river, lined with lush parks and bridges.',
+            history: 'Built in the 19th century inspired by the ancient Chola Kallanai dam design.',
+            highlights: ['River island viewpoints', 'Family amusement & green park', 'Cool evening breeze'],
+            reach: '35-minute drive west of Trichy along the Kaveri bank.',
+            tips: 'Pleasant spot to unwind after temple visits.'
+          },
+          {
+            name: 'St. Lourdes Church (Our Lady of Lourdes)',
+            distance: '4 km',
+            drive: '15 min drive from Srirangam',
+            timings: '06:00 AM – 08:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Evening (Illuminated)',
+            duration: '45 mins',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Magnificent_stone_pillars_of_the_Srirangam_temple%2C_South_India.jpg',
+            desc: 'Stunning Neo-Gothic 19th-century church modeled after the Basilica of Lourdes in France.',
+            history: 'Constructed in 1895 beside the Teppakulam tank, blending European Gothic spires with Tamil heritage.',
+            highlights: ['220 ft twin Gothic spires', 'Stained glass artwork', 'Night-time illumination'],
+            reach: 'Located right beside the Rockfort Temple.',
+            tips: 'Visit right after coming down from Rockfort at dusk.'
+          },
+          {
+            name: 'Viralimalai Murugan Temple',
+            distance: '30 km',
+            drive: '45 min drive from Trichy',
+            timings: '06:00 AM – 01:00 PM & 04:00 PM – 08:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning / Sunset',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+            desc: 'Hilltop temple famous for its surrounding peacock sanctuary and serene countryside views.',
+            history: 'Revered by saint-poet Arunagirinathar who composed sacred Tiruppugazh hymns here.',
+            highlights: ['207 steps hill climb', 'Wild peacocks in the hills', 'Countryside sunset views'],
+            reach: '45-minute drive southwest of Trichy on the Madurai highway.',
+            tips: 'Early mornings offer the best chance to spot peacocks.'
+          },
+          {
+            name: 'Puliyancholai Falls',
+            distance: '72 km',
+            drive: '1.5 hrs drive from Trichy',
+            timings: '06:00 AM – 05:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Oct – Feb (Post-monsoon)',
+            duration: '3 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Magnificent_stone_pillars_of_the_Srirangam_temple%2C_South_India.jpg',
+            desc: 'Cool forest stream and gentle waterfalls at the foothills of the Kolli Hills surrounded by tamarind groves.',
+            history: 'Named after the lush tamarind (puli) forest canopy shading the mountain springs.',
+            highlights: ['Crystal-clear stream bathing', 'Lush Kolli Hills backdrop', 'Nature picnic trails'],
+            reach: '1.5-hour drive northwest of Trichy via Thuraiyur.',
+            tips: 'Wear non-slip sandals for wet river stones.'
+          },
+          {
+            name: 'Butterfly Park (Melur / Srirangam)',
+            distance: '10 km',
+            drive: '20 min drive from Srirangam',
+            timings: '09:00 AM – 06:00 PM',
+            fee: '₹20 per person',
+            bestTime: 'Morning (9:30 AM)',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Aerial_view_of_Sri_Ranga_temple_near_Tiruchirapalli_2.jpg',
+            desc: 'Asia’s largest tropical butterfly conservatory set inside a lush 25-acre river island reserve.',
+            history: 'Developed by the Tamil Nadu Forest Department to conserve native Kaveri basin butterfly species.',
+            highlights: ['Indoor butterfly conservatory', 'Botanical walking trails', 'Eco-museum & amphitheater'],
+            reach: 'Located in Upper Anaicut Reserve Forest near Srirangam.',
+            tips: 'Closed on Tuesdays; ideal for families and photographers.'
+          },
+          {
+            name: 'Pachamalai Hills',
+            distance: '80 km',
+            drive: '2 hrs drive from Trichy',
+            timings: 'Open 24 hrs (Daytime advised)',
+            fee: 'Free entry',
+            bestTime: 'Nov – Feb',
+            duration: 'Half to Full Day',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/2/25/Magnificent_stone_pillars_of_the_Srirangam_temple%2C_South_India.jpg',
+            desc: 'Green Eastern Ghats hill range known as the "Green Mountain" with waterfalls, viewpoints, and eco-trails.',
+            history: 'Home to traditional hill farming communities and untouched semi-evergreen forests.',
+            highlights: ['Mangalam Falls', 'Top Sengattupatti viewpoints', 'Cool mist & trekking'],
+            reach: 'Drive north from Trichy via Thuraiyur.',
+            tips: 'Carry snacks and water; limited shops on the upper ridge.'
+          }
+        ]
+      },
+      kumbakonam: {
+        name: 'Kumbakonam',
+        templeName: 'Adi Kumbeswarar & Mahamaham Tank',
+        tagline: 'Temple Town of the Kaveri Delta & 1,000+ Ancient Shrines',
+        heroImg: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+        timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+        guideRateINR: 3200,
+        quickFacts: {
+          era: '7th – 16th Century (Chola & Nayak)',
+          area: '4+ Acres + 20-Acre Mahamaham Tank',
+          tower: '128 ft (39 m) Rajagopuram',
+          deity: 'Lord Shiva (Adi Kumbeswarar)'
+        },
+        festivals: 'Mahamaham (Once every 12 years), Masi Magam (Feb/Mar), Navaratri & Darasuram Temple Festival.',
+        bestSeason: 'October – March',
+        poojaSchedule: 'Morning Darshan (6:00 AM) • Noon Pooja (12:00 PM) • Sayarakshai (6:00 PM) • Night Pooja (8:30 PM)',
+        howToReach: 'Air: Trichy Airport (TRZ) ~90 km • Rail: Kumbakonam (KMU) • Road: Scenic 40 km drive from Thanjavur.',
+        about: {
+          en: 'Nestled in the fertile Kaveri delta, Kumbakonam is home to centuries-old Chola temples, the sacred Mahamaham Tank, traditional bronze workshops, and world-famous Kumbakonam degree filter coffee.',
+          fr: 'Niché dans le delta de la Kaveri, Kumbakonam est célèbre pour ses temples Chola, son bassin sacré de Mahamaham et son café filtre.',
+          de: 'Im fruchtbaren Kaveri-Delta gelegen, ist Kumbakonam berühmt für seine alten Tempel und traditionellen Bronzegießereien.',
+          es: 'Ubicado en el delta del Kaveri, Kumbakonam es famoso por sus antiguos templos Chola y su café de filtro.',
+          ja: 'カーヴェーリ川のデルタ地帯にある、チョーラ朝の古寺とフィルターコーヒーで有名な街です。',
+          ta: 'காவிரி டெல்டா பகுதியில் அமைந்துள்ள கும்பகோணம், பழமையான சோழர் காலக் கோவில்கள், மகாமகக் குளம் மற்றும் டிகிரி காபிக்குப் புகழ்பெற்றது.'
+        },
+        highlights: ['Mahamaham Sacred Tank', 'Darasuram UNESCO Temple', 'Degree Filter Coffee', 'Swamimalai Bronzes'],
+        itinerary: [
+          { time: '07:00 AM', act: 'Adi Kumbeswarar & Mahamaham Tank walk' },
+          { time: '10:30 AM', act: 'Darasuram Airavatesvara Temple' },
+          { time: '03:00 PM', act: 'Swamimalai bronze casting studio visit' }
+        ],
+        cuisine: ['Kumbakonam Degree Coffee', 'Kadappa Stew', 'Appam'],
+        photos: [
+          { caption: 'Heritage Chola Temple Tower', url: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG' },
+          { caption: 'Temple Courtyard', url: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg' }
+        ],
+        hotels: [
+          { name: 'CGH Earth — Mantra Koodam', rating: 4.8, priceINR: 8900, phone: '+91 435 246 4444', email: 'reservations@cghearth.com', tags: ['Luxury', 'Ayurveda', 'Heritage'] },
+          { name: 'Paradise Resort Kumbakonam', rating: 4.3, priceINR: 4200, phone: '+91 435 241 6666', email: 'stay@paradisekumbakonam.com', tags: ['Pool', 'Family'] },
+          { name: 'Hotel Raya’s', rating: 4.1, priceINR: 3100, phone: '+91 435 242 3170', email: 'info@hotelrayas.com', tags: ['Central', 'Veg'] },
+          { name: 'INDeco Heritage Resort Swamimalai', rating: 4.6, priceINR: 7400, phone: '+91 435 245 4411', email: 'stay@indecohotels.com', tags: ['Heritage', 'Ayurveda', 'Pool'] },
+          { name: 'Dvara Siruvani — Kumbakonam', rating: 4.5, priceINR: 6200, phone: '+91 435 244 2222', email: 'info@dvararesorts.com', tags: ['Boutique', 'Calm', 'Dining'] },
+          { name: 'Quality Inn VIHA Kumbakonam', rating: 4.4, priceINR: 5100, phone: '+91 435 240 2222', email: 'bookings@vihahotels.com', tags: ['Modern', 'Restaurant'] },
+          { name: 'Le Garden Kumbakonam', rating: 4.2, priceINR: 3600, phone: '+91 435 243 1111', email: 'stay@legardenkmu.com', tags: ['Garden', 'Wi-Fi'] },
+          { name: 'Hotel Sara Regency', rating: 4.1, priceINR: 2900, phone: '+91 435 242 1555', email: 'desk@sararegency.com', tags: ['Central', 'Family'] },
+          { name: 'Sivamurugan Hotel', rating: 4.0, priceINR: 2600, phone: '+91 435 242 5444', email: 'info@sivamuruganhotel.com', tags: ['Near Bus Stand', 'AC'] },
+          { name: 'Hotel Metro Kumbakonam', rating: 4.0, priceINR: 2300, phone: '+91 435 243 5678', email: 'hello@hotelmetrokmu.com', tags: ['Budget', 'Walkable'] }
+        ],
+        nearby: [
+          {
+            name: 'Darasuram Airavatesvara Temple',
+            distance: '4 km',
+            drive: '10 min drive from Kumbakonam',
+            timings: '06:00 AM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning / Golden Hour',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'UNESCO World Heritage Chola temple renowned for its musical stone steps and intricate chariot carvings.',
+            history: 'Built by Rajaraja Chola II in the 12th century CE, part of the Great Living Chola Temples.',
+            highlights: ['Chariot-shaped main mandapam', 'Musical stone steps', 'Finest miniature sculptures in South India'],
+            reach: '10-minute auto ride from Kumbakonam town.',
+            tips: 'Photography is permitted in the outer courtyards.'
+          },
+          {
+            name: 'Mahamaham Tank',
+            distance: '1 km',
+            drive: '5 min drive from Adi Kumbeswarar',
+            timings: 'Open 24 hrs',
+            fee: 'Free entry',
+            bestTime: 'Sunrise / Evening',
+            duration: '45 mins',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Massive 20-acre sacred step-tank surrounded by 16 historic pavilions, hosting the once-in-12-years Mahamaham festival.',
+            history: 'Considered the "Kumbh Mela of the South", visited by millions during the grand planetary alignment.',
+            highlights: ['16 ornate stone mandapams', '20 sacred tirtham wells', 'Reflection photography at dusk'],
+            reach: 'Right in the heart of Kumbakonam town.',
+            tips: 'Best photographed in early morning golden light.'
+          },
+          {
+            name: 'Swamimalai Murugan Temple',
+            distance: '6 km',
+            drive: '15 min drive from Kumbakonam',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'One of the six Arupadaiveedu abodes of Lord Murugan, surrounded by world-famous bronze sculpting villages.',
+            history: 'Situated on an artificial hillock where Lord Murugan preached the Pranava mantra.',
+            highlights: ['60 sacred steps', 'Traditional Chola bronze workshops', 'Peaceful delta views'],
+            reach: '15-minute auto or bus ride west of Kumbakonam.',
+            tips: 'Watch artisans perform the ancient lost-wax casting technique.'
+          },
+          {
+            name: 'Sarangapani Temple',
+            distance: '1 km',
+            drive: '5 min drive from town center',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 09:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning / Evening',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Grand Vishnu temple boasting the tallest gopuram (173 ft) in Kumbakonam and chariot-shaped sanctum.',
+            history: 'One of the 108 Divya Desams expanded by the Chola and Nayak dynasties.',
+            highlights: ['173 ft 11-tier Rajagopuram', '108 Bharatanatyam karanas carvings', 'Chariot-shaped inner shrine'],
+            reach: 'Walkable from Adi Kumbeswarar Temple.',
+            tips: 'Look up inside the entrance gateway to see the sculpted dance postures.'
+          },
+          {
+            name: 'Uppiliappan Temple',
+            distance: '7 km',
+            drive: '15 min drive from Kumbakonam',
+            timings: '06:00 AM – 01:00 PM & 04:00 PM – 09:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'Unique Divya Desam temple where all sacred food offerings (prasadam) are traditionally prepared without salt.',
+            history: 'Revered as the elder brother temple to Tirupati Venkateswara.',
+            highlights: ['Salt-free prasadam tradition', 'Golden chariot courtyard', 'Historic Tamil inscriptions'],
+            reach: '15-minute drive east of Kumbakonam.',
+            tips: 'Carry traditional modest attire for sanctum darshan.'
+          },
+          {
+            name: 'Thirunageswaram (Rahu Temple)',
+            distance: '7 km',
+            drive: '15 min drive from Kumbakonam',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Early Morning',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Famous Navagraha shrine dedicated to Rahu, known for the unique milk abhishekam turning blue on the deity.',
+            history: 'An ancient Chola temple set within a massive verdant courtyard.',
+            highlights: ['Navagraha Rahu shrine', 'Milk abhishekam ritual', 'Sprawling Chola gopurams'],
+            reach: '15-minute drive east of Kumbakonam near Uppiliappan.',
+            tips: 'Milk abhishekam happens during Rahu Kaalam daily.'
+          },
+          {
+            name: 'Gangaikonda Cholapuram',
+            distance: '36 km',
+            drive: '50 min drive from Kumbakonam',
+            timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:00 PM',
+            fee: 'Free entry',
+            bestTime: 'Late Afternoon',
+            duration: '2 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'UNESCO Chola capital temple built by Rajendra Chola I with exquisite curved tower geometry.',
+            history: 'Built in 1035 CE to celebrate the Chola empire’s expansion up to the Ganges river.',
+            highlights: ['180 ft curved granite vimana', 'Unmatched Nataraja & Chandikesvara carvings', 'Quiet UNESCO heritage park'],
+            reach: '50-minute drive northeast from Kumbakonam.',
+            tips: 'Easy half-day trip combined with rural delta views.'
+          },
+          {
+            name: 'Kumbakonam Degree Coffee & Silk Streets',
+            distance: '1 km',
+            drive: '5 min walk from town center',
+            timings: '07:00 AM – 09:00 PM',
+            fee: 'Free to explore',
+            bestTime: 'Morning / Evening',
+            duration: '1.5 hours',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'Explore authentic brass-tumbler filter coffee shops and handloom Thirubuvanam silk sari weaving streets.',
+            history: 'Kumbakonam has been a cultural hub for Tamil brassware, silk weaving, and filter coffee for centuries.',
+            highlights: ['Authentic brass dabarah coffee', 'Handloom silk weaving studios', 'Traditional brass lamp shops'],
+            reach: 'Centered around TSR Big Street & Gandhi Park.',
+            tips: 'Buy pure handloom silk directly from cooperative societies.'
+          },
+          {
+            name: 'Patteeswaram Durga Temple',
+            distance: '8 km',
+            drive: '18 min drive from Kumbakonam',
+            timings: '06:00 AM – 01:00 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Brihadeeswara_Temple_-_Thanjavur.jpg',
+            desc: 'Serene temple village celebrated for its powerful Durga shrine and peaceful Chola heritage atmosphere.',
+            history: 'Closely associated with the royal Chola family who worshipped Durga as their guardian deity.',
+            highlights: ['Shakti Durga shrine', 'Traditional temple tank', 'Quiet village surroundings'],
+            reach: 'Short drive south of Darasuram.',
+            tips: 'Easily paired with a visit to Darasuram Airavatesvara Temple.'
+          },
+          {
+            name: 'Thingaloor (Moon / Chandran Temple)',
+            distance: '33 km',
+            drive: '45 min drive from Kumbakonam',
+            timings: '06:00 AM – 01:00 PM & 04:00 PM – 08:30 PM',
+            fee: 'Free entry',
+            bestTime: 'Morning',
+            duration: '1 hour',
+            img: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Brihadeeswarar_Temple%2C_Thanjavur.JPG',
+            desc: 'One of the nine sacred Navagraha temples, dedicated to the Moon God (Chandran).',
+            history: 'Located in a serene village historically linked to the Tamil Saivite saint Appar.',
+            highlights: ['Sacred Moon Navagraha shrine', 'Calm rural setting', 'Ancient Tamil inscriptions'],
+            reach: '45-minute drive west from Kumbakonam via Thiruvaiyaru road.',
+            tips: 'Mondays are especially auspicious and slightly busier.'
+          }
+        ]
+      }
+    };
+
+    let activeDest = 'thiruvannamalai';
+    let activeLang = 'en';
+    let activeCurr = 'USD';
+    let isAdminUnlocked = false;
+    let adminPhotos = [];
+    let visitorReviews = [];
+    let myBookings = [];
+    let checklistState = {};
+
+    const WEATHER_INFO = {
+      thiruvannamalai: { temp: '28°C', cond: 'Clear & Pleasant', humidity: '58%', tip: 'Ideal for morning darshan & evening Girivalam walk.' },
+      thanjavur: { temp: '29°C', cond: 'Warm & Breezy', humidity: '62%', tip: 'Carry sunglasses & water for open Chola courtyards.' },
+      trichy: { temp: '30°C', cond: 'Partly Sunny', humidity: '60%', tip: 'Best to climb Rockfort before 9:00 AM or after 4:30 PM.' },
+      kumbakonam: { temp: '28°C', cond: 'Mild & Humid', humidity: '66%', tip: 'Light cotton clothing recommended for temple hopping.' }
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: 'passport', label: 'Valid Passport (6+ months validity)', cat: 'Documents' },
+      { id: 'evisa', label: 'India Tourist e-Visa Printout', cat: 'Documents' },
+      { id: 'insurance', label: 'International Travel & Medical Insurance', cat: 'Documents' },
+      { id: 'esim', label: 'Airtel / Jio Tourist eSIM or Roaming Pack', cat: 'Connectivity' },
+      { id: 'cash', label: 'Small INR Cash Notes (₹50 / ₹100 / ₹500) + Card', cat: 'Money' },
+      { id: 'dress', label: 'Modest Temple Attire (Covers Shoulders & Knees)', cat: 'Packing' },
+      { id: 'socks', label: 'Socks for Hot Stone Courtyards & Slip-on Footwear', cat: 'Packing' },
+      { id: 'water', label: 'Reusable Water Bottle & Sunscreen', cat: 'Health' }
+    ];
+
+    try {
+      const savedBk = localStorage.getItem('wandervista_bookings');
+      if (savedBk) myBookings = JSON.parse(savedBk);
+    } catch (e) {}
+
+    try {
+      const savedChk = localStorage.getItem('wandervista_checklist');
+      if (savedChk) checklistState = JSON.parse(savedChk);
+    } catch (e) {}
+
+    function saveBookingRecord(rec) {
+      myBookings.unshift(rec);
+      try { localStorage.setItem('wandervista_bookings', JSON.stringify(myBookings)); } catch (e) {}
+      updateBookingsBadge();
+    }
+
+    function updateBookingsBadge() {
+      const el = document.getElementById('sidebar-bookings-count');
+      if (el) el.textContent = myBookings.length;
+    }
+
+    function cancelBooking(ref) {
+      myBookings = myBookings.filter(b => b.ref !== ref);
+      try { localStorage.setItem('wandervista_bookings', JSON.stringify(myBookings)); } catch (e) {}
+      updateBookingsBadge();
+      openMyBookingsModal();
+      showToast(`Booking ${ref} cancelled.`, 'info');
+    }
+
+    try {
+      const savedAdmin = localStorage.getItem('wandervista_admin_photos');
+      if (savedAdmin) adminPhotos = JSON.parse(savedAdmin);
+    } catch (e) {}
+
+    try {
+      const savedRev = localStorage.getItem('wandervista_reviews');
+      if (savedRev) visitorReviews = JSON.parse(savedRev);
+      else visitorReviews = [
+        { name: 'Claire Dubois', country: 'France', rating: 5, text: 'Thiruvannamalai at sunrise was unforgettable. The Girivalam guide made everything peaceful and easy!', photo: '' },
+        { name: 'Thomas Weber', country: 'Germany', rating: 5, text: 'Brihadeeswarar Temple and Sathanur Dam were highlights of our South India trip.', photo: '' }
+      ];
+    } catch (e) {}
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'error' ? 'bg-rose-600' : (type === 'info' ? 'bg-slate-800' : 'bg-emerald-700');
+      el.className = `px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-lg ${cls} animate-fade-up`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function formatPrice(inr) {
+      const c = CURRENCY[activeCurr];
+      const val = inr * c.rate;
+      return `${c.sym}${activeCurr === 'INR' ? Math.round(val).toLocaleString() : Math.round(val)}`;
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('w-64');
+      sb.classList.toggle('w-16');
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden'));
+    }
+
+    function selectDest(key) {
+      activeDest = key;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeLang(l) { activeLang = l; render(); }
+    function changeCurrency(c) { activeCurr = c; render(); }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    function openHotelModal(idx) {
+      const d = DESTINATIONS[activeDest];
+      const h = d.hotels[idx];
+      if (!h) return;
+      const img = HOTEL_IMG_POOL[idx % HOTEL_IMG_POOL.length];
+      const today = new Date().toISOString().slice(0, 10);
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const mapQuery = encodeURIComponent(`${h.name}, ${d.name}, Tamil Nadu, India`);
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">${h.name}</h3>
+            <p class="text-xs text-slate-500">${d.name} • ★ ${h.rating} Rating</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left: Hotel Details -->
+          <div class="space-y-4">
+            <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-sm">
+              <img src="${img}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${h.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold shadow">★ ${h.rating}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${h.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">${t}</span>`).join('')}
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-slate-500">Nightly Rate</span>
+                <span class="text-base font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPrice(h.priceINR)} / night</span>
+              </div>
+              <div class="flex items-center gap-2 pt-1"><i data-lucide="phone" class="w-4 h-4 text-emerald-700"></i> <a href="tel:${h.phone}" class="hover:underline font-medium">${h.phone}</a></div>
+              <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-emerald-700"></i> <a href="mailto:${h.email}" class="hover:underline font-medium truncate">${h.email}</a></div>
+              <div class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-700"></i> Check-in: 12:00 PM • Check-out: 11:00 AM</div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-700"></i> View Hotel on Google Maps
+            </a>
+          </div>
+
+          <!-- Right: Booking Form -->
+          <form onsubmit="submitHotelBooking(event, ${idx})" class="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 space-y-3.5 h-fit">
+            <h4 class="text-sm font-extrabold flex items-center gap-2"><i data-lucide="calendar-check" class="w-4 h-4 text-emerald-700"></i> Reserve Your Stay</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Check-in Date</label>
+                <input id="bk-in" type="date" value="${today}" required onchange="updateBookingTotal(${h.priceINR})" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Check-out Date</label>
+                <input id="bk-out" type="date" value="${tomorrow}" required onchange="updateBookingTotal(${h.priceINR})" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Rooms</label>
+                <select id="bk-rooms" onchange="updateBookingTotal(${h.priceINR})" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <option value="1">1 Room</option>
+                  <option value="2">2 Rooms</option>
+                  <option value="3">3 Rooms</option>
+                  <option value="4">4 Rooms</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Guests</label>
+                <select id="bk-guests" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Guest Full Name</label>
+              <input id="bk-name" type="text" required placeholder="e.g. Claire Dubois" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Email Address</label>
+                <input id="bk-email" type="email" required placeholder="you@example.com" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Phone / WhatsApp</label>
+                <input id="bk-phone" type="tel" required placeholder="+1 / +91 ..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-900 dark:text-emerald-200" id="bk-summary">1 night × 1 room</span>
+              <span class="text-base font-extrabold text-emerald-800 dark:text-emerald-300 tabular-nums" id="bk-total">${formatPrice(h.priceINR)}</span>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+              Confirm Booking Request
+            </button>
+            <p class="text-[10px] text-center text-slate-400">Free cancellation up to 24 hrs before check-in. Pay at hotel.</p>
+          </form>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateBookingTotal(priceINR) {
+      const dIn = new Date(document.getElementById('bk-in').value);
+      const dOut = new Date(document.getElementById('bk-out').value);
+      const rooms = +document.getElementById('bk-rooms').value || 1;
+      const diffDays = Math.max(1, Math.round((dOut - dIn) / 86400000));
+      document.getElementById('bk-summary').textContent = `${diffDays} night${diffDays > 1 ? 's' : ''} × ${rooms} room${rooms > 1 ? 's' : ''}`;
+      document.getElementById('bk-total').textContent = formatPrice(priceINR * diffDays * rooms);
+    }
+
+    function submitHotelBooking(e, idx) {
+      e.preventDefault();
+      const d = DESTINATIONS[activeDest];
+      const h = d.hotels[idx];
+      const ref = 'WV-' + Math.floor(100000 + Math.random() * 900000);
+      const guestName = document.getElementById('bk-name').value.trim();
+      const checkIn = document.getElementById('bk-in').value;
+      const checkOut = document.getElementById('bk-out').value;
+      const total = document.getElementById('bk-total').textContent;
+
+      saveBookingRecord({
+        ref,
+        type: 'Hotel Stay',
+        title: h.name,
+        route: d.name,
+        date: `${checkIn} → ${checkOut}`,
+        name: guestName,
+        total
+      });
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-8 max-w-md mx-auto text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-xl font-extrabold">Booking Confirmed!</h3>
+          <p class="text-xs text-slate-500">Thank you, <strong>${guestName}</strong>. Your stay at <strong>${h.name}</strong> has been requested.</p>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5 text-left">
+            <div class="flex justify-between"><span class="text-slate-500">Booking Ref</span><span class="font-mono font-bold">${ref}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Dates</span><span class="font-semibold">${checkIn} → ${checkOut}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Total</span><span class="font-extrabold text-emerald-700">${total}</span></div>
+          </div>
+          <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">Done</button>
+        </div>
+      `;
+      lucide.createIcons();
+      showToast(`Hotel booking ${ref} confirmed!`);
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-slate-950 text-white">
+          <div class="px-5 py-3 flex items-center justify-between border-b border-white/10">
+            <span class="text-sm font-bold">${caption}</span>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div class="p-4 flex items-center justify-center bg-black">
+            <img src="${src}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" class="max-h-[75vh] w-auto rounded-xl object-contain" />
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // ADMIN-LOCKED PHOTOS MODAL
+    function openPhotosModal() {
+      const photosToShow = adminPhotos.length
+        ? adminPhotos.map(p => ({ caption: p.caption, src: p.dataUrl, sub: 'Official Uploaded Photo' }))
+        : ADMIN_DEFAULT_PHOTOS.map(p => ({ caption: p.caption, src: p.file, sub: 'Official Archive' }));
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">Photos (${photosToShow.length})</h3>
+            <p class="text-xs text-slate-500">${isAdminUnlocked ? 'Admin Mode Active — you can upload, save, or clear official photos.' : 'Official destination gallery. Upload is restricted to Admin.'}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${!isAdminUnlocked ? `
+              <button onclick="promptAdminUnlock()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i> ${adminPinHash ? 'Admin Unlock' : 'Create Admin PIN'}
+              </button>
+            ` : `
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Photos
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleAdminUpload(event)" />
+              </label>
+              ${adminPhotos.length ? `
+                <button onclick="saveAdminPhotos()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i> Save
+                </button>
+                <button onclick="clearAdminPhotos()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear
+                </button>
+              ` : ''}
+              <button onclick="openChangePinModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition">
+                <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Change PIN
+              </button>
+            `}
+            <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${photosToShow.map(p => `
+            <div onclick="openLightbox('${p.src}', '${p.caption.replace(/'/g, "\\'")}')" class="cursor-pointer relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 shadow-sm card-lift">
+              <img src="${p.src}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${p.caption}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-0 inset-x-0 p-3">
+                <div class="text-xs font-bold text-white leading-snug">${p.caption}</div>
+                <div class="text-[10px] text-emerald-300 truncate">${p.sub}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function promptAdminUnlock() {
+      // If a PIN has already been created, never show the Create PIN screen again
+      if (adminPinHash) {
+        document.getElementById('modal-body').innerHTML = `
+          <div class="p-6 max-w-sm mx-auto space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-emerald-700"></i> Admin Unlock</h3>
+              <button onclick="openPhotosModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">Enter your private Admin PIN to upload, save, or manage official website photos.</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+              <input id="admin-pin-input" type="password" placeholder="Enter PIN" required autofocus class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <p id="admin-pin-err" class="text-xs text-rose-600 font-semibold hidden">Incorrect PIN.</p>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="openPhotosModal()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700">Cancel</button>
+                <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white">Unlock</button>
+              </div>
+            </form>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-6 max-w-sm mx-auto space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-emerald-700"></i> Create Your Admin PIN</h3>
+            <button onclick="openPhotosModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-xs text-slate-500">No default PIN exists. Create your own private PIN (min 4 characters) — it is stored securely as a hash in your browser.</p>
+          <form onsubmit="setupFirstAdminPin(event)" class="space-y-3">
+            <input id="setup-pin-1" type="password" minlength="4" placeholder="Create Secret PIN" required autofocus class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="setup-pin-2" type="password" minlength="4" placeholder="Confirm Secret PIN" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <p id="setup-pin-err" class="text-xs text-rose-600 font-semibold hidden">PINs do not match.</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="openPhotosModal()" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white">Set PIN &amp; Unlock</button>
+            </div>
+          </form>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // READ-ONLY OFFICIAL PHOTOS MODAL
+    function openPhotosModal() {
+      const photosToShow = adminPhotos.length
+        ? adminPhotos.map(p => ({ caption: p.caption, src: p.dataUrl, sub: 'Official Photo' }))
+        : ADMIN_DEFAULT_PHOTOS.map(p => ({ caption: p.caption, src: p.file, sub: 'Official Archive' }));
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">Photos (${photosToShow.length})</h3>
+            <p class="text-xs text-slate-500">Official destination gallery. Tap any photograph to view full screen.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${photosToShow.map(p => `
+            <div onclick="openLightbox('${p.src}', '${p.caption.replace(/'/g, "\\'")}')" class="cursor-pointer relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 shadow-sm card-lift">
+              <img src="${p.src}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${p.caption}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+              <div class="absolute bottom-0 inset-x-0 p-3">
+                <div class="text-xs font-bold text-white leading-snug">${p.caption}</div>
+                <div class="text-[10px] text-emerald-300 truncate">${p.sub}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // NEARBY PLACES MODAL + DETAIL & GOOGLE MAP
+    function openNearbyModal() {
+      const d = DESTINATIONS[activeDest];
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">Nearby Tourist Places — ${d.name}</h3>
+            <p class="text-xs text-slate-500">Click any place for full history, visitor tips, and live Google Map</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${d.nearby.map((n, idx) => `
+            <button onclick="openNearbyDetail(${idx})" class="text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 card-lift flex flex-col">
+              <div class="aspect-[16/9] w-full bg-slate-900 overflow-hidden">
+                <img src="${n.img}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${n.name}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4 space-y-2 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-sm font-extrabold">${n.name}</h4>
+                  <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">${n.distance}</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${n.desc}</p>
+                <div class="pt-1 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  <i data-lucide="navigation" class="w-3.5 h-3.5"></i> ${n.drive}
+                </div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openNearbyDetail(idx) {
+      const d = DESTINATIONS[activeDest];
+      const n = d.nearby[idx];
+      const mapQuery = encodeURIComponent(n.mapQuery || `${n.name}, Tamil Nadu, India`);
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <button onclick="openNearbyModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 transition">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Nearby Places
+          </button>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 shadow-sm">
+              <img src="${n.img}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${n.name}" class="w-full h-full object-cover" />
+            </div>
+            <div class="space-y-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${n.distance} • ${n.drive}
+              </span>
+              <h2 class="text-2xl font-extrabold tracking-tight">${n.name}</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${n.desc}</p>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Timings</div>
+                  <div class="text-xs font-bold mt-0.5">${n.timings || '06:00 AM – 06:00 PM'}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Entry Fee</div>
+                  <div class="text-xs font-bold mt-0.5">${n.fee || 'Free entry'}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Best Time</div>
+                  <div class="text-xs font-bold mt-0.5">${n.bestTime || 'Morning / Sunset'}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Ideal Duration</div>
+                  <div class="text-xs font-bold mt-0.5">${n.duration || '2 – 3 hours'}</div>
+                </div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                <i data-lucide="navigation" class="w-4 h-4"></i> Open Directions in Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h4 class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="book-open" class="w-3.5 h-3.5 text-emerald-700"></i> History &amp; Background</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${n.history || n.desc}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h4 class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-700"></i> Top Highlights</h4>
+              <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+                ${(n.highlights || ['Scenic viewpoints', 'Authentic local culture']).map(h => `<li>${h}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h4 class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="car" class="w-3.5 h-3.5 text-emerald-700"></i> How to Reach</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${n.reach || n.drive}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <h4 class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 text-emerald-700"></i> Foreign Traveler Tips</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${n.tips || 'Carry drinking water, sun protection, and wear comfortable walking shoes.'}</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold flex items-center gap-1.5"><i data-lucide="map" class="w-4 h-4 text-emerald-700"></i> Location Map — ${n.name}</h4>
+              <span class="text-[11px] text-slate-400">Live Google Maps embed</span>
+            </div>
+            <div class="w-full h-72 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100">
+              <iframe title="Google Map" width="100%" height="100%" frameborder="0" style="border:0" src="https://maps.google.com/maps?q=${mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // TRAVEL & TRANSPORT BOOKING HUB (FLIGHTS, BUS, RAPIDO)
+    let activeTravelTab = 'flight';
+
+    function openTravelBookingModal(tab = 'flight') {
+      activeTravelTab = tab;
+      const d = DESTINATIONS[activeDest];
+      const today = new Date().toISOString().slice(0, 10);
+      const tabBtn = (id, label, icon) => `
+        <button type="button" onclick="openTravelBookingModal('${id}')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${activeTravelTab === id ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+          <i data-lucide="${icon}" class="w-4 h-4"></i> ${label}
+        </button>
+      `;
+
+      let formHtml = '';
+      if (activeTravelTab === 'flight') {
+        const flightRateINR = 42000;
+        formHtml = `
+          <form onsubmit="submitTravelBooking(event, 'Flight Ticket')" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">From (International / Domestic Airport)</label>
+                <input id="tr-from" type="text" required value="London Heathrow (LHR)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">To (Nearest Tamil Nadu Airport)</label>
+                <select id="tr-to" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <option value="Chennai International (MAA)">Chennai International (MAA) — Best for Thiruvannamalai</option>
+                  <option value="Trichy International (TRZ)">Trichy International (TRZ) — Best for Trichy, Thanjavur &amp; Kumbakonam</option>
+                  <option value="Bengaluru (BLR)">Bengaluru (BLR) — 200 km to Thiruvannamalai</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Departure Date</label>
+                  <input id="tr-date" type="date" value="${today}" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Cabin Class</label>
+                  <select id="tr-class" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                    <option value="Economy">Economy</option>
+                    <option value="Premium Economy">Premium Economy</option>
+                    <option value="Business">Business Class</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Passenger Full Name (As per Passport)</label>
+                <input id="tr-name" type="text" required placeholder="e.g. Claire Dubois" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Email / WhatsApp for E-Ticket</label>
+                <input id="tr-contact" type="text" required placeholder="you@example.com / +44 ..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Estimated Fare</div>
+                  <div class="text-[11px] text-slate-500">Includes airport pickup option</div>
+                </div>
+                <span class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 tabular-nums">${formatPrice(flightRateINR)}</span>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                Request Flight Ticket Booking
+              </button>
+            </div>
+          </form>
+        `;
+      } else if (activeTravelTab === 'bus') {
+        const busRateINR = 850;
+        formHtml = `
+          <form onsubmit="submitTravelBooking(event, 'AC Sleeper / Volvo Bus')" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Boarding City</label>
+                <select id="tr-from" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <option>Chennai (Koyambedu / Kilambakkam)</option>
+                  <option>Bengaluru (Majestic / Silk Board)</option>
+                  <option>Pondicherry</option>
+                  <option>Madurai</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Destination City</label>
+                <input id="tr-to" type="text" required value="${d.name}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Travel Date</label>
+                  <input id="tr-date" type="date" value="${today}" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Bus Type</label>
+                  <select id="tr-class" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                    <option>AC Volvo Semi-Sleeper</option>
+                    <option>AC Sleeper (2+1)</option>
+                    <option>Non-AC Deluxe</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Passenger Name</label>
+                <input id="tr-name" type="text" required placeholder="Your Name" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Mobile / WhatsApp</label>
+                <input id="tr-contact" type="text" required placeholder="+91 / International Number" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Estimated Bus Fare</div>
+                  <div class="text-[11px] text-slate-500">TNSTC / SETC / Private AC</div>
+                </div>
+                <span class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 tabular-nums">${formatPrice(busRateINR)}</span>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                Confirm Bus Ticket Request
+              </button>
+            </div>
+          </form>
+        `;
+      } else {
+        const rapidoRateINR = 120;
+        formHtml = `
+          <form onsubmit="submitTravelBooking(event, 'Rapido / Auto / Cab Ride')" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Pickup Point</label>
+                <input id="tr-from" type="text" required value="${d.name} Bus Stand / Hotel" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Drop Location</label>
+                <input id="tr-to" type="text" required value="${d.templeName}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Ride Type</label>
+                  <select id="tr-class" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                    <option>Rapido Bike Taxi (Fastest)</option>
+                    <option>Rapido / Local Auto-Rickshaw</option>
+                    <option>AC Sedan Cab (4 Seater)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Pickup Date</label>
+                  <input id="tr-date" type="date" value="${today}" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+                </div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Rider Name</label>
+                <input id="tr-name" type="text" required placeholder="Your Name" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Mobile / WhatsApp</label>
+                <input id="tr-contact" type="text" required placeholder="+91 / International Number" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300">Est. Local Ride</div>
+                  <div class="text-[11px] text-slate-500">Cash / UPI / Card accepted</div>
+                </div>
+                <span class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 tabular-nums">${formatPrice(rapidoRateINR)}</span>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm transition">
+                Book Rapido / Auto / Cab Ride
+              </button>
+            </div>
+          </form>
+        `;
+      }
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">Travel &amp; Transport Booking — ${d.name}</h3>
+            <p class="text-xs text-slate-500">Book international flights, AC intercity buses, or Rapido/Auto/Cab rides in one place.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row gap-2">
+            ${tabBtn('flight', 'Flight Tickets', 'plane-takeoff')}
+            ${tabBtn('bus', 'Bus Booking', 'bus')}
+            ${tabBtn('rapido', 'Rapido / Auto / Cab', 'bike')}
+          </div>
+          ${formHtml}
+          <!-- Live Route Map & Current Location Preview -->
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-xs font-extrabold flex items-center gap-1.5">
+                <i data-lucide="map" class="w-4 h-4 text-emerald-700"></i> Live Route Map (From → To)
+              </h4>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="useCurrentLocationForRoute()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold hover:bg-emerald-100 transition">
+                  <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i> Use My Current Location
+                </button>
+                <button type="button" onclick="updateTravelRouteMap()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-bold transition">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh Map
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-60 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100">
+              <iframe id="tr-route-map" title="Live Route Map" width="100%" height="100%" frameborder="0" style="border:0" src="" allowfullscreen></iframe>
+            </div>
+            <div class="flex justify-end">
+              <a id="tr-route-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Open Turn-by-Turn Directions in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+      updateTravelRouteMap();
+    }
+
+    function updateTravelRouteMap() {
+      const fromEl = document.getElementById('tr-from');
+      const toEl = document.getElementById('tr-to');
+      const mapEl = document.getElementById('tr-route-map');
+      const linkEl = document.getElementById('tr-route-link');
+      if (!fromEl || !toEl || !mapEl) return;
+      const from = fromEl.value.trim();
+      const to = toEl.value.trim();
+      const saddr = encodeURIComponent(from);
+      const daddr = encodeURIComponent(to);
+      mapEl.src = `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&output=embed`;
+      if (linkEl) linkEl.href = `https://www.google.com/maps/dir/?api=1&origin=${saddr}&destination=${daddr}`;
+    }
+
+    function useCurrentLocationForRoute() {
+      if (!navigator.geolocation) {
+        showToast('Geolocation not supported in this browser.', 'error');
+        return;
+      }
+      showToast('Fetching your current location...', 'info');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const coords = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+          const fromEl = document.getElementById('tr-from');
+          if (fromEl) {
+            if (fromEl.tagName === 'SELECT') {
+              const opt = document.createElement('option');
+              opt.value = coords;
+              opt.textContent = `My Current Location (${coords})`;
+              fromEl.prepend(opt);
+              fromEl.value = coords;
+            } else {
+              fromEl.value = coords;
+            }
+          }
+          updateTravelRouteMap();
+          showToast('Route updated from your current location!');
+        },
+        () => showToast('Location permission denied. Please enter pickup manually.', 'error')
+      );
+    }
+
+    function submitTravelBooking(e, typeLabel) {
+      e.preventDefault();
+      const ref = 'TRV-' + Math.floor(100000 + Math.random() * 900000);
+      const from = document.getElementById('tr-from').value;
+      const to = document.getElementById('tr-to').value;
+      const date = document.getElementById('tr-date').value;
+      const name = document.getElementById('tr-name').value.trim();
+
+      saveBookingRecord({
+        ref,
+        type: typeLabel,
+        title: `${from} → ${to}`,
+        route: DESTINATIONS[activeDest].name,
+        date,
+        name,
+        total: 'Confirmed Req'
+      });
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-8 max-w-md mx-auto text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-xl font-extrabold">${typeLabel} Confirmed!</h3>
+          <p class="text-xs text-slate-500">Thank you, <strong>${name}</strong>. Your travel booking request has been saved.</p>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5 text-left">
+            <div class="flex justify-between"><span class="text-slate-500">Booking Ref</span><span class="font-mono font-bold">${ref}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Route</span><span class="font-semibold text-right">${from} → ${to}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Date</span><span class="font-semibold">${date}</span></div>
+          </div>
+          <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">Done</button>
+        </div>
+      `;
+      lucide.createIcons();
+      showToast(`${typeLabel} (${ref}) requested!`);
+    }
+
+    // VISITOR REVIEWS (USERS CAN UPLOAD PHOTOS HERE)
+    function submitReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const country = document.getElementById('rev-country').value.trim();
+      const rating = +document.getElementById('rev-rating').value;
+      const text = document.getElementById('rev-text').value.trim();
+      const fileInput = document.getElementById('rev-photo');
+
+      const saveRev = (photoData) => {
+        visitorReviews.unshift({ name, country, rating, text, photo: photoData || '' });
+        try { localStorage.setItem('wandervista_reviews', JSON.stringify(visitorReviews)); } catch (err) {}
+        showToast('Thank you! Your review has been posted.');
+        render();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => saveRev(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveRev('');
+      }
+    }
+
+    // 1. PRIVATE TOUR GUIDE BOOKING
+    function openGuideBookingModal() {
+      const d = DESTINATIONS[activeDest];
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">Private Tour Guide Booking — ${d.name}</h3>
+            <p class="text-xs text-slate-500">Certified, multilingual heritage guides for ${d.templeName}.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="submitGuideBooking(event)" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Preferred Language</label>
+              <select id="gd-lang" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                <option>English</option>
+                <option>French (Français)</option>
+                <option>German (Deutsch)</option>
+                <option>Spanish (Español)</option>
+                <option>Japanese (日本語)</option>
+                <option>Tamil (தமிழ்)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Tour Duration</label>
+                <select id="gd-dur" onchange="document.getElementById('gd-total').textContent = formatPrice(this.value === 'Full Day' ? ${d.guideRateINR} : Math.round(${d.guideRateINR} * 0.6))" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <option value="Full Day">Full Day (8 hrs)</option>
+                  <option value="Half Day">Half Day (4 hrs)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Tour Date</label>
+                <input id="gd-date" type="date" value="${today}" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Your Full Name</label>
+              <input id="gd-name" type="text" required placeholder="e.g. Thomas Weber" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Hotel / Pickup Point</label>
+              <input id="gd-pickup" type="text" required value="${d.hotels[0]?.name || d.name}" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-between">
+              <span class="text-xs font-semibold text-emerald-900 dark:text-emerald-200">Guide Fee</span>
+              <span id="gd-total" class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 tabular-nums">${formatPrice(d.guideRateINR)}</span>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+              Confirm Private Guide Booking
+            </button>
+          </div>
+        </form>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function submitGuideBooking(e) {
+      e.preventDefault();
+      const d = DESTINATIONS[activeDest];
+      const ref = 'GD-' + Math.floor(100000 + Math.random() * 900000);
+      const lang = document.getElementById('gd-lang').value;
+      const dur = document.getElementById('gd-dur').value;
+      const date = document.getElementById('gd-date').value;
+      const name = document.getElementById('gd-name').value.trim();
+      const total = document.getElementById('gd-total').textContent;
+
+      saveBookingRecord({ ref, type: 'Private Guide', title: `${lang} — ${dur}`, route: d.name, date, name, total });
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-8 max-w-md mx-auto text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-xl font-extrabold">Guide Booking Confirmed!</h3>
+          <p class="text-xs text-slate-500"><strong>${name}</strong>, your ${lang} (${dur}) guide for <strong>${d.name}</strong> is requested.</p>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs space-y-1 text-left">
+            <div class="flex justify-between"><span class="text-slate-500">Ref</span><span class="font-mono font-bold">${ref}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Date</span><span class="font-semibold">${date}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Total</span><span class="font-extrabold text-emerald-700">${total}</span></div>
+          </div>
+          <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">Done</button>
+        </div>
+      `;
+      lucide.createIcons();
+      showToast(`Guide booking ${ref} confirmed!`);
+    }
+
+    // 2. MY BOOKINGS DASHBOARD
+    function openMyBookingsModal() {
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">My Bookings (${myBookings.length})</h3>
+            <p class="text-xs text-slate-500">All your saved Hotels, Flights, Buses, Rapido rides &amp; Private Guides.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-3">
+          ${myBookings.length ? myBookings.map(b => `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 text-[10px] font-bold">${b.type}</span>
+                  <span class="font-mono text-xs font-bold">${b.ref}</span>
+                </div>
+                <div class="text-sm font-extrabold">${b.title}</div>
+                <div class="text-xs text-slate-500">${b.route} • ${b.date} • ${b.name}</div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${b.total}</span>
+                <button onclick="cancelBooking('${b.ref}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold transition">Cancel</button>
+              </div>
+            </div>
+          `).join('') : `
+            <div class="py-12 text-center space-y-2">
+              <i data-lucide="briefcase" class="w-8 h-8 mx-auto text-slate-300"></i>
+              <div class="text-sm font-bold text-slate-500">No bookings yet</div>
+              <p class="text-xs text-slate-400">Book a hotel, flight, bus, Rapido ride, or guide to see it here.</p>
+            </div>
+          `}
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // 3. INTERACTIVE TRIP BUDGET CALCULATOR
+    function openBudgetModal() {
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">Trip Budget Calculator (${activeCurr})</h3>
+            <p class="text-xs text-slate-500">Estimate your total Tamil Nadu heritage trip cost instantly.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Number of Days</label>
+              <input id="bg-days" type="number" min="1" max="30" value="4" oninput="calcBudget()" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Travelers</label>
+              <input id="bg-pax" type="number" min="1" max="20" value="2" oninput="calcBudget()" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Hotel Tier</label>
+              <select id="bg-tier" onchange="calcBudget()" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                <option value="2400">Budget Stay</option>
+                <option value="5200" selected>Boutique Heritage</option>
+                <option value="9500">Luxury Resort</option>
+              </select>
+            </div>
+          </div>
+          <div id="bg-breakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <div class="p-5 rounded-2xl bg-emerald-950 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-emerald-300 font-semibold">Estimated Total Trip Budget</div>
+              <div class="text-[11px] text-emerald-100/70">Includes Stay, Dining, Local Transport &amp; Guide</div>
+            </div>
+            <div id="bg-grand-total" class="text-3xl font-extrabold tabular-nums"></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+      calcBudget();
+    }
+
+    function calcBudget() {
+      const days = Math.max(1, +document.getElementById('bg-days').value || 1);
+      const pax = Math.max(1, +document.getElementById('bg-pax').value || 1);
+      const hotelPerNight = +document.getElementById('bg-tier').value || 5200;
+      const rooms = Math.ceil(pax / 2);
+      const stay = hotelPerNight * rooms * days;
+      const food = 1200 * pax * days;
+      const transport = 1800 * days;
+      const guide = 3500 * Math.max(1, Math.floor(days / 2));
+      const grand = stay + food + transport + guide;
+
+      document.getElementById('bg-breakdown').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-400">Hotels (${rooms} rm)</div><div class="text-sm font-extrabold mt-0.5 tabular-nums">${formatPrice(stay)}</div></div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-400">Dining</div><div class="text-sm font-extrabold mt-0.5 tabular-nums">${formatPrice(food)}</div></div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-400">Transport</div><div class="text-sm font-extrabold mt-0.5 tabular-nums">${formatPrice(transport)}</div></div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold uppercase text-slate-400">Private Guide</div><div class="text-sm font-extrabold mt-0.5 tabular-nums">${formatPrice(guide)}</div></div>
+      `;
+      document.getElementById('bg-grand-total').textContent = formatPrice(grand);
+    }
+
+    // 4. e-VISA & TRAVEL CHECKLIST
+    function openChecklistModal() {
+      const doneCount = CHECKLIST_ITEMS.filter(it => checklistState[it.id]).length;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold">e-Visa &amp; Travel Checklist (${doneCount}/${CHECKLIST_ITEMS.length})</h3>
+            <p class="text-xs text-slate-500">Tick items off as you prepare for Tamil Nadu. Saved automatically.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-2.5">
+          ${CHECKLIST_ITEMS.map(it => {
+            const checked = !!checklistState[it.id];
+            return `
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 cursor-pointer hover:border-emerald-400 transition">
+                <span class="flex items-center gap-3">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${it.id}')" class="w-4 h-4 accent-emerald-700 rounded" />
+                  <span class="text-xs font-semibold ${checked ? 'line-through text-slate-400' : ''}">${it.label}</span>
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500">${it.cat}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function toggleChecklistItem(id) {
+      checklistState[id] = !checklistState[id];
+      try { localStorage.setItem('wandervista_checklist', JSON.stringify(checklistState)); } catch (e) {}
+      openChecklistModal();
+    }
+
+    // 5. EMERGENCY & FOREIGNER SOS PANEL
+    let activeSosFilter = 'hospital';
+    let sosCoords = null;
+
+    function copyPhrase(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(`Copied: "${txt}"`);
+    }
+
+    function updateSosMap(type) {
+      if (type) activeSosFilter = type;
+      const d = DESTINATIONS[activeDest];
+      const mapEl = document.getElementById('sos-live-map');
+      const linkEl = document.getElementById('sos-map-link');
+      const statusEl = document.getElementById('sos-loc-label');
+      if (!mapEl) return;
+
+      const labelMap = {
+        hospital: 'Hospitals',
+        'police station': 'Police Stations',
+        pharmacy: 'Medical Shops / Pharmacies'
+      };
+      const where = sosCoords ? `${sosCoords.lat},${sosCoords.lng}` : `${d.name}, Tamil Nadu, India`;
+      const q = encodeURIComponent(`${activeSosFilter} near ${where}`);
+      mapEl.src = `https://maps.google.com/maps?q=${q}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+      if (linkEl) linkEl.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+      if (statusEl) statusEl.textContent = sosCoords
+        ? `Showing nearby ${labelMap[activeSosFilter]} around your live GPS location`
+        : `Showing ${labelMap[activeSosFilter]} near ${d.name} (tap "Use My Current Location" for live GPS)`;
+
+      document.querySelectorAll('.sos-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.type === activeSosFilter;
+        btn.className = `sos-filter-btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+          isActive
+            ? 'bg-rose-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`;
+      });
+    }
+
+    function locateForSos() {
+      if (!navigator.geolocation) {
+        showToast('Geolocation not supported in this browser.', 'error');
+        return;
+      }
+      showToast('Finding your current location...', 'info');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          sosCoords = { lat: pos.coords.latitude.toFixed(5), lng: pos.coords.longitude.toFixed(5) };
+          updateSosMap(activeSosFilter);
+          showToast('Map updated to your current location!');
+        },
+        () => showToast('Location permission denied. Showing destination area instead.', 'error')
+      );
+    }
+
+    function openSosModal() {
+      const phrases = [
+        { en: 'Thank you', ta: 'Nandri (நன்றி)' },
+        { en: 'How much is this?', ta: 'Idhu evvalavu? (இது எவ்வளவு?)' },
+        { en: 'Please take me to the temple', ta: 'Kovil-ukku kootitu ponga' },
+        { en: 'I need a doctor / hospital', ta: 'Enakku doctor venum' },
+        { en: 'Vegetarian food only', ta: 'Saiva unavu mattum' }
+      ];
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold text-rose-600 flex items-center gap-2"><i data-lucide="shield-alert" class="w-5 h-5"></i> Emergency &amp; Foreigner SOS</h3>
+            <p class="text-xs text-slate-500">Live nearby Hospitals, Police Stations &amp; Medical Shops, 24/7 helplines &amp; Embassy contacts.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-6">
+          <!-- LIVE NEARBY ESSENTIAL SERVICES MAP -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-rose-600"></i> Nearby Emergency Map
+                </h4>
+                <p id="sos-loc-label" class="text-[11px] text-slate-500 mt-0.5">Loading map...</p>
+              </div>
+              <button type="button" onclick="locateForSos()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i> Use My Current Location
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" data-type="hospital" onclick="updateSosMap('hospital')" class="sos-filter-btn">
+                <i data-lucide="hospital" class="w-4 h-4"></i> Hospitals
+              </button>
+              <button type="button" data-type="police station" onclick="updateSosMap('police station')" class="sos-filter-btn">
+                <i data-lucide="shield" class="w-4 h-4"></i> Police Stations
+              </button>
+              <button type="button" data-type="pharmacy" onclick="updateSosMap('pharmacy')" class="sos-filter-btn">
+                <i data-lucide="pill" class="w-4 h-4"></i> Medicals / Pharmacy
+              </button>
+            </div>
+            <div class="w-full h-72 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-200 dark:bg-slate-900">
+              <iframe id="sos-live-map" title="Emergency Map" width="100%" height="100%" frameborder="0" style="border:0" src="" allowfullscreen></iframe>
+            </div>
+            <div class="flex justify-end">
+              <a id="sos-map-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open in Google Maps App
+              </a>
+            </div>
+          </div>
+
+          <!-- QUICK CALL HELPLINES -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <a href="tel:112" class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-center card-lift">
+              <div class="text-2xl font-extrabold text-rose-600 tabular-nums">112</div>
+              <div class="text-[11px] font-bold text-rose-800 dark:text-rose-200">All Emergency</div>
+            </a>
+            <a href="tel:1363" class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-center card-lift">
+              <div class="text-2xl font-extrabold text-emerald-700 tabular-nums">1363</div>
+              <div class="text-[11px] font-bold text-emerald-900 dark:text-emerald-200">Tourist Helpline</div>
+            </a>
+            <a href="tel:100" class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 text-center card-lift">
+              <div class="text-2xl font-extrabold text-blue-700 dark:text-blue-400 tabular-nums">100</div>
+              <div class="text-[11px] font-bold text-blue-900 dark:text-blue-200">Police</div>
+            </a>
+            <a href="tel:108" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-center card-lift">
+              <div class="text-2xl font-extrabold text-amber-700 dark:text-amber-400 tabular-nums">108</div>
+              <div class="text-[11px] font-bold text-amber-900 dark:text-amber-200">Ambulance</div>
+            </a>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Embassy &amp; Consulate Contacts (Chennai)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><strong>US Consulate General:</strong> +91 44 2857 4000</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><strong>British Deputy High Commission:</strong> +91 44 4219 2151</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><strong>French Consulate:</strong> +91 44 2833 1086</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700"><strong>German Consulate:</strong> +91 44 2830 1500</div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Tamil Survival Phrases (Tap to Copy)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${phrases.map(p => `
+                <button onclick="copyPhrase('${p.ta.replace(/'/g, "\\'")}')" class="text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 flex items-center justify-between gap-2 transition">
+                  <div>
+                    <div class="text-xs font-bold">${p.en}</div>
+                    <div class="text-[11px] text-emerald-700 dark:text-emerald-400">${p.ta}</div>
+                  </div>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+      updateSosMap(activeSosFilter);
+    }
+
+    // 6. PRINTABLE ITINERARY
+    function printTripSummary() {
+      showToast('Opening print-friendly itinerary...', 'info');
+      setTimeout(() => window.print(), 250);
+    }
+
+    function render() {
+      const d = DESTINATIONS[activeDest];
+      const w = WEATHER_INFO[activeDest] || WEATHER_INFO.thiruvannamalai;
+
+      // Highlight active destination in sidebar
+      document.querySelectorAll('.dest-btn').forEach(btn => {
+        const isActive = btn.dataset.dest === activeDest;
+        btn.className = `dest-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left ${
+          isActive
+            ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      const galleryPhotos = adminPhotos.length
+        ? adminPhotos.map(p => ({ caption: p.caption, src: p.dataUrl }))
+        : d.photos.map(p => ({ caption: p.caption, src: p.url }));
+
+      const aboutText = (d.about && d.about[activeLang]) || d.about.en;
+
+      document.getElementById('app-content').innerHTML = `
+        <!-- HERO BANNER -->
+        <section class="hero-wrap relative rounded-3xl overflow-hidden bg-emerald-950 text-white shadow-xl">
+          <img src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="hero-zoom absolute inset-0 w-full h-full object-cover opacity-55" />
+          <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/60 to-transparent"></div>
+          <div class="relative p-6 sm:p-8 lg:p-10 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold">${d.name}</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">${w.temp} • ${w.cond}</span>
+            </div>
+            <div class="max-w-3xl space-y-2">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">${d.templeName}</h1>
+              <p class="text-sm sm:text-base text-emerald-100/90">${d.tagline}</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="openNearbyModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> Explore Nearby Places
+              </button>
+              <button onclick="openTravelBookingModal('flight')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-950 hover:bg-emerald-50 text-xs font-bold shadow-sm transition">
+                <i data-lucide="plane-takeoff" class="w-4 h-4"></i> Flights, Bus &amp; Rapido
+              </button>
+              <button onclick="openGuideBookingModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-white text-xs font-bold transition">
+                <i data-lucide="user-check" class="w-4 h-4"></i> Book Private Guide
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI STRIP -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Built Era</div>
+            <div class="text-sm font-extrabold mt-1">${d.quickFacts.era}</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Complex Area</div>
+            <div class="text-sm font-extrabold mt-1">${d.quickFacts.area}</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Main Tower</div>
+            <div class="text-sm font-extrabold mt-1">${d.quickFacts.tower}</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Local Weather</div>
+            <div class="text-sm font-extrabold mt-1 text-emerald-700 dark:text-emerald-400">${w.temp} • ${w.cond}</div>
+          </div>
+        </section>
+
+        <!-- TEMPLE OVERVIEW -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-extrabold flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5 h-5 text-emerald-700"></i>
+              Temple Overview (${activeLang.toUpperCase()})
+            </h2>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold">${d.timings}</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${aboutText}</p>
+
+          <div class="flex flex-wrap gap-2">
+            ${d.highlights.map(h => `<span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">${h}</span>`).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Presiding Deity</div>
+              <div class="text-xs font-bold">${d.quickFacts.deity}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Best Season to Visit</div>
+              <div class="text-xs font-bold">${d.bestSeason}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Major Festivals</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${d.festivals}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-slate-400">How to Reach</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${d.howToReach}</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20">
+            <div class="text-[11px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mb-1">Daily Pooja / Darshan Schedule</div>
+            <div class="text-xs text-emerald-900 dark:text-emerald-100">${d.poojaSchedule}</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended 1-Day Itinerary</div>
+              <div class="space-y-2">
+                ${d.itinerary.map(it => `
+                  <div class="flex items-start gap-3 text-xs">
+                    <span class="font-mono font-bold text-emerald-700 dark:text-emerald-400 shrink-0">${it.time}</span>
+                    <span class="text-slate-600 dark:text-slate-300">${it.act}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Must-Try Local Cuisine</div>
+              <div class="flex flex-wrap gap-2">
+                ${d.cuisine.map(c => `<span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">${c}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOREIGN VISITOR ESSENTIALS -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2 shadow-sm">
+            <div class="text-xs font-extrabold flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+              <i data-lucide="cloud-sun" class="w-4 h-4"></i> Local Weather &amp; Packing
+            </div>
+            <div class="text-2xl font-extrabold tabular-nums">${w.temp} <span class="text-xs font-semibold text-slate-500">Humidity ${w.humidity}</span></div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${w.tip}</p>
+          </div>
+          <button onclick="openChecklistModal()" class="text-left bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-2 shadow-sm card-lift">
+            <div class="text-xs font-extrabold flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+              <i data-lucide="check-square" class="w-4 h-4"></i> e-Visa &amp; Travel Checklist
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tick off Passport, India e-Visa, eSIM, cash &amp; temple dress code before you fly.</p>
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 pt-1">Open Checklist →</div>
+          </button>
+          <button onclick="openSosModal()" class="text-left bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-500/30 rounded-2xl p-5 space-y-2 shadow-sm card-lift">
+            <div class="text-xs font-extrabold flex items-center gap-2 text-rose-600 dark:text-rose-400">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i> Emergency &amp; Foreigner SOS
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">India 112 / Tourist Helpline 1363, Embassy contacts &amp; Tamil survival phrases.</p>
+            <div class="text-xs font-bold text-rose-600 dark:text-rose-400 pt-1">Open SOS Panel →</div>
+          </button>
+        </section>
+
+        <!-- PHOTOS GALLERY -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold">Photos — ${d.name} (10)</h2>
+            <button onclick="openPhotosModal()" class="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">View All Photos →</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            ${(adminPhotos.length ? adminPhotos.map(p => ({ caption: p.caption, src: p.dataUrl })) : ADMIN_DEFAULT_PHOTOS.map(p => ({ caption: p.caption, src: p.file }))).slice(0, 10).map(p => `
+              <div onclick="openLightbox('${p.src}', '${p.caption.replace(/'/g, "\\'")}')" class="cursor-pointer relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 shadow-sm card-lift">
+                <img src="${p.src}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${p.caption}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-0 inset-x-0 p-3 text-xs font-bold text-white leading-snug">${p.caption}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- TOP HOTELS -->
+        <section id="hotels" class="space-y-4 scroll-mt-20">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold">Top Hotels — ${d.name}</h2>
+              <p class="text-xs text-slate-500">Click any hotel card to view full details &amp; book your stay.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${d.hotels.map((h, i) => `
+              <button onclick="openHotelModal(${i})" class="text-left rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm card-lift flex flex-col">
+                <div class="relative aspect-[16/10] w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                  <img src="${HOTEL_IMG_POOL[i % HOTEL_IMG_POOL.length]}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${h.name}" class="w-full h-full object-cover" />
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-bold shadow">★ ${h.rating}</span>
+                </div>
+                <div class="p-4 space-y-2 flex-1 w-full">
+                  <div class="font-extrabold text-sm leading-snug">${h.name}</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${h.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-semibold">${t}</span>`).join('')}
+                  </div>
+                  <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+                    <span class="text-base font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPrice(h.priceINR)}<span class="text-[11px] font-medium text-slate-400"> / night</span></span>
+                    <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Book →</span>
+                  </div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- VISITOR REVIEWS & PHOTO UPLOAD -->
+        <section id="reviews" class="space-y-4 scroll-mt-20">
+          <div>
+            <h2 class="text-lg font-extrabold">Visitor Reviews &amp; Photos</h2>
+            <p class="text-xs text-slate-500">Share your experience and upload your favorite travel photo inside your review.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <form onsubmit="submitReview(event)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3 h-fit shadow-sm">
+              <h3 class="text-sm font-extrabold">Write a Review</h3>
+              <input id="rev-name" type="text" required placeholder="Your Name" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="rev-country" type="text" required placeholder="Country" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
+                <select id="rev-rating" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <option value="5">★★★★★ (5)</option>
+                  <option value="4">★★★★ (4)</option>
+                  <option value="3">★★★ (3)</option>
+                </select>
+              </div>
+              <textarea id="rev-text" rows="3" required placeholder="Share your trip experience..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1 text-slate-500">Attach Photo (Optional)</label>
+                <input id="rev-photo" type="file" accept="image/*" class="w-full text-[11px] text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">Post Review</button>
+            </form>
+
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 h-fit">
+              ${visitorReviews.map(r => `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2 shadow-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-extrabold">${r.name}</div>
+                      <div class="text-[10px] text-slate-400">${r.country}</div>
+                    </div>
+                    <span class="text-amber-500 text-xs">${'★'.repeat(r.rating || 5)}</span>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${r.text}</p>
+                  ${r.photo ? `<img src="${r.photo}" alt="Visitor photo" class="w-full h-36 object-cover rounded-xl mt-2" />` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+
+      updateBookingsBadge();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBookingsBadge();
+      render();
+    });
+  </script>
+<script>
+/* WanderVista — HD images from Wikimedia Commons (v2) */
+(() => {
+  // Your own photos win. Example: 'Parvathamalai': 'images/parvatham.jpg'
+  const OWN_PHOTOS = {};
+
+  const CACHE_KEY = 'wv_images_v5';
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; } catch (e) {}
+
+  // Gallery: [caption, search words, file name must match]
+  const tvm = /arunachal|annamalai|t(h)?iruvannamalai/i;
+  const tnj = /brihad|t(h)?an(j|ch)av|tanjore/i;
+  const try_ = /sriranga|sri ranga|rock ?fort|tiruchi|trichy/i;
+  const kmb = /kumbakonam|mahama|kumbes|sarangapani|airavat|darasuram/i;
+  const GALLERY = {
+    thiruvannamalai: [
+      ['Annamalaiyar Temple', 'Annamalaiyar Temple', tvm],
+      ['Temple Gopurams', 'Arunachalesvara Temple gopuram', tvm],
+      ['Arunachala Hill', 'Arunachala hill Tiruvannamalai', tvm],
+      ['Karthigai Deepam', 'Karthigai Deepam Tiruvannamalai', /deepam/i],
+      ['Rajagopuram', 'Tiruvannamalai temple gopuram', /(?=.*(arunachal|annamalai|t(h)?iruvannamalai))(?=.*(gopur|tower))/i]
+    ],
+    thanjavur: [
+      ['Brihadeeswarar Temple', 'Brihadisvara Temple Thanjavur', tnj],
+      ['Great Nandi', 'Nandi Brihadisvara Thanjavur', /nandi/i],
+      ['Thanjavur Palace', 'Thanjavur Maratha Palace', tnj],
+      ['Thanjavur', 'Thanjavur big temple', tnj]
+    ],
+    trichy: [
+      ['Srirangam Temple', 'Srirangam Ranganathaswamy temple', try_],
+      ['Srirangam Gopuram', 'Srirangam gopuram', try_],
+      ['Rockfort', 'Rockfort Tiruchirappalli', try_],
+      ['Trichy', 'Tiruchirappalli temple', try_]
+    ],
+    kumbakonam: [
+      ['Mahamaham Tank', 'Mahamaham tank Kumbakonam', /mahama/i],
+      ['Sarangapani Temple', 'Sarangapani Temple Kumbakonam', /sarangapani/i],
+      ['Darasuram', 'Airavatesvara Temple Darasuram', kmb],
+      ['Kumbeswarar Temple', 'Kumbeswarar Temple Kumbakonam', kmb],
+      ['Kumbakonam', 'Kumbakonam temple', kmb]
+    ]
+  };
+
+  // Nearby places: part of the place name -> [search, file must match, area search]
+  const PLACES = [
+    ['Sathanur', 'Sathanur Dam', /sath?anur/i],
+    ['Javvathu', 'Javadi Hills', /javad|jawad|javvad|jamunamara/i],
+    ['Parvathamalai', 'Parvathamalai', /parvatha/i],
+    ['Ramana', 'Ramana Ashram Tiruvannamalai', /ramana/i],
+    ['Gingee', 'Gingee Fort', /gingee|senji|rajagiri/i],
+    ['Munnurmangalam', 'Pachaiamman temple', /munnurmangalam/i, 'Chengam'],
+    ['Chengam', 'Chengam temple', /chengam/i, 'Thenpennai river'],
+    ['Padavedu', 'Padavedu temple', /padavedu|renuga/i, 'Javadi Hills'],
+    ['Virupaksha', 'Virupaksha cave Arunachala', /virupaksha|skanda/i, 'Arunachala hill'],
+    ['Thennangur', 'Thennangur temple', /thennangur|tennangur/i],
+    ['Gangaikonda', 'Gangaikonda Cholapuram temple', /gangaikonda/i],
+    ['Maratha Palace', 'Thanjavur Maratha Palace', /palace/i],
+    ['Saraswathi Mahal', 'Saraswathi Mahal Library', /saraswat|sarasvat/i, 'Thanjavur Palace'],
+    ['Airavatesvara', 'Airavatesvara Temple Darasuram', /airavat|darasuram/i],
+    ['Thiruvaiyaru', 'Thiruvaiyaru', /t(h)?iruvaiy?aru|thiruvaiyar/i, 'Kaveri river Thanjavur'],
+    ['Swamimalai', 'Swamimalai temple', /swamimalai/i],
+    ['Punnainallur', 'Punnainallur Mariamman temple', /punnai/i],
+    ['Alangudi', 'Alangudi temple', /alangudi/i],
+    ['Manora', 'Manora Fort Thanjavur', /manora/i],
+    ['Kallanai', 'Kallanai dam', /kallanai|anicut/i],
+    ['Rockfort', 'Rockfort Tiruchirappalli', /rock ?fort/i],
+    ['Jambukeswarar', 'Jambukeswarar temple Thiruvanaikaval', /jambukes|[tv]hiruvanai|thiruvanaik/i],
+    ['Samayapuram', 'Samayapuram Mariamman temple', /samayapuram/i],
+    ['Mukkombu', 'Mukkombu', /mukkombu|upper anai?cut/i, 'Kaveri river Tiruchirappalli'],
+    ['Lourdes', 'Lourdes Church Tiruchirappalli', /lourdes/i],
+    ['Viralimalai', 'Viralimalai', /viralimalai/i],
+    ['Puliyancholai', 'Puliyancholai', /puliyan/i, 'Kolli Hills'],
+    ['Butterfly', 'Butterfly park Srirangam', /butterfly/i],
+    ['Pachamalai', 'Pachaimalai hills', /pacha(i)?malai/i],
+    ['Mahamaham', 'Mahamaham tank', /mahama/i],
+    ['Sarangapani', 'Sarangapani Temple Kumbakonam', /sarangapani/i],
+    ['Uppiliappan', 'Uppiliappan temple', /uppili|oppili/i],
+    ['Thirunageswaram', 'Thirunageswaram temple', /t(h)?irunages/i],
+    ['Degree Coffee', 'South Indian filter coffee', /coffee/i],
+    ['Patteeswaram', 'Patteeswaram temple', /pat+eeswar/i],
+    ['Thingaloor', 'Thingalur temple', /thingal/i]
+  ];
+
+  const clean = v => String(v || '').replace(/<[^>]*>/g, '').replace(/[<>"]/g, '').trim();
+  const credit = i => ({
+    by: clean(i.extmetadata?.Artist?.value) || 'Wikimedia Commons contributor',
+    licence: clean(i.extmetadata?.LicenseShortName?.value) || 'see source page',
+    page: i.descriptionurl
+  });
+  const credits = {};
+
+  async function search(query, mustMatch) {
+    if (!cache[query]) {
+      const url = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
+        action: 'query', format: 'json', origin: '*',
+        generator: 'search', gsrnamespace: '6', gsrlimit: '30',
+        gsrsearch: query + ' filetype:bitmap',
+        prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1920'
+      });
+      try {
+        const data = await (await fetch(url)).json();
+        const list = Object.values(data.query?.pages || {})
+          .sort((a, b) => a.index - b.index)
+          .filter(p => !/\b(map|plan|logo|drawing)\b/i.test(p.title))
+          .map(p => ({ title: p.title, ...p.imageinfo?.[0] }))
+          .filter(i => i.mime === 'image/jpeg');
+        const score = i => (i.width >= 1600 ? 2 : 0) + (i.width > i.height ? 1 : 0);
+        list.sort((a, b) => score(b) - score(a));
+        const hd = list.filter(i => i.width >= 1920 && i.height >= 1080);
+        const items = (hd.length ? hd : list).map(i => ({ title: i.title, url: (i.thumburl || i.url).replace(/'/g, '%27'), ...credit(i) }));
+        if (items.length) cache[query] = items;
+      } catch (e) {
+        console.warn('Image search failed:', query, e);
+      }
+    }
+    const hits = (cache[query] || []).filter(i => !mustMatch || mustMatch.test(i.title));
+    hits.forEach(i => { credits[i.url] = i; });
+    return hits.map(i => i.url);
+  }
+
+  async function gallery(key) {
+    const found = [];
+    for (const [caption, query, re] of GALLERY[key]) {
+      found.push({ caption, urls: await search(query, re) });
+    }
+    // Take one from each subject in turn until there are 10
+    const photos = [], used = new Set();
+    for (let round = 0; round < 30 && photos.length < 12; round++) {
+      for (const f of found) {
+        const url = f.urls[round];
+        if (url && !used.has(url) && photos.length < 12) {
+          used.add(url);
+          photos.push({ caption: round ? f.caption + ' — view ' + (round + 1) : f.caption, url });
+        }
+      }
+    }
+    return photos;
+  }
+
+  async function placeImage(place, d) {
+    const own = OWN_PHOTOS[place.name];
+    if (own) { place.img = own; return; }
+    const row = PLACES.find(r => place.name.includes(r[0]));
+    let url = row && (await search(row[1], row[2]))[0];
+    if (!url) {
+      // No photo of this place: use an area photo and say so
+      url = (row && row[3] && (await search(row[3]))[0]) || d.heroImg;
+      place.desc += ' (Photo: representative view, not this exact spot.)';
+    }
+    place.img = url;
+  }
+
+  const originalRender = window.render;
+  const originalPhotos = window.openPhotosModal;
+  const useTownPhotos = () => {
+    const list = DESTINATIONS[activeDest].photos.map(p => ({ caption: p.caption, file: p.url }));
+    ADMIN_DEFAULT_PHOTOS.splice(0, ADMIN_DEFAULT_PHOTOS.length, ...list);
+  };
+  window.render = () => { useTownPhotos(); originalRender(); };
+  window.openPhotosModal = () => { useTownPhotos(); originalPhotos(); };
+
+  // Brighter banner photo
+  const style = document.createElement('style');
+  style.textContent = '.hero-wrap .hero-zoom { opacity: .85 !important; } .hero-wrap h1, .hero-wrap p { text-shadow: 0 2px 10px rgba(0,0,0,.8); }' +
+    'img[src*="wikimedia.org"] { filter: saturate(1.08) contrast(1.03); }';
+  document.head.appendChild(style);
+
+  const loads = url => new Promise(done => {
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.onload = () => done(true);
+    img.onerror = () => done(false);
+    img.src = url;
+  });
+
+  // Hotel stock photos: only the ones that really load are used
+  const HOTEL_IDS = [
+    '1566073771259-6a8506099945', '1582719478250-c89cae4dc85b', '1542314831-068cd1dbfeeb',
+    '1571896349842-33c89424de2d', '1551882547-ff40c63fe5fa', '1520250497591-112f2f40a3f4',
+    '1564501049412-61c2a3083791', '1578683010236-d716f9a3f461', '1611892440504-42a792e24d32',
+    '1590490360182-c33d57733427', '1445019980597-93fa8acb246c', '1496417263034-38ec4f0b665a',
+    '1618773928121-c32242e63f39', '1522708323590-d24dbb6b0267'
+  ];
+  async function loadHotels() {
+    const urls = HOTEL_IDS.map(id => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=1920&q=90');
+    const ok = await Promise.all(urls.map(loads));
+    const good = urls.filter((u, i) => ok[i]);
+    if (good.length) HOTEL_IMG_POOL.splice(0, HOTEL_IMG_POOL.length, ...good);
+    render();
+  }
+
+  // Label stock hotel photos and list the photo credits
+  function labelAndCredit() {
+    document.querySelectorAll('img').forEach(img => {
+      const box = img.parentElement;
+      const old = box.querySelector('.wv-rep');
+      if (old) old.remove();
+      if (!img.src.includes('images.unsplash.com')) return;
+      const tag = document.createElement('span');
+      tag.className = 'wv-rep';
+      tag.textContent = 'Representative image';
+      tag.style.cssText = 'position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:2px 8px;border-radius:6px';
+      box.appendChild(tag);
+    });
+    // Button that opens the hotel's own photos on Google Maps (no key needed)
+    const town = DESTINATIONS[activeDest];
+    town.hotels.forEach(h => {
+      document.querySelectorAll('img').forEach(img => {
+        const box = img.parentElement;
+        if (img.alt !== h.name || box.querySelector('.wv-real')) return;
+        const btn = document.createElement('span');
+        btn.className = 'wv-real';
+        btn.textContent = '📷 Real photos ↗';
+        btn.style.cssText = 'position:absolute;right:8px;bottom:8px;background:#047857;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;cursor:pointer';
+        btn.onclick = e => {
+          e.stopPropagation();
+          window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.name + ', ' + town.name), '_blank', 'noopener');
+        };
+        box.appendChild(btn);
+      });
+    });
+    const main = document.getElementById('app-content');
+    if (!main) return;
+    const used = new Set();
+    Object.values(DESTINATIONS).forEach(d => {
+      [d.heroImg, ...d.photos.map(p => p.url), ...(d.nearby || []).map(n => n.img)].forEach(u => used.add(u));
+    });
+    const rows = [...used].filter(u => credits[u]).map(u => {
+      const c = credits[u];
+      return '<li><a href="' + c.page + '" target="_blank" rel="noopener">' + clean(c.title).replace('File:', '') +
+        '</a> — ' + c.by + ' (' + c.licence + ')</li>';
+    }).join('');
+    let foot = document.getElementById('wv-credits');
+    if (!foot) {
+      foot = document.createElement('details');
+      foot.id = 'wv-credits';
+      foot.style.cssText = 'font-size:12px;opacity:.8';
+      main.appendChild(foot);
+    }
+    foot.innerHTML = '<summary>Photo credits (Wikimedia Commons, Unsplash)</summary><ul>' + rows + '</ul>';
+  }
+
+  // Real hotel photos: images/hotels/<exact hotel name>.jpg
+  function useHotelPhotos() {
+    Object.values(DESTINATIONS).flatMap(d => d.hotels || []).forEach(h => {
+      document.querySelectorAll('img').forEach(async img => {
+        if (img.alt !== h.name) return;
+        const url = 'images/hotels/' + encodeURIComponent(h.name) + '.jpg';
+        if (await loads(url)) { img.src = url; img.addEventListener('load', labelAndCredit, { once: true }); }
+      });
+    });
+  }
+  const renderTown = window.render;
+  window.render = () => { renderTown(); labelAndCredit(); useHotelPhotos(); };
+  const originalHotel = window.openHotelModal;
+  window.openHotelModal = i => { originalHotel(i); labelAndCredit(); useHotelPhotos(); };
+
+  // Real hotel photos from the official Google Places API (needs your key)
+  const GOOGLE_KEY = '';
+  const googleHotels = {};
+  let googleReady;
+  function loadGoogle() {
+    return googleReady ||= new Promise((ok, fail) => {
+      window.wvGoogle = () => ok(google.maps.importLibrary('places'));
+      const sc = document.createElement('script');
+      sc.src = 'https://maps.googleapis.com/maps/api/js?loading=async&callback=wvGoogle&key=' + GOOGLE_KEY;
+      sc.onerror = fail;
+      document.head.appendChild(sc);
+    });
+  }
+  function findHotel(name, town) {
+    return googleHotels[name] ||= loadGoogle().then(async ({ Place }) => {
+      const { places } = await Place.searchByText({
+        textQuery: name + ', ' + town + ', Tamil Nadu',
+        fields: ['displayName', 'photos'], maxResultCount: 1
+      });
+      const place = places[0];
+      // Skip if Google returned a differently named business
+      const word = name.replace(/^(hotel|the|sri|sree) /i, '').split(' ')[0].toLowerCase();
+      if (!place?.photos?.length || !place.displayName.toLowerCase().includes(word)) return null;
+      const photo = place.photos[0];
+      return { url: photo.getURI({ maxWidth: 1200 }), by: photo.authorAttributions[0]?.displayName || '' };
+    }).catch(e => { console.warn('Google photo failed:', name, e); return null; });
+  }
+  function useGooglePhotos() {
+    if (GOOGLE_KEY.length < 30) return;
+    const d = DESTINATIONS[activeDest];
+    d.hotels.forEach(async h => {
+      const found = await findHotel(h.name, d.name);
+      if (!found) return;
+      document.querySelectorAll('img').forEach(img => {
+        if (img.alt !== h.name) return;
+        img.src = found.url;
+        const box = img.parentElement;
+        box.querySelector('.wv-rep')?.remove();
+        const tag = document.createElement('span');
+        tag.className = 'wv-rep';
+        tag.textContent = 'Photo: ' + found.by + ' · Google Maps';
+        tag.style.cssText = 'position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:2px 8px;border-radius:6px';
+        box.appendChild(tag);
+      });
+    });
+  }
+  const renderStock = window.render;
+  window.render = () => { renderStock(); useGooglePhotos(); };
+  const openStock = window.openHotelModal;
+  window.openHotelModal = i => { openStock(i); useGooglePhotos(); };
+
+  async function loadImages() {
+    for (const [key, d] of Object.entries(DESTINATIONS)) {
+      const photos = await gallery(key);
+      if (key === 'thiruvannamalai') {
+        // A Commons "Quality image" goes first and on the banner
+        const best = 'https://commons.wikimedia.org/wiki/Special:FilePath/' +
+          encodeURIComponent('Thiruvannamalai, Arunachalesvara Temple, Annamalaiyar Temple, India.jpg') + '?width=1920';
+        if (await loads(best)) {
+          const title = 'File:Thiruvannamalai, Arunachalesvara Temple, Annamalaiyar Temple, India.jpg';
+          let info = { descriptionurl: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(title) };
+          try {
+            const data = await (await fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
+              action: 'query', format: 'json', origin: '*', titles: title, prop: 'imageinfo', iiprop: 'url|extmetadata'
+            }))).json();
+            info = Object.values(data.query.pages)[0].imageinfo[0];
+          } catch (e) {}
+          credits[best] = { title, ...credit(info) };
+          // the same file can also come from the search: keep only one copy
+          for (let i = photos.length - 1; i >= 0; i--) {
+            if (credits[photos[i].url]?.title === title) photos.splice(i, 1);
+          }
+          photos.unshift({ caption: 'Annamalaiyar Temple', url: best });
+        }
+      }
+      // box 8 was asked to be changed: drop it so the next photo moves in
+      if (key === 'thiruvannamalai' && photos.length > 7) photos.splice(7, 1);
+      photos.splice(10);
+      if (photos.length) { d.photos = photos; d.heroImg = photos[0].url; }
+      await Promise.all(d.nearby.map(p => placeImage(p, d)));
+      if (key === activeDest) render();
+    }
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+  }
+
+  window.addEventListener('DOMContentLoaded', () => { loadHotels(); loadImages(); });
+})();
+</script>
+</body>
+</html>
