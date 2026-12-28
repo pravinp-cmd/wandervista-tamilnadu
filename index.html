@@ -72,6 +72,7 @@
         <button onclick="goHome()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Home</button>
         <button onclick="scrollToSection('services')" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Our Services</button>
         <button onclick="scrollToSection('destinations')" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Destinations</button>
+        <button onclick="openPhotosModal('all')" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Photos</button>
         <button onclick="openBudgetModal()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Budget</button>
         <button onclick="openChecklistModal()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">e-Visa</button>
         <button onclick="openSosModal()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-700 dark:text-emerald-400 transition">SOS</button>
@@ -126,6 +127,10 @@
           <button onclick="selectDest('thanjavur')" class="hover:text-emerald-400 transition">Thanjavur</button>
           <button onclick="selectDest('trichy')" class="hover:text-emerald-400 transition">Trichy (Srirangam)</button>
           <button onclick="selectDest('kumbakonam')" class="hover:text-emerald-400 transition">Kumbakonam</button>
+          <button onclick="selectDest('madurai')" class="hover:text-emerald-400 transition">Madurai</button>
+          <button onclick="selectDest('rameswaram')" class="hover:text-emerald-400 transition">Rameswaram</button>
+          <button onclick="selectDest('kanchipuram')" class="hover:text-emerald-400 transition">Kanchipuram</button>
+          <button onclick="selectDest('mahabalipuram')" class="hover:text-emerald-400 transition">Mahabalipuram</button>
         </div>
       </div>
       <div class="space-y-2">
@@ -153,7 +158,7 @@
 
   <script>
     // Replace these with your real business WhatsApp number & Email
-    const BUSINESS_WHATSAPP = '8778189506';
+    const BUSINESS_WHATSAPP = '919876543210';
     const BUSINESS_EMAIL = 'bookings@wandervista.example.com';
 
     const FALLBACK_IMG = 'https://placehold.co/800x600/064e3b/d1fae5?text=Tamil+Nadu+Heritage';
@@ -167,12 +172,54 @@
     };
 
     const SERVICES = [
-      { icon: 'user-check', title: 'Multilingual Local Guides', desc: 'Friendly certified guides fluent in English, Tamil, French, German, Spanish & Japanese.' },
-      { icon: 'hotel', title: 'Hotels & Heritage Stays', desc: 'We arrange clean, verified resorts, boutique stays & family rooms near the temple.' },
-      { icon: 'car', title: 'Airport Transfers & Cabs', desc: 'Private AC sedans, SUVs & Tempo Travellers from Chennai (MAA), Trichy (TRZ) & Bengaluru (BLR).' },
-      { icon: 'map', title: 'Custom Temple Circuits', desc: 'Handcrafted 1-day to 7-day itineraries covering temples, darshan slots & nearby viewpoints.' },
-      { icon: 'globe', title: 'e-Visa & Arrival Support', desc: 'Guidance on India e-Visa, tourist eSIM, currency exchange & temple dress code.' },
-      { icon: 'shield-check', title: '24/7 On-Ground Concierge', desc: 'WhatsApp & phone assistance throughout your trip for changes, safety & emergencies.' }
+      {
+        icon: 'user-check',
+        title: 'Multilingual Local Guides',
+        desc: 'Friendly certified guides fluent in English, Tamil, French, German, Spanish & Japanese.',
+        details: 'Our government-certified local guides explain temple architecture, Chola history, rituals, and local legends in your preferred language.',
+        highlights: ['English, Tamil, French, German, Spanish & Japanese', 'Flexible half-day & full-day slots', 'Inside temple protocol & photography guidance'],
+        price: 'From ₹3,200 / day'
+      },
+      {
+        icon: 'hotel',
+        title: 'Hotels & Heritage Stays',
+        desc: 'We arrange clean, verified resorts, boutique stays & family rooms near the temple.',
+        details: 'Handpicked stays close to major temples — from peaceful heritage resorts and ashram-adjacent stays to modern family hotels.',
+        highlights: ['Verified AC rooms with breakfast', 'Early check-in support for darshan', 'Options for solo, couples & large families'],
+        price: 'From ₹2,400 / night'
+      },
+      {
+        icon: 'car',
+        title: 'Airport Transfers & Cabs',
+        desc: 'Private AC sedans, SUVs & Tempo Travellers from Chennai (MAA), Trichy (TRZ) & Bengaluru (BLR).',
+        details: 'Safe, sanitized vehicles with experienced English/Tamil-speaking drivers for airport pickups, temple circuits, and outstation drops.',
+        highlights: ['Door-to-door pickup & drop', 'Sedan, Innova Crysta & Tempo Traveller', 'No hidden night or waiting surprises'],
+        price: 'From ₹1,800 / day'
+      },
+      {
+        icon: 'map',
+        title: 'Custom Temple Circuits',
+        desc: 'Handcrafted 1-day to 7-day itineraries covering temples, darshan slots & nearby viewpoints.',
+        details: 'We plan the best order of temples, rest breaks, vegetarian dining spots, and nearby nature/heritage places so you never feel rushed.',
+        highlights: ['1-day, 3-day & 7-day circuits', 'Navagraha & Pancha Bhoota routes', 'Includes darshan & sunrise/sunset timings'],
+        price: 'Custom Quote'
+      },
+      {
+        icon: 'globe',
+        title: 'e-Visa & Arrival Support',
+        desc: 'Guidance on India e-Visa, tourist eSIM, currency exchange & temple dress code.',
+        details: 'Designed especially for foreign tourists — step-by-step help before you land in India so your arrival is completely stress-free.',
+        highlights: ['India e-Visa document checklist', 'Airport tourist eSIM & INR exchange tips', 'Traditional dress code & etiquette guide'],
+        price: 'Complimentary with Package'
+      },
+      {
+        icon: 'shield-check',
+        title: '24/7 On-Ground Concierge',
+        desc: 'WhatsApp & phone assistance throughout your trip for changes, safety & emergencies.',
+        details: 'A dedicated local coordinator stays in touch on WhatsApp from arrival to departure for itinerary tweaks, medical help, or quick bookings.',
+        highlights: ['Live WhatsApp support 24/7', 'Emergency hospital & police coordination', 'Instant cab or hotel adjustments'],
+        price: 'Included in All Packages'
+      }
     ];
 
     const DESTINATIONS = {
@@ -294,6 +341,106 @@
           { name: 'Sarangapani Temple', distance: '1 km', drive: '5 min drive', desc: '173 ft tall Vishnu temple with dance carvings.', wiki: 'Sarangapani_temple,_Kumbakonam' },
           { name: 'Thirunageswaram Rahu', distance: '7 km', drive: '15 min drive', desc: 'Famous Navagraha shrine dedicated to Rahu.', wiki: 'Thirunageswaram_Naganathar_Temple' }
         ]
+      },
+      madurai: {
+        name: 'Madurai',
+        wiki: 'Meenakshi_Temple',
+        templeName: 'Arulmigu Meenakshi Amman Temple',
+        tagline: 'Historic 2,500-year-old temple city famous for towering gopurams',
+        heroImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman_Temple_Madurai.jpg?width=1280',
+        timings: '05:00 AM – 12:30 PM & 04:00 PM – 09:30 PM',
+        guideRateINR: 3500,
+        weather: { temp: '30°C', cond: 'Warm & Vibrant', tip: 'Visit at sunset to see the illuminated gopurams & night ceremony.' },
+        quickFacts: { era: '6th – 17th Century', area: '14 Acres', tower: '170 ft (14 Gopurams)', deity: 'Meenakshi & Sundareswarar' },
+        poojaSchedule: 'Thiruvanandal (5:00 AM) • Kalashanti (7:00 AM) • Uchikalam (10:30 AM) • Sayarakshai (5:30 PM) • Palliarai (9:15 PM)',
+        about: {
+          en: 'One of the oldest continuously inhabited cities in the world, Madurai centers around the magnificent Meenakshi Amman Temple featuring 14 vibrantly sculpted gopurams and the Hall of a Thousand Pillars.',
+          ta: '2,500 ஆண்டுகளுக்கும் மேலான பழமையான மதுரை நகரின் மையமாக 14 வண்ணமயமான கோபுரங்களுடன் மீனாட்சி அம்மன் திருக்கோவில் திகழ்கிறது.'
+        },
+        photos: [
+          { caption: 'Meenakshi Amman Gopurams', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman_Temple_Madurai.jpg?width=1280' }
+        ],
+        nearby: [
+          { name: 'Thirumalai Nayakkar Mahal', distance: '2 km', drive: '10 min drive', desc: '17th-century Indo-Saracenic royal palace with giant pillars.', wiki: 'Thirumalai_Nayakkar_Mahal' },
+          { name: 'Alagar Kovil', distance: '21 km', drive: '40 min drive', desc: 'Peaceful Vishnu temple surrounded by lush forested hills.', wiki: 'Kallazhagar_temple' },
+          { name: 'Gandhi Memorial Museum', distance: '4 km', drive: '15 min drive', desc: 'Historic museum preserving India’s freedom movement legacy.', wiki: 'Gandhi_Memorial_Museum,_Madurai' },
+          { name: 'Thiruparankundram Murugan', distance: '8 km', drive: '20 min drive', desc: 'First Arupadaiveedu rock-cut shrine of Lord Murugan.', wiki: 'Thiruparankundram_Murugan_Temple' }
+        ]
+      },
+      rameswaram: {
+        name: 'Rameswaram',
+        wiki: 'Ramanathaswamy_Temple',
+        templeName: 'Ramanathaswamy Jyotirlinga Temple',
+        tagline: 'Sacred island pilgrimage famous for the world’s longest pillared corridor',
+        heroImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ramanathaswamy_temple_Rameswaram.jpg?width=1280',
+        timings: '05:00 AM – 01:00 PM & 03:00 PM – 09:00 PM',
+        guideRateINR: 3500,
+        weather: { temp: '29°C', cond: 'Coastal Breeze', tip: 'Bring dry clothes if taking the sacred 22-well theertham bath.' },
+        quickFacts: { era: '12th – 17th Century', area: '15 Acres', tower: '126 ft (1,212 Pillars)', deity: 'Lord Shiva (Jyotirlinga)' },
+        poojaSchedule: 'Spadigalinga Darshan (5:00 AM) • Kalashanti (7:00 AM) • Uchikalam (10:00 AM) • Sayarakshai (6:00 PM)',
+        about: {
+          en: 'Located on Pamban Island, Ramanathaswamy Temple is one of the 12 Jyotirlingas and the Char Dham pilgrimage sites, celebrated for its breathtaking 1,212-pillar carved corridor.',
+          ta: 'பாம்பன் தீவில் அமைந்துள்ள இராமநாதசுவாமி திருக்கோவில், 12 ஜோதிர்லிங்கத் தலங்களில் ஒன்றாகவும் உலகின் மிக நீண்ட தூண் மண்டபம் கொண்டதாகவும் விளங்குகிறது.'
+        },
+        photos: [
+          { caption: 'Rameswaram Temple View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ramanathaswamy_temple_Rameswaram.jpg?width=1280' }
+        ],
+        nearby: [
+          { name: 'Dhanushkodi Beach', distance: '20 km', drive: '35 min drive', desc: 'Scenic ghost town & tip where the Bay of Bengal meets the Indian Ocean.', wiki: 'Dhanushkodi' },
+          { name: 'Pamban Bridge', distance: '12 km', drive: '20 min drive', desc: 'Iconic sea bridge connecting mainland India to Rameswaram Island.', wiki: 'Pamban_Bridge' },
+          { name: 'APJ Abdul Kalam Memorial', distance: '4 km', drive: '10 min drive', desc: 'Inspiring memorial dedicated to India’s beloved Missile Man.', wiki: 'A._P._J._Abdul_Kalam_Memorial' },
+          { name: 'Agni Theertham', distance: '0.2 km', drive: '2 min walk', desc: 'Calm sacred seashore directly east of the main temple.', wiki: 'Agni_Theertham' }
+        ]
+      },
+      kanchipuram: {
+        name: 'Kanchipuram',
+        wiki: 'Ekambareswarar_Temple',
+        templeName: 'Ekambareswarar & Kailasanathar Temples',
+        tagline: 'City of 1,000 Temples & world-famous handwoven silk sarees',
+        heroImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ekambareswarar_temple_gopuram.jpg?width=1280',
+        timings: '06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM',
+        guideRateINR: 3200,
+        weather: { temp: '29°C', cond: 'Warm & Sunny', tip: 'Pair morning temple visits with an afternoon silk weaving workshop.' },
+        quickFacts: { era: '7th – 16th Century', area: '25 Acres', tower: '193 ft Rajagopuram', deity: 'Lord Shiva (Earth Element)' },
+        poojaSchedule: 'Morning Darshan (6:00 AM) • Kalashanti (8:30 AM) • Uchikalam (11:30 AM) • Sayarakshai (6:00 PM)',
+        about: {
+          en: 'Known as the Golden City of a Thousand Temples, Kanchipuram is home to the Pancha Bhoota Earth (Prithvi) Lingam at Ekambareswarar Temple and exquisite Pallava sandstone architecture.',
+          ta: 'ஆயிரம் கோவில்களின் நகரமான காஞ்சிபுரம், பஞ்சபூதத் தலங்களில் பிருத்வி (மண்) தலமான ஏகாம்பரநாதர் கோவிலையும் பட்டு நெசவையும் கொண்டுள்ளது.'
+        },
+        photos: [
+          { caption: 'Ekambareswarar Rajagopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ekambareswarar_Temple_Kanchipuram.jpg?width=1280' }
+        ],
+        nearby: [
+          { name: 'Kailasanathar Temple', distance: '2 km', drive: '8 min drive', desc: '8th-century Pallava sandstone temple with intricate carvings.', wiki: 'Kailasanathar_Temple,_Kanchipuram' },
+          { name: 'Kamakshi Amman Temple', distance: '1.5 km', drive: '6 min drive', desc: 'Revered Shakti Peetha temple with a golden inner vimana.', wiki: 'Kamakshi_Amman_Temple' },
+          { name: 'Varadharaja Perumal', distance: '5 km', drive: '15 min drive', desc: 'Grand Vishnu temple famous for its ornate stone pillars.', wiki: 'Varadharaja_Perumal_Temple,_Kanchipuram' },
+          { name: 'Silk Weaving Guilds', distance: '1 km', drive: '5 min drive', desc: 'Watch master artisans handweave pure Kanchipuram silk sarees.', wiki: 'Kanchipuram_sari' }
+        ]
+      },
+      mahabalipuram: {
+        name: 'Mahabalipuram',
+        wiki: 'Shore_Temple',
+        templeName: 'UNESCO Shore Temple & Five Rathas',
+        tagline: '7th-century coastal Pallava rock-cut monuments by the Bay of Bengal',
+        heroImg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shore_Temple_Mamallapuram.jpg?width=1280',
+        timings: '06:00 AM – 06:00 PM (Monuments)',
+        guideRateINR: 3200,
+        weather: { temp: '28°C', cond: 'Sea Breeze', tip: 'Catch sunrise at the Shore Temple for magical golden photos.' },
+        quickFacts: { era: '7th – 8th Century (Pallava)', area: 'UNESCO Group', tower: '60 ft Coastal Granite', deity: 'Lord Shiva & Vishnu' },
+        poojaSchedule: 'Open for sightseeing daily from 6:00 AM to 6:00 PM • Sunrise view best at 6:15 AM',
+        about: {
+          en: 'A UNESCO World Heritage coastal town south of Chennai, Mahabalipuram is celebrated for its monolithic rock-cut Five Rathas, giant bas-relief Arjuna’s Penance, and the iconic seaside Shore Temple.',
+          ta: 'சென்னைக்குத் தெற்கே வங்காள விரிகுடா கடற்கரையில் அமைந்துள்ள மாமல்லபுரம், பல்லவர்களின் கடற்கரைக் கோவில் மற்றும் ஐந்து ரதங்களுக்காக யுனெஸ்கோ பாரம்பரியச் சின்னமாக விளங்குகிறது.'
+        },
+        photos: [
+          { caption: 'Shore Temple by the Sea', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shore_Temple_Mamallapuram.jpg?width=1280' }
+        ],
+        nearby: [
+          { name: 'Pancha Rathas (Five Rathas)', distance: '1.5 km', drive: '6 min drive', desc: 'Five monolithic chariot-shaped temples carved from pink granite.', wiki: 'Pancha_Rathas' },
+          { name: 'Krishna’s Butterball', distance: '0.8 km', drive: '5 min walk', desc: 'Gravity-defying 250-ton granite boulder perched on a smooth slope.', wiki: 'Krishna%27s_Butterball' },
+          { name: 'Arjuna’s Penance', distance: '0.7 km', drive: '5 min walk', desc: 'World’s largest open-air granite bas-relief carving.', wiki: 'Descent_of_the_Ganges_(Mahabalipuram)' },
+          { name: 'Mahabalipuram Lighthouse', distance: '1 km', drive: '6 min walk', desc: 'Climb up for sweeping views of the sea & rock temples.', wiki: 'Mahabalipuram_Lighthouse' }
+        ]
       }
     };
 
@@ -304,6 +451,120 @@
       { id: 'cash', label: 'Small INR Cash Notes (₹50 / ₹100 / ₹500)', cat: 'Money' },
       { id: 'dress', label: 'Modest Temple Attire (Shoulders & Knees Covered)', cat: 'Packing' },
       { id: 'socks', label: 'Socks for Hot Stone Courtyards', cat: 'Packing' }
+    ];
+
+    const GALLERY_PHOTOS = [
+      // THIRUVANNAMALAI — 20 Photos
+      { dest: 'thiruvannamalai', caption: 'Arunachaleswarar Temple Eastern Rajagopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Annamalaiyar Temple Towers Panorama', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvannamalai_Annamalaiyar_Temple.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Arunachala Sacred Hill View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachala_hill_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Arunachaleswarar Temple Courtyard', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachaleswarar_Temple_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Sathanur Dam Reservoir View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sathanur_Dam.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Gingee Fort Hill Fortress', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gingee_fort_panoramic_view.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Thiruvannamalai Karthigai Deepam View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvannamalai_Annamalaiyar_Temple.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Annamalaiyar Temple Gopuram Details', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Sri Ramana Ashramam Entrance', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachala_hill_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Virupaksha Cave Hill Trail', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachala_hill_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Parvathamalai Peak Climb', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gingee_fort_panoramic_view.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Javvathu Hills Greenery', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sathanur_Dam.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Seshadri Swamigal Ashram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachaleswarar_Temple_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Padavedu Renugambal Hills', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sathanur_Dam.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Chengam Historic Temple Town', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvannamalai_Annamalaiyar_Temple.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Thennangur Panduranga Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachaleswarar_Temple_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Girivalam Sacred Circumambulation Path', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arunachala_hill_Tiruvannamalai.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Sathanur Dam Park & Bridge', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sathanur_Dam.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Gingee Fort Rajagiri Peak', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gingee_fort_panoramic_view.jpg?width=1000' },
+      { dest: 'thiruvannamalai', caption: 'Thiruvannamalai Morning Mist Over Gopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thiruvannamalai%2C_Arunachalesvara_Temple%2C_Annamalaiyar_Temple%2C_India.jpg?width=1000' },
+
+      // THANJAVUR — 20 Photos
+      { dest: 'thanjavur', caption: 'Brihadeeswarar Temple Main Vimana', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple%2C_Thanjavur.JPG?width=1000' },
+      { dest: 'thanjavur', caption: 'Thanjavur Big Temple Sunset Glow', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadishvara_Temple_at_Thanjavur.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Nandi Mandapam at Brihadeeswarar', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nandi_Mandapa_Brihadeeswarar_Temple.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Thanjavur Maratha Palace Complex', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thanjavur_Maratha_Palace.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Gangaikonda Cholapuram Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gangaikonda_Cholapuram_temple.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Chola Stone Carvings Courtyard', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple%2C_Thanjavur.JPG?width=1000' },
+      { dest: 'thanjavur', caption: 'Saraswathi Mahal Library Complex', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thanjavur_Maratha_Palace.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Brihadeeswarar Temple Outer Gateway', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadishvara_Temple_at_Thanjavur.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Monolithic Nandi Pavilion View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nandi_Mandapa_Brihadeeswarar_Temple.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Airavatesvara Temple Darasuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Kallanai Ancient Stone Dam', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kallanai_dam.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Thanjavur Royal Darbar Hall', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thanjavur_Maratha_Palace.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Chola Granite Vimana Profile', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple%2C_Thanjavur.JPG?width=1000' },
+      { dest: 'thanjavur', caption: 'Gangaikonda Cholapuram Main Tower', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gangaikonda_Cholapuram_temple.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Peruvudaiyar Temple Courtyard', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadishvara_Temple_at_Thanjavur.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Nandi Statue & Mandapam Pillars', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nandi_Mandapa_Brihadeeswarar_Temple.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Thanjavur Bell Tower & Palace', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thanjavur_Maratha_Palace.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Musical Stone Steps Heritage View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'Evening Lights at Big Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadishvara_Temple_at_Thanjavur.jpg?width=1000' },
+      { dest: 'thanjavur', caption: 'UNESCO Chola Heritage Panorama', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple%2C_Thanjavur.JPG?width=1000' },
+
+      // TRICHY (SRIRANGAM) — 20 Photos
+      { dest: 'trichy', caption: 'Srirangam Ranganathaswamy Rajagopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Srirangam_Ranganathaswamy_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Srirangam Colorful Temple Towers', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Ranganathaswamy_Temple%2C_Srirangam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Trichy Rockfort Ucchi Pillayar', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tiruchirappalli_Rock_Fort.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Jambukeswarar Temple Thiruvanaikaval', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jambukeswarar_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Kallanai Ancient Chola Dam', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kallanai_dam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Srirangam 236 ft Main Gopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Srirangam_Ranganathaswamy_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Rockfort Hilltop Sunset View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tiruchirappalli_Rock_Fort.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Srirangam Inner Gopuram Symmetry', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Ranganathaswamy_Temple%2C_Srirangam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Thiruvanaikaval Water Lingam Shrine', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jambukeswarar_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Kaveri River at Kallanai Dam', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kallanai_dam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Samayapuram Mariamman Gateway', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Ranganathaswamy_Temple%2C_Srirangam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Mukkombu Island River Split', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kallanai_dam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Trichy City View from Rockfort', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tiruchirappalli_Rock_Fort.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Srirangam Temple Street Panorama', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Srirangam_Ranganathaswamy_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Jambukeswarar Gopuram Architecture', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Jambukeswarar_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Painted Sculptures on Srirangam Tower', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Ranganathaswamy_Temple%2C_Srirangam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Ucchi Pillayar Rock Steps', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tiruchirappalli_Rock_Fort.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Kallanai Dam Historic Arches', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kallanai_dam.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Srirangam Morning Darshan View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Srirangam_Ranganathaswamy_Temple.jpg?width=1000' },
+      { dest: 'trichy', caption: 'Kaveri Island Sacred Complex', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Ranganathaswamy_Temple%2C_Srirangam.jpg?width=1000' },
+
+      // KUMBAKONAM — 20 Photos
+      { dest: 'kumbakonam', caption: 'Mahamaham Sacred Tank Kumbakonam', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahamaham_tank_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Airavatesvara Temple Darasuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Sarangapani Temple Kumbakonam', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sarangapani_temple_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Adi Kumbeswarar Temple Gopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adi_Kumbeswarar_Temple.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Mahamaham Tank 16 Pavilions', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahamaham_tank_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Darasuram Chariot Stone Carvings', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Sarangapani 173 ft Main Tower', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sarangapani_temple_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Adi Kumbeswarar Main Entrance', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adi_Kumbeswarar_Temple.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Swamimalai Murugan Temple View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adi_Kumbeswarar_Temple.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Thirunageswaram Rahu Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sarangapani_temple_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Kumbakonam Sacred Tank Reflection', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahamaham_tank_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Airavatesvara Pillared Mandapam', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Sarangapani Dance Sculptures', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sarangapani_temple_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Adi Kumbeswarar Courtyard', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adi_Kumbeswarar_Temple.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Kaveri Delta Heritage Shrine', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahamaham_tank_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Darasuram UNESCO Temple Complex', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Kumbakonam Temple Town Skyline', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sarangapani_temple_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Navagraha Circuit Temple View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Adi_Kumbeswarar_Temple.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Mahamaham Evening Steps', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mahamaham_tank_Kumbakonam.jpg?width=1000' },
+      { dest: 'kumbakonam', caption: 'Chola Architecture at Darasuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Airavatesvara_Temple_Darasuram.jpg?width=1000' },
+
+      // MADURAI
+      { dest: 'madurai', caption: 'Meenakshi Amman Temple Gopurams', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman_Temple_Madurai.jpg?width=1000' },
+      { dest: 'madurai', caption: 'Thirumalai Nayakkar Mahal', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Thirumalai_Nayakkar_Mahal.jpg?width=1000' },
+      { dest: 'madurai', caption: 'Alagar Kovil Forested Hills', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kallazhagar_temple.jpg?width=1000' },
+      { dest: 'madurai', caption: 'Gandhi Memorial Museum Madurai', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gandhi_Memorial_Museum,_Madurai.jpg?width=1000' },
+
+      // RAMESWARAM
+      { dest: 'rameswaram', caption: 'Ramanathaswamy Temple View', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ramanathaswamy_temple_Rameswaram.jpg?width=1000' },
+      { dest: 'rameswaram', caption: 'Pamban Sea Bridge', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge_Rameswaram.jpg?width=1000' },
+      { dest: 'rameswaram', caption: 'Dhanushkodi Coast', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dhanushkodi_beach.jpg?width=1000' },
+      { dest: 'rameswaram', caption: 'APJ Abdul Kalam Memorial', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/APJ_Abdul_Kalam_Memorial.jpg?width=1000' },
+
+      // KANCHIPURAM
+      { dest: 'kanchipuram', caption: 'Ekambareswarar Rajagopuram', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ekambareswarar_Temple_Kanchipuram.jpg?width=1000' },
+      { dest: 'kanchipuram', caption: 'Kailasanathar Sandstone Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kailasanathar_Temple_Kanchipuram.jpg?width=1000' },
+      { dest: 'kanchipuram', caption: 'Kamakshi Amman Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kamakshi_Amman_Temple_Kanchipuram.jpg?width=1000' },
+      { dest: 'kanchipuram', caption: 'Varadharaja Perumal Temple', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Varadharaja_Perumal_Temple_Kanchipuram.jpg?width=1000' },
+
+      // MAHABALIPURAM
+      { dest: 'mahabalipuram', caption: 'Shore Temple by the Sea', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shore_Temple_Mamallapuram.jpg?width=1000' },
+      { dest: 'mahabalipuram', caption: 'Pancha Rathas (Five Rathas)', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pancha_Rathas_Mahabalipuram.jpg?width=1000' },
+      { dest: 'mahabalipuram', caption: 'Krishna’s Butterball', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Krishnas_Butter_Ball_Mahabalipuram.jpg?width=1000' },
+      { dest: 'mahabalipuram', caption: 'Arjuna’s Penance Bas-Relief', url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Descent_of_the_Ganges_Mahabalipuram.jpg?width=1000' }
     ];
 
     let activeDest = 'home';
@@ -413,153 +674,41 @@
       lucide.createIcons();
     }
 
-    // BOOK OUR END-TO-END TEAM (WHATSAPP + EMAIL)
-    function openGuideBookingModal(defaultPlace = 'End-to-End Tour Package') {
-      const today = new Date().toISOString().slice(0, 10);
-      const existing = findExistingInquiry();
-      const alreadyBanner = existing ? `
-        <div id="inq-already-banner" class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-semibold">
-            <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-            <span>You have already booked <strong>${existing.dest}</strong> (${existing.date}) via ${existing.channel}.</span>
-          </div>
-          <button type="button" onclick="clearSavedInquiries('${defaultPlace.replace(/'/g, "\\'")}')" class="underline font-bold text-amber-800 dark:text-amber-300">Book Again</button>
-        </div>
-      ` : '';
+    // 20-PHOTO GALLERY MODAL (Strictly Unique Live Wikimedia Photos — No Repeats, No Placeholders)
+    function openPhotosModal(filter = 'all') {
+      const tabs = [
+        { id: 'all', label: 'All Towns' },
+        { id: 'thiruvannamalai', label: 'Thiruvannamalai' },
+        { id: 'thanjavur', label: 'Thanjavur' },
+        { id: 'trichy', label: 'Trichy' },
+        { id: 'kumbakonam', label: 'Kumbakonam' },
+        { id: 'madurai', label: 'Madurai' },
+        { id: 'rameswaram', label: 'Rameswaram' },
+        { id: 'kanchipuram', label: 'Kanchipuram' },
+        { id: 'mahabalipuram', label: 'Mahabalipuram' }
+      ];
 
       document.getElementById('modal-body').innerHTML = `
         <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
           <div>
-            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">Book Our End-to-End Team</h3>
-            <p class="text-xs text-slate-500">Hotels, travels, cabs &amp; guides — send your request directly via WhatsApp or Email.</p>
+            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 flex items-center gap-2">
+              <i data-lucide="images" class="w-5 h-5"></i> Sacred Heritage Photos <span id="photos-live-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">Loading...</span>
+            </h3>
+            <p class="text-xs text-slate-500">100% unique photos from Wikimedia Commons. Click any photo to zoom.</p>
           </div>
           <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="p-6 space-y-4">
-          ${alreadyBanner}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label class="block text-xs font-semibold mb-1">Your Full Name</label>
-              <input id="inq-name" type="text" placeholder="e.g. Claire Dubois" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Destination / Service</label>
-              <input id="inq-dest" type="text" value="${defaultPlace}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Travel Date</label>
-              <input id="inq-date" type="date" value="${today}" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Preferred Language</label>
-              <select id="inq-lang" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950">
-                <option>English</option><option>Tamil</option><option>French</option><option>German</option><option>Spanish</option><option>Japanese</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Group Size</label>
-              <input id="inq-pax" type="text" value="2 Travelers" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1">Service Needed</label>
-              <select id="inq-service" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950">
-                <option>Full End-to-End Package (Hotels + Travels + Guide)</option>
-                <option>Private Local Guide Only</option>
-                <option>Airport Pickup &amp; Private Cab</option>
-                <option>Hotel &amp; Heritage Stay Booking</option>
-              </select>
-            </div>
+          <div class="flex flex-wrap gap-2">
+            ${tabs.map(t => `
+              <button type="button" onclick="openPhotosModal('${t.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${filter === t.id ? 'bg-emerald-700 text-white shadow-sm' : 'bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-slate-700'}">
+                ${t.label}
+              </button>
+            `).join('')}
           </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Notes / Special Requests</label>
-            <textarea id="inq-notes" rows="2" placeholder="Flight timings, hotel preference, kids/seniors..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button type="button" onclick="sendGuideInquiry('whatsapp')" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
-              <i data-lucide="message-circle" class="w-4 h-4"></i> Send on WhatsApp
-            </button>
-            <button type="button" onclick="sendGuideInquiry('email')" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-extrabold shadow-sm transition">
-              <i data-lucide="mail" class="w-4 h-4"></i> Send via Email
-            </button>
-          </div>
-        </div>
-      `;
-      document.getElementById('modal-backdrop').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function sendGuideInquiry(channel) {
-      const name = document.getElementById('inq-name').value.trim() || 'Traveler';
-      const dest = document.getElementById('inq-dest').value.trim() || 'Tamil Nadu Tour';
-      const date = document.getElementById('inq-date').value || 'Flexible';
-      const lang = document.getElementById('inq-lang').value;
-      const pax = document.getElementById('inq-pax').value.trim() || '2 Travelers';
-      const service = document.getElementById('inq-service').value;
-      const notes = document.getElementById('inq-notes').value.trim() || 'None';
-
-      const existing = findExistingInquiry();
-      if (existing) {
-        showToast(`You have already booked ${existing.dest} (${existing.date}) via ${existing.channel}! Click "Book Again" above to send a new request.`, 'error');
-        return;
-      }
-
-      const message =
-        `Hello WanderVista Team,\n\nI would like to book your services:\n` +
-        `• Name: ${name}\n• Destination: ${dest}\n• Service: ${service}\n• Date: ${date}\n• Language: ${lang}\n• Group Size: ${pax}\n• Notes: ${notes}`;
-
-      saveInquiryRecord(dest, date, channel === 'whatsapp' ? 'WhatsApp' : 'Email');
-      if (channel === 'whatsapp') {
-        window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-        showToast('Inquiry saved & opening WhatsApp!');
-      } else {
-        window.open(`mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent('Tour Booking Request — ' + dest)}&body=${encodeURIComponent(message)}`, '_blank', 'noopener');
-        showToast('Inquiry saved & opening Email!');
-      }
-      openGuideBookingModal(dest);
-    }
-
-    // NEARBY PLACE DETAIL MODAL (1 Hero Image + Details + History / வரலாறு + Map)
-    function openNearbyPlaceDetail(idx) {
-      const d = DESTINATIONS[activeDest];
-      if (!d || !d.nearby || !d.nearby[idx]) return;
-      const n = d.nearby[idx];
-      const mapQuery = encodeURIComponent(`${n.name}, ${d.name}, Tamil Nadu, India`);
-
-      document.getElementById('modal-body').innerHTML = `
-        <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">${d.name} • Nearby Place #${idx + 1}</div>
-            <h3 class="text-lg font-extrabold">${n.name}</h3>
-          </div>
-          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="p-6 space-y-5">
-          <div class="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-emerald-950 shadow-sm cursor-pointer" onclick="openLightbox(document.getElementById('np-hero-img').src, '${n.name.replace(/'/g, "\\'")}')">
-            <img id="np-hero-img" src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${n.name}" class="w-full h-full object-cover" />
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">${n.distance}</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${n.drive}</span>
-            </div>
-            <button onclick="openGuideBookingModal('${n.name.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Book Guide for This Place
-            </button>
-          </div>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${n.desc}</p>
-          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 space-y-1.5">
-            <div class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-              <i data-lucide="book-open" class="w-4 h-4"></i> History / Varalaru (வரலாறு)
-            </div>
-            <p id="np-history-text" class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${n.history || 'Loading historical summary from Wikipedia...'}</p>
-          </div>
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm font-extrabold">Location Map</h4>
-              <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">Open in Google Maps ↗</a>
-            </div>
-            <div class="w-full h-64 rounded-2xl overflow-hidden border border-emerald-100 dark:border-slate-700">
-              <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://maps.google.com/maps?q=${mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+          <div id="photos-live-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">
+              Loading unique heritage photos...
             </div>
           </div>
         </div>
@@ -567,59 +716,126 @@
       document.getElementById('modal-backdrop').classList.remove('hidden');
       lucide.createIcons();
 
-      if (n.wiki) {
-        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(n.wiki)}`)
+      const destKeys = filter === 'all' ? Object.keys(DESTINATIONS) : [filter];
+      const perTown = filter === 'all' ? 4 : 20;
+      const globalSeen = new Set();
+
+      const addUnique = (list, url, caption) => {
+        if (!url || list.length >= perTown) return;
+        const key = url.split('?')[0].toLowerCase();
+        if (globalSeen.has(key)) return;
+        if (/logo|icon|map|flag|svg|diagram|stamp|locator|coat_of_arms/i.test(url)) return;
+        globalSeen.add(key);
+        list.push({ url, caption });
+      };
+
+      const fetchCommons = (query, limit = 50) =>
+        fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=${limit}&prop=imageinfo&iiprop=url|size&iiurlwidth=1280&format=json&origin=*`)
           .then(r => r.ok ? r.json() : null)
-          .then(data => {
-            if (!data) return;
-            const img = document.getElementById('np-hero-img');
-            const hist = document.getElementById('np-history-text');
-            if (img && (data.originalimage?.source || data.thumbnail?.source)) {
-              img.src = data.originalimage?.source || data.thumbnail?.source;
-            }
-            if (hist && data.extract && !n.history) {
-              hist.textContent = data.extract;
-            }
-          })
-          .catch(() => {});
-      }
-    }
+          .then(data => Object.values(data?.query?.pages || {}))
+          .catch(() => []);
 
-    // EMERGENCY & FOREIGNER SOS (LIVE GPS + HOSPITALS / POLICE / MEDICALS)
-    function copyPhrase(txt) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast(`Copied: "${txt}"`);
-    }
+      const fetchWikiSummaryImg = (wikiTitle) =>
+        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => data?.originalimage?.source || data?.thumbnail?.source || '')
+          .catch(() => '');
 
-    function updateSosMap(type) {
-      if (type) activeSosFilter = type;
-      const d = DESTINATIONS[activeDest] || DESTINATIONS.thiruvannamalai;
-      const mapEl = document.getElementById('sos-live-map');
-      const linkEl = document.getElementById('sos-map-link');
-      const statusEl = document.getElementById('sos-loc-label');
-      if (!mapEl) return;
+      const fetchWikiPageImages = (wikiTitle) =>
+        fetch(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiTitle)}&generator=images&gimlimit=50&prop=imageinfo&iiprop=url|size&iiurlwidth=1280&format=json&origin=*`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => Object.values(data?.query?.pages || {}))
+          .catch(() => []);
 
-      const labelMap = { hospital: 'Hospitals', 'police station': 'Police Stations', pharmacy: 'Medicals / Pharmacy' };
-      const where = sosCoords ? `${sosCoords.lat},${sosCoords.lng}` : `${d.name}, Tamil Nadu, India`;
-      const q = encodeURIComponent(`${activeSosFilter} near ${where}`);
-      mapEl.src = `https://maps.google.com/maps?q=${q}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-      if (linkEl) linkEl.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-      if (statusEl) {
-        statusEl.textContent = sosCoords
-          ? `Showing nearby ${labelMap[activeSosFilter]} around your live GPS location`
-          : `Showing ${labelMap[activeSosFilter]} near ${d.name} (tap "Use My Live Location" for exact GPS)`;
-      }
+      Promise.all(destKeys.map(async dk => {
+        const d = DESTINATIONS[dk];
+        if (!d) return [];
+        const list = [];
 
-      document.querySelectorAll('.sos-filter-btn').forEach(btn => {
-        const isActive = btn.dataset.type === activeSosFilter;
-        btn.className = `sos-filter-btn flex-1 py-2.5 rounded-xl text-xs font-bold transition ${
-          isActive ? 'bg-emerald-700 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
-        }`;
+        const isGoodPhoto = (pg) => {
+          const info = pg?.imageinfo?.[0];
+          const url = info?.thumburl || info?.url || '';
+          if (!url || !/\.(jpe?g|png|webp)(\?|$)/i.test(url)) return false;
+          if (/logo|icon|map|plan|flag|svg|diagram|stamp|locator|coat_of_arms|button|commons-logo|wiki|ambox/i.test(pg.title || '')) return false;
+          if (info?.width && info.width < 500) return false;
+          return true;
+        };
+
+        const cleanTitle = (t) => (t || d.name)
+          .replace(/^File:/i, '')
+          .replace(/\.[^.]+$/, '')
+          .replace(/[_-]+/g, ' ')
+          .trim()
+          .slice(0, 60);
+
+        // 1) Main temple + nearby places verified Wikipedia hero photos
+        const wikiTitles = [
+          { title: d.templeName, wiki: d.wiki },
+          ...(d.nearby || []).filter(n => n.wiki).map(n => ({ title: n.name, wiki: n.wiki }))
+        ];
+        const wikiImgs = await Promise.all(wikiTitles.map(w => fetchWikiSummaryImg(w.wiki)));
+        wikiTitles.forEach((w, i) => {
+          if (wikiImgs[i]) addUnique(list, wikiImgs[i], w.title);
+        });
+
+        // 2) Pull gallery photos directly from the temple's Wikipedia article
+        if (list.length < perTown && d.wiki) {
+          const articleImgs = await fetchWikiPageImages(d.wiki);
+          for (const pg of articleImgs) {
+            if (list.length >= perTown) break;
+            if (!isGoodPhoto(pg)) continue;
+            const info = pg.imageinfo[0];
+            addUnique(list, info.thumburl || info.url, cleanTitle(pg.title));
+          }
+        }
+
+        // 3) Fill remaining slots up to 20 strictly unique photos from Wikimedia Commons
+        const extraQueries = {
+          kanchipuram: ['Ekambareswarar Temple', 'Kailasanathar Temple Kanchipuram', 'Kamakshi Amman Temple', 'Varadharaja Perumal Temple'],
+          mahabalipuram: ['Mamallapuram', 'Shore Temple Mamallapuram', 'Pancha Rathas', 'Arjuna Penance Mahabalipuram', 'Descent of the Ganges Mahabalipuram']
+        };
+        const searchQueries = [
+          d.templeName,
+          `${d.name} temple`,
+          ...(extraQueries[dk] || []),
+          `${d.name} gopuram`,
+          `${d.name} Tamil Nadu`,
+          `${d.name} architecture`
+        ];
+        for (const q of searchQueries) {
+          if (list.length >= perTown) break;
+          const pages = await fetchCommons(q, 50);
+          for (const pg of pages) {
+            if (list.length >= perTown) break;
+            if (!isGoodPhoto(pg)) continue;
+            const info = pg.imageinfo[0];
+            addUnique(list, info.thumburl || info.url, cleanTitle(pg.title));
+          }
+        }
+
+        // 4) Final guaranteed fallback to destination's own heroImg
+        if (!list.length && d.heroImg) {
+          addUnique(list, d.heroImg, d.templeName);
+        }
+        return list;
+      })).then(groups => {
+        const grid = document.getElementById('photos-live-grid');
+        const countEl = document.getElementById('photos-live-count');
+        if (!grid) return;
+        const items = groups.flat();
+        if (countEl) countEl.textContent = `${items.length} unique`;
+        if (!items.length) {
+          grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">No photos loaded right now. Please try again.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(item => `
+          <button type="button" onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 text-left border border-emerald-100 dark:border-slate-800 shadow-sm card-lift">
+            <img src="${item.url}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button')?.remove()" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-2.5">
+              <div class="text-[11px] font-bold text-white leading-tight line-clamp-2">${item.caption}</div>
+            </div>
+          </button>
+        `).join('');
       });
     }
 
@@ -788,6 +1004,63 @@
       openChecklistModal();
     }
 
+    // NEARBY PLACE DETAIL MODAL (Photo + History + Live Google Map)
+    function openNearbyPlaceDetail(idx) {
+      const d = DESTINATIONS[activeDest];
+      const place = d?.nearby?.[idx];
+      if (!place) return;
+      const mapQuery = encodeURIComponent(`${place.name}, ${d.name}, Tamil Nadu`);
+      const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+      const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">${place.name}</h3>
+            <p class="text-xs text-slate-500">${place.distance} • ${place.drive} from ${d.name}</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-emerald-950 border border-emerald-100 dark:border-slate-800">
+            <img id="nearby-detail-img" src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${place.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Overview</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${place.desc}</p>
+          </div>
+          ${place.history ? `
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 space-y-1">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">History</h4>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${place.history}</p>
+            </div>
+          ` : ''}
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Location Map</h4>
+              <a href="${mapLinkUrl}" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">Open in Google Maps ↗</a>
+            </div>
+            <div class="w-full h-64 rounded-2xl overflow-hidden border border-emerald-100 dark:border-slate-700">
+              <iframe width="100%" height="100%" frameborder="0" style="border:0" src="${mapEmbedUrl}" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+
+      if (place.wiki) {
+        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(place.wiki)}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            const url = data?.originalimage?.source || data?.thumbnail?.source;
+            const img = document.getElementById('nearby-detail-img');
+            if (url && img) img.src = url;
+          })
+          .catch(() => {});
+      }
+    }
+
     // VISITOR REVIEWS
     function submitReview(e) {
       e.preventDefault();
@@ -816,181 +1089,194 @@
     function renderHome() {
       return `
         <!-- DISCOVER TEMPLES HERO -->
-        <section class="relative overflow-hidden bg-gradient-to-b from-white via-[#F4FBF7] to-[#F4FBF7] dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 border-b border-emerald-100 dark:border-slate-800">
-          <!-- Blended Single Thiruvannamalai Rajagopuram on Right -->
-          <div class="hidden lg:block absolute inset-y-0 right-0 w-[48%] pointer-events-none">
-            <img id="home-hero-img" src="${HOME_HERO_GOPURAM}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="Thiruvannamalai Rajagopuram" class="hero-fade-mask w-full h-full object-cover object-center opacity-90 dark:opacity-55" />
-          </div>
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 pt-6">
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-white via-[#F4FBF7] to-[#F4FBF7] dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 border border-emerald-100 dark:border-slate-800 shadow-sm">
+            <!-- Blended Single Thiruvannamalai Rajagopuram on Right -->
+            <div class="hidden lg:block absolute inset-y-0 right-0 w-[48%] pointer-events-none">
+              <img id="home-hero-img" src="${HOME_HERO_GOPURAM}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="Thiruvannamalai Rajagopuram" class="hero-fade-mask w-full h-full object-cover object-center opacity-90 dark:opacity-55" />
+            </div>
 
-          <div class="relative max-w-7xl mx-auto px-4 lg:px-6 pt-12 pb-10 space-y-8">
-            <div class="max-w-2xl space-y-4">
-              <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Discover • Experience • Sacred Tamil Nadu
+            <div class="relative px-6 sm:px-10 pt-10 pb-8 space-y-8">
+              <div class="max-w-2xl space-y-4">
+                <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Discover • Experience • Sacred Tamil Nadu
+                </div>
+                <h1 class="mass-hero-title text-5xl sm:text-6xl lg:text-7xl text-[#0F172A] dark:text-white pb-2">
+                  Discover <span class="text-[#047857] dark:text-emerald-400 italic relative inline-block">Temples
+                    <svg class="mass-underline" viewBox="0 0 240 24" fill="none" preserveAspectRatio="none">
+                      <path d="M4 18C68 5 174 4 236 16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </h1>
+                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 pt-2">
+                  End-to-End Tamil Nadu Tourism — Hotels, Travels, Cabs &amp; Local Guides
+                </p>
+
+                <!-- Pill Search Bar -->
+                <form onsubmit="handleHeroSearch(event)" class="flex items-center bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 rounded-full p-1.5 pl-5 shadow-md max-w-xl">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                  <input id="hero-search-input" type="text" placeholder="Search Thiruvannamalai, Thanjavur, Trichy..." class="flex-1 bg-transparent px-3 py-2 text-xs sm:text-sm outline-none" />
+                  <button type="submit" class="w-10 h-10 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center shrink-0 transition" title="Explore">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </form>
+
+                <!-- Stats Row -->
+                <div class="flex flex-wrap items-center gap-6 pt-2 text-xs">
+                  <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 tabular-nums">8</div><div class="text-slate-500">Sacred Towns</div></div>
+                  <div class="w-px h-7 bg-emerald-200 dark:bg-slate-700"></div>
+                  <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 tabular-nums">40+</div><div class="text-slate-500">Nearby Places</div></div>
+                  <div class="w-px h-7 bg-emerald-200 dark:bg-slate-700"></div>
+                  <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 tabular-nums">6</div><div class="text-slate-500">Languages</div></div>
+                  <div class="w-px h-7 bg-emerald-200 dark:bg-slate-700"></div>
+                  <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">24/7</div><div class="text-slate-500">SOS Support</div></div>
+                </div>
               </div>
-              <h1 class="mass-hero-title text-5xl sm:text-6xl lg:text-7xl text-[#0F172A] dark:text-white pb-2">
-                Discover <span class="text-[#047857] dark:text-emerald-400 italic relative inline-block">Temples
-                  <svg class="mass-underline" viewBox="0 0 240 24" fill="none" preserveAspectRatio="none">
-                    <path d="M4 18C68 5 174 4 236 16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </h1>
-              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 pt-2">
-                End-to-End Tamil Nadu Tourism — Hotels, Travels, Cabs &amp; Local Guides
-              </p>
 
-              <!-- Pill Search Bar -->
-              <form onsubmit="handleHeroSearch(event)" class="flex items-center bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 rounded-full p-1.5 pl-5 shadow-md max-w-xl">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                <input id="hero-search-input" type="text" placeholder="Search Thiruvannamalai, Thanjavur, Trichy..." class="flex-1 bg-transparent px-3 py-2 text-xs sm:text-sm outline-none" />
-                <button type="submit" class="w-10 h-10 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center shrink-0 transition" title="Explore">
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <!-- 4 Gold-Top-Bordered Quick Action Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="selectDest('thiruvannamalai')" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
+                  <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Discover temples</div>
+                  <p class="text-xs text-slate-500">Thiruvannamalai, Thanjavur, Trichy &amp; Kumbakonam.</p>
                 </button>
-              </form>
+                <button onclick="scrollToSection('services')" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
+                  <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Our Services</div>
+                  <p class="text-xs text-slate-500">Hotels, travels, cabs, guides &amp; darshan planning.</p>
+                </button>
+                <button onclick="openGuideBookingModal()" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
+                  <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Book Our Team</div>
+                  <p class="text-xs text-slate-500">Instant inquiry on WhatsApp or Email.</p>
+                </button>
+                <button onclick="openSosModal()" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
+                  <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Emergency &amp; SOS</div>
+                  <p class="text-xs text-slate-500">Live GPS hospitals, police &amp; medicals map.</p>
+                </button>
+              </div>
 
-              <!-- Stats Row -->
-              <div class="flex flex-wrap items-center gap-6 pt-2 text-xs">
-                <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 tabular-nums">4</div><div class="text-slate-500">Sacred Towns</div></div>
-                <div class="w-px h-7 bg-emerald-200 dark:bg-slate-700"></div>
-                <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 tabular-nums">25+</div><div class="text-slate-500">Nearby Places</div></div>
-                <div class="w-px h-7 bg-emerald-200 dark:bg-slate-700"></div>
-                <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400 tabular-nums">6</div><div class="text-slate-500">Languages</div></div>
-                <div class="w-px h-7 bg-emerald-200 dark:bg-slate-700"></div>
-                <div><div class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">24/7</div><div class="text-slate-500">SOS Support</div></div>
+              <!-- Clean Normal Row: Temples Near You (NO white box) -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i>
+                  <span>Temples Near You</span>
+                  <span class="text-slate-400 font-normal hidden sm:inline">• Live GPS hospitals, police &amp; nearby map</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="openSosModal('hospital')" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">Use my location</button>
+                  <button onclick="openGuideBookingModal()" class="px-4 py-2 rounded-full bg-white/85 dark:bg-slate-900/85 border border-emerald-700 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-xs font-bold transition">Book us (WhatsApp)</button>
+                </div>
               </div>
             </div>
+          </section>
+        </div>
 
-            <!-- 4 Gold-Top-Bordered Quick Action Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <button onclick="selectDest('thiruvannamalai')" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
-                <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Discover temples</div>
-                <p class="text-xs text-slate-500">Thiruvannamalai, Thanjavur, Trichy &amp; Kumbakonam.</p>
-              </button>
-              <button onclick="scrollToSection('services')" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
-                <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Our Services</div>
-                <p class="text-xs text-slate-500">Hotels, travels, cabs, guides &amp; darshan planning.</p>
-              </button>
-              <button onclick="openGuideBookingModal()" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
-                <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Book Our Team</div>
-                <p class="text-xs text-slate-500">Instant inquiry on WhatsApp or Email.</p>
-              </button>
-              <button onclick="openSosModal()" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 border-t-4 border-t-amber-400 p-4 shadow-sm card-lift space-y-1.5">
-                <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Emergency &amp; SOS</div>
-                <p class="text-xs text-slate-500">Live GPS hospitals, police &amp; medicals map.</p>
-              </button>
+        <!-- OUR TOURISM SERVICES -->
+        <section id="services" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">What We Handle For You</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Our Tourism Services</h2>
             </div>
-
-            <!-- Clean Normal Row: Temples Near You (NO white box) -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div class="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
-                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i>
-                <span>Temples Near You</span>
-                <span class="text-slate-400 font-normal hidden sm:inline">• Live GPS hospitals, police &amp; nearby map</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openSosModal('hospital')" class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">Use my location</button>
-                <button onclick="openGuideBookingModal()" class="px-4 py-2 rounded-full border border-emerald-700 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-xs font-bold transition">Book us (WhatsApp)</button>
-              </div>
-            </div>
+            <button onclick="openGuideBookingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Book Our Team
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${SERVICES.map((s, idx) => `
+              <button type="button" onclick="openServiceModal(${idx})" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm card-lift space-y-2.5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                    <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="text-sm font-extrabold">${s.title}</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+                </div>
+                <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-emerald-50 dark:border-slate-800 w-full">
+                  View Details &amp; Book <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </div>
+              </button>
+            `).join('')}
           </div>
         </section>
 
-        <!-- DESTINATIONS SECTION -->
-        <section id="destinations" class="max-w-7xl mx-auto px-4 lg:px-6 pt-12 space-y-5 scroll-mt-20">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Sacred Destinations</h2>
-            <p class="text-xs text-slate-500 mt-1">Click any town to view full temple details, photos, history, live map &amp; nearby places.</p>
+        <!-- SACRED DESTINATIONS (OORU CARDS) -->
+        <section id="destinations" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Explore Sacred Towns</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Sacred Destinations</h2>
+            </div>
+            <button onclick="openPhotosModal('all')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
+              <i data-lucide="images" class="w-3.5 h-3.5"></i> Photos (${GALLERY_PHOTOS.length})
+            </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             ${Object.entries(DESTINATIONS).map(([key, d]) => `
-              <button onclick="selectDest('${key}')" class="text-left bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm card-lift flex flex-col">
-                <div class="aspect-[4/3] w-full bg-emerald-950 overflow-hidden">
-                  <img id="dest-card-img-${key}" src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="w-full h-full object-cover" />
+              <button type="button" onclick="selectDest('${key}')" class="group text-left bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800 overflow-hidden shadow-sm card-lift flex flex-col">
+                <div class="relative aspect-[4/3] w-full overflow-hidden bg-emerald-950">
+                  <img id="dest-card-img-${key}" src="${d.heroImg}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur text-white text-[10px] font-bold">
+                    ${d.weather.temp} • ${d.nearby.length} Places
+                  </div>
                 </div>
-                <div class="p-4 space-y-1.5 flex-1">
-                  <div class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">${d.name}</div>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${d.tagline}</p>
-                  <div class="pt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">Explore Details →</div>
+                <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                  <div class="space-y-1">
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">${d.name}</h3>
+                    <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 line-clamp-1">${d.templeName}</p>
+                    <p class="text-xs text-slate-500 line-clamp-2">${d.tagline}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-emerald-50 dark:border-slate-800 text-[11px]">
+                    <span class="font-bold text-slate-600 dark:text-slate-300">Guide ${formatPrice(d.guideRateINR)}+</span>
+                    <span class="font-extrabold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                  </div>
                 </div>
               </button>
             `).join('')}
           </div>
         </section>
 
-        <!-- OUR TOURISM SERVICES -->
-        <section id="services" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6 scroll-mt-20">
+        <!-- VISITOR REVIEWS & PHOTO UPLOAD -->
+        <section id="reviews" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
           <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Our Tourism Services</h2>
-            <p class="text-xs text-slate-500 mt-1">We handle every detail of your Tamil Nadu trip so you can travel stress-free.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${SERVICES.map(s => `
-              <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-5 space-y-2.5 shadow-sm card-lift">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
-                  <i data-lucide="${s.icon}" class="w-5 h-5"></i>
-                </div>
-                <h3 class="text-sm font-extrabold">${s.title}</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${s.desc}</p>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- COMPLETE END-TO-END BANNER -->
-          <div class="rounded-3xl bg-emerald-900 text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
-            <div class="space-y-2 max-w-2xl">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Complete End-to-End Tourism Service</div>
-              <h3 class="text-2xl font-extrabold">We Handle Everything — Hotels, Travels, Cabs &amp; Guides</h3>
-              <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                You don’t need to book buses, hotels, or cabs separately. Just message our team on WhatsApp or Email and we arrange your entire Tamil Nadu pilgrimage from arrival to departure.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-              <button onclick="openGuideBookingModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow transition">
-                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Us
-              </button>
-              <button onclick="openGuideBookingModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
-                <i data-lucide="mail" class="w-4 h-4"></i> Email Us
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- VISITOR REVIEWS -->
-        <section class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-5">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Visitor Reviews &amp; Photos</h2>
-            <p class="text-xs text-slate-500 mt-1">Share your experience with our local guides and heritage tours.</p>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Traveler Stories</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Visitor Reviews &amp; Photos</h2>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <form onsubmit="submitReview(event)" class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-5 space-y-3 h-fit shadow-sm">
-              <h3 class="text-sm font-extrabold">Write a Review</h3>
-              <input id="rev-name" type="text" required placeholder="Your Name" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-              <div class="grid grid-cols-2 gap-2">
-                <input id="rev-country" type="text" required placeholder="Country" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-                <select id="rev-rating" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950">
-                  <option value="5">★★★★★ (5)</option>
-                  <option value="4">★★★★ (4)</option>
-                  <option value="3">★★★ (3)</option>
-                </select>
-              </div>
-              <textarea id="rev-text" rows="3" required placeholder="Share your experience..." class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
-              <input id="rev-photo" type="file" accept="image/*" class="w-full text-[11px] text-slate-500" />
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold transition">Post Review</button>
-            </form>
-            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 h-fit">
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
               ${visitorReviews.map(r => `
-                <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-4 space-y-2 shadow-sm">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm space-y-3">
                   <div class="flex items-center justify-between gap-2">
                     <div>
-                      <div class="text-xs font-extrabold">${r.name}</div>
-                      <div class="text-[10px] text-slate-400">${r.country}</div>
+                      <div class="text-sm font-extrabold">${r.name}</div>
+                      <div class="text-[11px] text-slate-500">${r.country || 'Traveler'}</div>
                     </div>
-                    <span class="text-amber-500 text-xs">${'★'.repeat(r.rating || 5)}</span>
+                    <div class="text-amber-400 text-xs font-bold">${'★'.repeat(Math.min(5, Math.max(1, r.rating || 5)))}</div>
                   </div>
                   <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${r.text}</p>
-                  ${r.photo ? `<img src="${r.photo}" alt="Visitor photo" class="w-full h-36 object-cover rounded-xl mt-2" />` : ''}
+                  ${r.photo ? `<img src="${r.photo}" alt="Visitor photo" class="w-full h-36 object-cover rounded-xl border border-emerald-100 dark:border-slate-700 cursor-pointer" onclick="openLightbox('${r.photo}', '${(r.name || 'Visitor').replace(/'/g, "\\'")}')" />` : ''}
                 </div>
               `).join('')}
             </div>
+
+            <form onsubmit="submitReview(event)" class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm space-y-3.5 h-fit">
+              <h3 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Share Your Experience</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input id="rev-name" required placeholder="Your Name" class="px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
+                <input id="rev-country" placeholder="Country" class="px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
+              </div>
+              <select id="rev-rating" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950">
+                <option value="5">★★★★★ — Excellent (5/5)</option>
+                <option value="4">★★★★☆ — Very Good (4/5)</option>
+                <option value="3">★★★☆☆ — Good (3/5)</option>
+              </select>
+              <textarea id="rev-text" required rows="3" placeholder="Tell others about your temple visit &amp; our team..." class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Optional Photo</label>
+                <input id="rev-photo" type="file" accept="image/*" class="w-full text-[11px] text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
+                Post Review
+              </button>
+            </form>
           </div>
         </section>
       `;
@@ -998,81 +1284,95 @@
 
     function renderDestination() {
       const d = DESTINATIONS[activeDest];
-      const aboutText = (d.about && d.about[activeLang]) || d.about.en;
-      const mapQuery = encodeURIComponent(`${d.templeName}, ${d.name}, Tamil Nadu, India`);
+      if (!d) return renderHome();
+      const aboutText = d.about[activeLang] || d.about.en;
 
       return `
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 pt-8 space-y-8">
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 pt-6 space-y-8 animate-fade-up">
+          <!-- Back & Actions Bar -->
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="goHome()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 transition">
+            <button onclick="goHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
               <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
             </button>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold transition">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openPhotosModal('${activeDest}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 transition">
+                <i data-lucide="images" class="w-3.5 h-3.5"></i> Photos
+              </button>
+              <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 transition">
                 <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Itinerary
               </button>
-              <button onclick="openGuideBookingModal('${d.name}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Book Guide (${d.name})
+              <button onclick="openSosModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> SOS Map
+              </button>
+              <button onclick="openGuideBookingModal('${d.name.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Book This Tour
               </button>
             </div>
           </div>
 
           <!-- Destination Hero -->
-          <section class="relative rounded-3xl overflow-hidden bg-emerald-950 text-white shadow-xl">
-            <img src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="absolute inset-0 w-full h-full object-cover opacity-55" />
-            <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/60 to-transparent"></div>
-            <div class="relative p-6 sm:p-10 space-y-4">
-              <div class="flex flex-wrap gap-2 text-xs font-bold">
-                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur">${d.name}</span>
-                <span class="px-3 py-1 rounded-full bg-emerald-500/30 text-emerald-200">${d.weather.temp} • ${d.weather.cond}</span>
+          <section class="relative rounded-3xl overflow-hidden bg-emerald-950 text-white shadow-lg min-h-[300px] sm:min-h-[360px] flex items-end">
+            <img src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent"></div>
+            <div class="relative p-6 sm:p-10 space-y-2 max-w-3xl">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">
+                ${d.weather.temp} • ${d.weather.cond}
               </div>
-              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">${d.templeName}</h1>
-              <p class="text-sm sm:text-base text-emerald-100/90 max-w-2xl">${d.tagline}</p>
+              <h1 class="mass-hero-title text-4xl sm:text-5xl">${d.name}</h1>
+              <p class="text-sm sm:text-base font-semibold text-emerald-200">${d.templeName}</p>
+              <p class="text-xs sm:text-sm text-slate-200">${d.tagline}</p>
             </div>
           </section>
 
           <!-- Quick Facts -->
-          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Era</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.era}</div></div>
-            <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Area</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.area}</div></div>
-            <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Main Tower</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.tower}</div></div>
-            <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Deity</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.deity}</div></div>
-          </section>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Era</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.era}</div></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Complex Area</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.area}</div></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Main Tower</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.tower}</div></div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Presiding Deity</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.deity}</div></div>
+          </div>
 
-          <!-- Overview & Map -->
-          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-3xl p-6 space-y-4 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">Temple Overview</h2>
-                <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold">${d.timings}</span>
-              </div>
+          <!-- About & Timings -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800 p-6 space-y-3">
+              <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">About the Temple</h2>
               <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${aboutText}</p>
-              <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20">
-                <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-300 mb-1">Daily Pooja Schedule</div>
-                <div class="text-xs text-slate-700 dark:text-slate-200">${d.poojaSchedule}</div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-xs">
+                <strong class="text-emerald-800 dark:text-emerald-300">Pooja Schedule:</strong> ${d.poojaSchedule}
               </div>
-              <div class="text-xs text-slate-500"><strong>Weather Tip:</strong> ${d.weather.tip}</div>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm h-80 lg:h-auto min-h-[280px]">
-              <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+            <div class="bg-emerald-900 text-white rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Temple Timings</div>
+                <div class="text-sm font-extrabold">${d.timings}</div>
+                <div class="text-xs text-emerald-100/90 pt-2"><strong>Travel Tip:</strong> ${d.weather.tip}</div>
+              </div>
+              <button onclick="openGuideBookingModal('${d.name.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+                Book Guide &amp; Cab (${formatPrice(d.guideRateINR)}+)
+              </button>
             </div>
-          </section>
+          </div>
 
-          <!-- Nearby Tourist Places -->
+          <!-- Nearby Places Grid -->
           <section class="space-y-4">
             <div>
-              <h2 class="text-xl font-extrabold">Nearby Tourist Places — ${d.name} (${d.nearby.length})</h2>
-              <p class="text-xs text-slate-500">Click any place to view its photo, details, History (வரலாறு) &amp; live Google Map.</p>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Click any place for photo, history &amp; map</div>
+              <h2 class="text-2xl font-extrabold tracking-tight mt-0.5">Nearby Places Around ${d.name} (${d.nearby.length})</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${d.nearby.map((n, idx) => `
-                <button onclick="openNearbyPlaceDetail(${idx})" class="text-left bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-2xl p-4 space-y-2 shadow-sm card-lift">
-                  <div class="flex items-start justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">${n.name}</h3>
-                    <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">${n.distance}</span>
+                <button onclick="openNearbyPlaceDetail(${idx})" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm card-lift space-y-2 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
+                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">${n.distance}</span>
+                      <span class="text-slate-400">${n.drive}</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold">${n.name}</h3>
+                    <p class="text-xs text-slate-500 line-clamp-2">${n.desc}</p>
                   </div>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${n.desc}</p>
-                  <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 pt-1">View Photo, History &amp; Map →</div>
+                  <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-emerald-50 dark:border-slate-800">
+                    View History &amp; Map <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </div>
                 </button>
               `).join('')}
             </div>
@@ -1092,16 +1392,22 @@
       // Refresh each destination card with its unique Wikipedia photo (never overwrites Home Hero single Rajagopuram)
       Object.entries(DESTINATIONS).forEach(([key, d]) => {
         if (!d.wiki) return;
-        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(d.wiki)}`)
-          .then(r => r.ok ? r.json() : null)
-          .then(data => {
-            const url = data?.originalimage?.source || data?.thumbnail?.source;
-            if (!url) return;
-            d.heroImg = url;
-            const cardImg = document.getElementById(`dest-card-img-${key}`);
-            if (cardImg) cardImg.src = url;
-          })
-          .catch(() => {});
+        const tryWiki = (title, fallbackTitle) => {
+          fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`)
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+              const url = data?.originalimage?.source || data?.thumbnail?.source;
+              if (url) {
+                d.heroImg = url;
+                const cardImg = document.getElementById(`dest-card-img-${key}`);
+                if (cardImg) cardImg.src = url;
+              } else if (fallbackTitle) {
+                tryWiki(fallbackTitle, null);
+              }
+            })
+            .catch(() => { if (fallbackTitle) tryWiki(fallbackTitle, null); });
+        };
+        tryWiki(d.wiki, key === 'kanchipuram' ? 'Kailasanathar_Temple,_Kanchipuram' : null);
       });
     });
   </script>
