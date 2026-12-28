@@ -574,6 +574,8 @@
     let sosCoords = null;
     let checklistState = {};
     let visitorReviews = [];
+    let currentLightboxList = [];
+    let currentLightboxIndex = 0;
 
     try { checklistState = JSON.parse(localStorage.getItem('wandervista_checklist') || '{}'); } catch (e) {}
     try {
@@ -609,70 +611,76 @@
       const cls = type === 'error' ? 'bg-amber-600' : (type === 'info' ? 'bg-slate-800' : 'bg-emerald-700');
       el.className = `px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-lg ${cls} animate-fade-up`;
       el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
-    }
-
-    function formatPrice(inr) {
-      const c = CURRENCY[activeCurr];
-      const val = inr * c.rate;
-      return `${c.sym}${activeCurr === 'INR' ? Math.round(val).toLocaleString() : Math.round(val)}`;
-    }
-
-    function toggleTheme() { document.documentElement.classList.toggle('dark'); }
-    function changeLang(l) { activeLang = l; render(); }
-    function changeCurrency(c) { activeCurr = c; render(); }
-    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
-
-    function goHome() {
-      activeDest = 'home';
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function selectDest(key) {
-      activeDest = key;
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function scrollToSection(id) {
-      if (activeDest !== 'home') {
-        activeDest = 'home';
-        render();
+      if (box) {
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
       }
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
     }
 
-    function handleHeroSearch(e) {
-      e.preventDefault();
-      const q = (document.getElementById('hero-search-input')?.value || '').trim().toLowerCase();
-      if (!q) return scrollToSection('destinations');
-      const match = Object.keys(DESTINATIONS).find(k =>
-        k.includes(q) || DESTINATIONS[k].name.toLowerCase().includes(q) || DESTINATIONS[k].templeName.toLowerCase().includes(q)
-      );
-      if (match) selectDest(match);
-      else showToast('Try searching: Thiruvannamalai, Thanjavur, Trichy, or Kumbakonam', 'info');
-    }
+    function openLightbox(src, caption, index = -1) {
+      if (index >= 0 && currentLightboxList.length > 0) {
+        currentLightboxIndex = index;
+        const current = currentLightboxList[currentLightboxIndex];
+        src = current.url;
+        caption = current.caption;
+      } else {
+        currentLightboxList = [{ url: src, caption }];
+        currentLightboxIndex = 0;
+      }
+      const hasNav = currentLightboxList.length > 1;
+      const counter = hasNav ? `<span class="text-xs font-bold text-emerald-300 bg-white/10 px-2.5 py-0.5 rounded-full">${currentLightboxIndex + 1} / ${currentLightboxList.length}</span>` : '';
 
-    function openLightbox(src, caption) {
       document.getElementById('modal-body').innerHTML = `
         <div class="bg-slate-950 text-white">
-          <div class="px-5 py-3 flex items-center justify-between border-b border-white/10">
-            <span class="text-sm font-bold">${caption}</span>
-            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <div class="px-5 py-3 flex items-center justify-between gap-3 border-b border-white/10">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-sm font-bold truncate">${caption}</span>
+              ${counter}
+            </div>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/10 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
           </div>
-          <div class="p-4 flex items-center justify-center bg-black">
+          <div class="relative p-4 flex items-center justify-center bg-black min-h-[300px]">
+            ${hasNav ? `
+              <button type="button" onclick="stepLightbox(-1)" title="Previous (Left Arrow)" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-emerald-700 border border-white/20 text-white flex items-center justify-center shadow-lg transition z-10">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+              </button>
+            ` : ''}
             <img src="${src}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" class="max-h-[75vh] w-auto rounded-xl object-contain" />
+            ${hasNav ? `
+              <button type="button" onclick="stepLightbox(1)" title="Next (Right Arrow)" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-emerald-700 border border-white/20 text-white flex items-center justify-center shadow-lg transition z-10">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+              </button>
+            ` : ''}
           </div>
+          ${hasNav ? `
+            <div class="px-5 py-2.5 border-t border-white/10 flex items-center justify-between text-xs">
+              <button type="button" onclick="stepLightbox(-1)" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold transition">← Previous</button>
+              <span class="text-slate-400 hidden sm:inline">Use ← / → arrow keys to browse</span>
+              <button type="button" onclick="stepLightbox(1)" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 font-bold transition">Next →</button>
+            </div>
+          ` : ''}
         </div>
       `;
       document.getElementById('modal-backdrop').classList.remove('hidden');
       lucide.createIcons();
     }
+
+    function stepLightbox(dir) {
+      if (!currentLightboxList.length) return;
+      currentLightboxIndex = (currentLightboxIndex + dir + currentLightboxList.length) % currentLightboxList.length;
+      const item = currentLightboxList[currentLightboxIndex];
+      openLightbox(item.url, item.caption, currentLightboxIndex);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (!backdrop || backdrop.classList.contains('hidden')) return;
+      if (currentLightboxList.length > 1) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+      if (e.key === 'Escape') closeModal();
+    });
 
     // 20-PHOTO GALLERY MODAL (Strictly Unique Live Wikimedia Photos — No Repeats, No Placeholders)
     function openPhotosModal(filter = 'all') {
@@ -823,13 +831,14 @@
         const countEl = document.getElementById('photos-live-count');
         if (!grid) return;
         const items = groups.flat();
+        currentLightboxList = items;
         if (countEl) countEl.textContent = `${items.length} unique`;
         if (!items.length) {
           grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">No photos loaded right now. Please try again.</div>`;
           return;
         }
-        grid.innerHTML = items.map(item => `
-          <button type="button" onclick="openLightbox('${item.url.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 text-left border border-emerald-100 dark:border-slate-800 shadow-sm card-lift">
+        grid.innerHTML = items.map((item, idx) => `
+          <button type="button" onclick="openLightbox('', '', ${idx})" class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 text-left border border-emerald-100 dark:border-slate-800 shadow-sm card-lift">
             <img src="${item.url}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button')?.remove()" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-2.5">
               <div class="text-[11px] font-bold text-white leading-tight line-clamp-2">${item.caption}</div>
@@ -1385,6 +1394,212 @@
       const content = document.getElementById('app-content');
       content.innerHTML = activeDest === 'home' ? renderHome() : renderDestination();
       lucide.createIcons();
+    }
+
+    // CORE HELPERS & NAVIGATION
+    function formatPrice(inr) {
+      const c = CURRENCY[activeCurr] || CURRENCY.USD;
+      const val = Math.round((Number(inr) || 0) * c.rate);
+      return `${c.sym}${val.toLocaleString()}`;
+    }
+
+    function goHome() {
+      activeDest = 'home';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectDest(key) {
+      if (!DESTINATIONS[key]) return;
+      activeDest = key;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(id) {
+      if (activeDest !== 'home') {
+        activeDest = 'home';
+        render();
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60);
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function changeLang(lang) {
+      activeLang = lang;
+      render();
+    }
+
+    function changeCurrency(curr) {
+      activeCurr = curr;
+      render();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+      currentLightboxList = [];
+      currentLightboxIndex = 0;
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const q = (document.getElementById('hero-search-input')?.value || '').trim().toLowerCase();
+      if (!q) { scrollToSection('destinations'); return; }
+      const match = Object.keys(DESTINATIONS).find(k =>
+        k.includes(q) || DESTINATIONS[k].name.toLowerCase().includes(q) || DESTINATIONS[k].templeName.toLowerCase().includes(q)
+      );
+      if (match) selectDest(match);
+      else showToast(`No destination found for "${q}". Try Thiruvannamalai, Madurai, Thanjavur...`, 'info');
+    }
+
+    function copyPhrase(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied: ${text}`);
+      } catch (err) {
+        showToast('Could not copy text.', 'error');
+      }
+      ta.remove();
+    }
+
+    function updateSosMap(type) {
+      activeSosFilter = type;
+      document.querySelectorAll('.sos-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.type === type;
+        btn.className = `sos-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ${isActive ? 'bg-emerald-700 text-white shadow-sm' : 'bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-slate-200 hover:bg-emerald-100'}`;
+      });
+      const town = activeDest !== 'home' && DESTINATIONS[activeDest] ? DESTINATIONS[activeDest].name : 'Thiruvannamalai';
+      const query = sosCoords ? `${type} near ${sosCoords.lat},${sosCoords.lng}` : `${type} in ${town}, Tamil Nadu`;
+      const lbl = document.getElementById('sos-loc-label');
+      if (lbl) lbl.textContent = sosCoords ? `Using your live GPS (${sosCoords.lat}, ${sosCoords.lng})` : `Showing results near ${town}`;
+      const iframe = document.getElementById('sos-live-map');
+      if (iframe) iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+      const link = document.getElementById('sos-map-link');
+      if (link) link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function openServiceModal(idx) {
+      const s = SERVICES[idx];
+      if (!s) return;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+              <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">${s.title}</h3>
+              <p class="text-xs font-bold text-amber-600 dark:text-amber-400">${s.price}</p>
+            </div>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-5">
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${s.details}</p>
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">What's Included</div>
+            <ul class="space-y-2">
+              ${s.highlights.map(h => `
+                <li class="flex items-start gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-emerald-100 dark:border-slate-800 flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 text-xs font-bold">Close</button>
+            <button type="button" onclick="openGuideBookingModal('${s.title.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
+              Book This Service →
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openGuideBookingModal(defaultDest = '') {
+      const existing = findExistingInquiry();
+      const destVal = defaultDest || (activeDest !== 'home' && DESTINATIONS[activeDest] ? DESTINATIONS[activeDest].name : 'Thiruvannamalai');
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">Book Our Team</h3>
+            <p class="text-xs text-slate-500">Demo request — sends via WhatsApp or Email directly.</p>
+          </div>
+          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-4">
+          ${existing ? `
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs text-amber-900 dark:text-amber-200">
+                <strong>You already submitted a request</strong> for <b>${existing.dest}</b> (${existing.date || 'Flexible'}) via ${existing.channel}.
+              </div>
+              <button type="button" onclick="clearSavedInquiries('${destVal.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold">New Request</button>
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Your Name</label>
+              <input id="gb-name" type="text" placeholder="e.g. Pravin" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Destination / Service</label>
+              <input id="gb-dest" type="text" value="${destVal}" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Travel Date</label>
+              <input id="gb-date" type="date" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Travelers</label>
+              <input id="gb-pax" type="number" min="1" value="2" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Notes (Hotels, Cabs, Guide Language)</label>
+            <textarea id="gb-notes" rows="2" placeholder="Tell us your requirements..." class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button type="button" onclick="sendBooking('WhatsApp')" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Send on WhatsApp
+            </button>
+            <button type="button" onclick="sendBooking('Email')" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-emerald-700 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-xs font-extrabold transition">
+              <i data-lucide="mail" class="w-4 h-4"></i> Send via Email
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function sendBooking(channel) {
+      const name = document.getElementById('gb-name')?.value.trim() || 'Guest';
+      const dest = document.getElementById('gb-dest')?.value.trim() || 'Tamil Nadu Tour';
+      const date = document.getElementById('gb-date')?.value || 'Flexible';
+      const pax = document.getElementById('gb-pax')?.value || '2';
+      const notes = document.getElementById('gb-notes')?.value.trim() || 'Please share package details.';
+      const msg = `Hello WanderVista!%0AName: ${encodeURIComponent(name)}%0ADestination/Service: ${encodeURIComponent(dest)}%0ADate: ${encodeURIComponent(date)}%0ATravelers: ${encodeURIComponent(pax)}%0ANotes: ${encodeURIComponent(notes)}`;
+      saveInquiryRecord(dest, date, channel);
+      if (channel === 'WhatsApp') {
+        window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${msg}`, '_blank');
+      } else {
+        window.open(`mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent('Tour Inquiry: ' + dest)}&body=${msg}`, '_blank');
+      }
+      showToast(`Demo request saved & opened in ${channel}!`);
+      openGuideBookingModal(dest);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
