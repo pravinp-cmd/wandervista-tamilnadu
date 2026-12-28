@@ -724,128 +724,71 @@
       document.getElementById('modal-backdrop').classList.remove('hidden');
       lucide.createIcons();
 
+      const grid = document.getElementById('photos-live-grid');
+      const countEl = document.getElementById('photos-live-count');
       const destKeys = filter === 'all' ? Object.keys(DESTINATIONS) : [filter];
-      const perTown = filter === 'all' ? 4 : 20;
+      const perTown = filter === 'all' ? 5 : 20;
       const globalSeen = new Set();
+      const collected = [];
 
-      const addUnique = (list, url, caption) => {
-        if (!url || list.length >= perTown) return;
-        const key = url.split('?')[0].toLowerCase();
-        if (globalSeen.has(key)) return;
-        if (/logo|icon|map|flag|svg|diagram|stamp|locator|coat_of_arms/i.test(url)) return;
-        globalSeen.add(key);
-        list.push({ url, caption });
-      };
-
-      const fetchCommons = (query, limit = 50) =>
-        fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=${limit}&prop=imageinfo&iiprop=url|size&iiurlwidth=1280&format=json&origin=*`)
-          .then(r => r.ok ? r.json() : null)
-          .then(data => Object.values(data?.query?.pages || {}))
-          .catch(() => []);
-
-      const fetchWikiSummaryImg = (wikiTitle) =>
-        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`)
-          .then(r => r.ok ? r.json() : null)
-          .then(data => data?.originalimage?.source || data?.thumbnail?.source || '')
-          .catch(() => '');
-
-      const fetchWikiPageImages = (wikiTitle) =>
-        fetch(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiTitle)}&generator=images&gimlimit=50&prop=imageinfo&iiprop=url|size&iiurlwidth=1280&format=json&origin=*`)
-          .then(r => r.ok ? r.json() : null)
-          .then(data => Object.values(data?.query?.pages || {}))
-          .catch(() => []);
-
-      Promise.all(destKeys.map(async dk => {
-        const d = DESTINATIONS[dk];
-        if (!d) return [];
-        const list = [];
-
-        const isGoodPhoto = (pg) => {
-          const info = pg?.imageinfo?.[0];
-          const url = info?.thumburl || info?.url || '';
-          if (!url || !/\.(jpe?g|png|webp)(\?|$)/i.test(url)) return false;
-          if (/logo|icon|map|plan|flag|svg|diagram|stamp|locator|coat_of_arms|button|commons-logo|wiki|ambox/i.test(pg.title || '')) return false;
-          if (info?.width && info.width < 500) return false;
-          return true;
-        };
-
-        const cleanTitle = (t) => (t || d.name)
-          .replace(/^File:/i, '')
-          .replace(/\.[^.]+$/, '')
-          .replace(/[_-]+/g, ' ')
-          .trim()
-          .slice(0, 60);
-
-        // 1) Main temple + nearby places verified Wikipedia hero photos
-        const wikiTitles = [
-          { title: d.templeName, wiki: d.wiki },
-          ...(d.nearby || []).filter(n => n.wiki).map(n => ({ title: n.name, wiki: n.wiki }))
-        ];
-        const wikiImgs = await Promise.all(wikiTitles.map(w => fetchWikiSummaryImg(w.wiki)));
-        wikiTitles.forEach((w, i) => {
-          if (wikiImgs[i]) addUnique(list, wikiImgs[i], w.title);
-        });
-
-        // 2) Pull gallery photos directly from the temple's Wikipedia article
-        if (list.length < perTown && d.wiki) {
-          const articleImgs = await fetchWikiPageImages(d.wiki);
-          for (const pg of articleImgs) {
-            if (list.length >= perTown) break;
-            if (!isGoodPhoto(pg)) continue;
-            const info = pg.imageinfo[0];
-            addUnique(list, info.thumburl || info.url, cleanTitle(pg.title));
-          }
-        }
-
-        // 3) Fill remaining slots up to 20 strictly unique photos from Wikimedia Commons
-        const extraQueries = {
-          kanchipuram: ['Ekambareswarar Temple', 'Kailasanathar Temple Kanchipuram', 'Kamakshi Amman Temple', 'Varadharaja Perumal Temple'],
-          mahabalipuram: ['Mamallapuram', 'Shore Temple Mamallapuram', 'Pancha Rathas', 'Arjuna Penance Mahabalipuram', 'Descent of the Ganges Mahabalipuram']
-        };
-        const searchQueries = [
-          d.templeName,
-          `${d.name} temple`,
-          ...(extraQueries[dk] || []),
-          `${d.name} gopuram`,
-          `${d.name} Tamil Nadu`,
-          `${d.name} architecture`
-        ];
-        for (const q of searchQueries) {
-          if (list.length >= perTown) break;
-          const pages = await fetchCommons(q, 50);
-          for (const pg of pages) {
-            if (list.length >= perTown) break;
-            if (!isGoodPhoto(pg)) continue;
-            const info = pg.imageinfo[0];
-            addUnique(list, info.thumburl || info.url, cleanTitle(pg.title));
-          }
-        }
-
-        // 4) Final guaranteed fallback to destination's own heroImg
-        if (!list.length && d.heroImg) {
-          addUnique(list, d.heroImg, d.templeName);
-        }
-        return list;
-      })).then(groups => {
-        const grid = document.getElementById('photos-live-grid');
-        const countEl = document.getElementById('photos-live-count');
+      const renderGallery = () => {
+        currentLightboxList = collected;
+        if (countEl) countEl.textContent = `${collected.length} unique`;
         if (!grid) return;
-        const items = groups.flat();
-        currentLightboxList = items;
-        if (countEl) countEl.textContent = `${items.length} unique`;
-        if (!items.length) {
+        if (!collected.length) {
           grid.innerHTML = `<div class="col-span-full py-12 text-center text-xs font-semibold text-slate-500">No photos loaded right now. Please try again.</div>`;
           return;
         }
-        grid.innerHTML = items.map((item, idx) => `
-          <button type="button" onclick="openLightbox('', '', ${idx})" class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 text-left border border-emerald-100 dark:border-slate-800 shadow-sm card-lift">
-            <img src="${item.url}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button')?.remove()" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-2.5">
-              <div class="text-[11px] font-bold text-white leading-tight line-clamp-2">${item.caption}</div>
+        grid.innerHTML = collected.map((p, i) => `
+          <button type="button" onclick="openLightbox('${p.url.replace(/'/g, "\\'")}', '${p.caption.replace(/'/g, "\\'")}', ${i})" class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 border border-emerald-100 dark:border-slate-800 shadow-sm card-lift">
+            <img src="${p.url}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()" alt="${p.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent text-left">
+              <div class="text-[11px] font-bold text-white line-clamp-2">${p.caption}</div>
             </div>
           </button>
         `).join('');
-      });
+      };
+
+      const fetchCommonsPhotos = async (query, targetCount) => {
+        try {
+          const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=50&prop=imageinfo&iiprop=url|size&iiurlwidth=1280&format=json&origin=*`);
+          if (!r.ok) return;
+          const data = await r.json();
+          const pages = Object.values(data?.query?.pages || {});
+          for (const pg of pages) {
+            if (collected.length >= targetCount) break;
+            const info = pg?.imageinfo?.[0];
+            const url = info?.thumburl || info?.url || '';
+            if (!url || !/\.(jpe?g|png|webp)(\?|$)/i.test(url)) continue;
+            if (/logo|icon|map|plan|flag|svg|diagram|stamp|locator|coat_of_arms|portrait|crowd|night|blur|black.?and.?white|monochrome/i.test(pg.title || '')) continue;
+            if (info?.width && info.width < 600) continue;
+            if (info?.height && info.width && info.height > info.width) continue;
+            const baseKey = url.split('?')[0].toLowerCase();
+            if (globalSeen.has(baseKey)) continue;
+            globalSeen.add(baseKey);
+            const cleanTitle = (pg.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+            collected.push({ url, caption: cleanTitle });
+          }
+        } catch (e) {}
+      };
+
+      (async () => {
+        for (const key of destKeys) {
+          const d = DESTINATIONS[key];
+          if (!d) continue;
+          const townTarget = filter === 'all' ? collected.length + perTown : perTown;
+          const queries = key === 'kanchipuram'
+            ? ['Ekambareswarar temple Kanchipuram', 'Kailasanathar temple Kanchipuram', 'Varadharaja Perumal temple Kanchipuram', 'Kamakshi Amman temple Kanchipuram']
+            : key === 'mahabalipuram'
+            ? ['Shore Temple Mamallapuram', 'Pancha Rathas Mahabalipuram', 'Mahabalipuram monuments', 'Mamallapuram rock relief']
+            : [`${d.name} temple`, `${d.name} gopuram`, `${d.name} Tamil Nadu`];
+          for (const q of queries) {
+            if (collected.length >= townTarget) break;
+            await fetchCommonsPhotos(q, townTarget);
+          }
+          renderGallery();
+        }
+      })();
     }
 
     function locateForSos() {
@@ -1032,7 +975,7 @@
         </div>
         <div class="p-6 space-y-5">
           <div class="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-emerald-950 border border-emerald-100 dark:border-slate-800">
-            <img id="nearby-detail-img" src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${place.name}" class="w-full h-full object-cover" />
+            <img id="nearby-detail-img" src="${place.img || d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${place.name}" class="w-full h-full object-cover" />
           </div>
           <div class="space-y-2">
             <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Overview</h4>
@@ -1058,16 +1001,18 @@
       document.getElementById('modal-backdrop').classList.remove('hidden');
       lucide.createIcons();
 
-      if (place.wiki) {
-        fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(place.wiki)}`)
-          .then(r => r.ok ? r.json() : null)
-          .then(data => {
-            const url = data?.originalimage?.source || data?.thumbnail?.source;
-            const img = document.getElementById('nearby-detail-img');
-            if (url && img) img.src = url;
-          })
-          .catch(() => {});
+      if (place.img) {
+        const img = document.getElementById('nearby-detail-img');
+        if (img) img.src = place.img;
+        return;
       }
+      fetchBestPlacePhoto(place, d.name).then(url => {
+        if (url) {
+          place.img = url;
+          const img = document.getElementById('nearby-detail-img');
+          if (img) img.src = url;
+        }
+      });
     }
 
     // VISITOR REVIEWS
@@ -1370,17 +1315,20 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${d.nearby.map((n, idx) => `
-                <button onclick="openNearbyPlaceDetail(${idx})" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm card-lift space-y-2 flex flex-col justify-between">
-                  <div class="space-y-1.5">
-                    <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
-                      <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">${n.distance}</span>
-                      <span class="text-slate-400">${n.drive}</span>
-                    </div>
-                    <h3 class="text-sm font-extrabold">${n.name}</h3>
-                    <p class="text-xs text-slate-500 line-clamp-2">${n.desc}</p>
+                <button type="button" onclick="openNearbyPlaceDetail(${idx})" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 overflow-hidden shadow-sm card-lift flex flex-col">
+                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-emerald-950">
+                    <img id="nearby-card-img-${activeDest}-${idx}" src="${n.img || `https://placehold.co/800x500/064e3b/a7f3d0?text=${encodeURIComponent(n.name)}`}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${n.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-slate-950/75 text-white text-[10px] font-bold">${n.distance}</div>
+                    <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-emerald-700/90 text-white text-[10px] font-bold">${n.drive}</div>
                   </div>
-                  <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-emerald-50 dark:border-slate-800">
-                    View History &amp; Map <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+                    <div class="space-y-1">
+                      <h3 class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">${n.name}</h3>
+                      <p class="text-xs text-slate-500 line-clamp-2">${n.desc}</p>
+                    </div>
+                    <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-emerald-50 dark:border-slate-800">
+                      View History &amp; Map <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </div>
                   </div>
                 </button>
               `).join('')}
@@ -1390,10 +1338,83 @@
       `;
     }
 
+    async function fetchBestPlacePhoto(place, townName) {
+      if (place.img) return place.img;
+      // 1) Try Wikimedia Commons search with relaxed filters for reliable real photos
+      const queries = place.name === 'Pamban Bridge'
+        ? ['Pamban Bridge', 'Pamban Bridge Rameswaram', 'Pamban rail bridge']
+        : place.name === 'APJ Abdul Kalam Memorial'
+        ? ['Kalam Memorial', 'Abdul Kalam Memorial', 'APJ Abdul Kalam', 'Rameswaram memorial']
+        : place.name === 'Kamakshi Amman Temple'
+        ? ['Kamakshi Amman temple', 'Kamakshi Amman temple Kanchipuram', 'Kamakshi temple Kanchipuram']
+        : place.name === 'Krishna’s Butterball' || place.name === "Krishna's Butterball"
+        ? ['Krishna Butter Ball', 'Krishnas Butterball', 'Vaan Irai Kal', 'Butterball Mahabalipuram', 'Mahabalipuram rock']
+        : place.name === 'Agni Theertham'
+        ? ['Agni Theertham', 'Agni Tirtham Rameswaram', 'Rameswaram beach']
+        : place.name === 'Parvathamalai'
+        ? ['Parvathamalai hill', 'Parvathamalai peak', 'Parvathamalai temple', 'Parvathamalai']
+        : place.name === 'Padavedu Renugambal Temple'
+        ? ['Padavedu', 'Padavedu Renugambal', 'Renugambal temple', 'Padaivedu']
+        : place.name === 'Chengam Temple'
+        ? ['Rishabapureeswarar temple', 'Chengam temple', 'Chengam', 'Tamil Nadu temple gopuram']
+        : [place.name, `${place.name} ${townName}`, `${place.name} Tamil Nadu`];
+
+      for (const q of queries) {
+        try {
+          const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=20&prop=imageinfo&iiprop=url|size&iiurlwidth=1000&format=json&origin=*`);
+          if (!r.ok) continue;
+          const data = await r.json();
+          const pages = Object.values(data?.query?.pages || {});
+          for (const pg of pages) {
+            const info = pg?.imageinfo?.[0];
+            const url = info?.thumburl || info?.url || '';
+            if (!url || !/\.(jpe?g|png|webp)(\?|$)/i.test(url)) continue;
+            if (/logo|icon|map|plan|flag|svg|diagram|stamp|locator|coat_of_arms|drawing|sketch|botan|plant|leaf|illustration|flora|flower|tree|herb|seed|black.?and.?white|monochrome|bw|grayscale/i.test(pg.title || '')) continue;
+            if (place.name === 'Chengam Temple' && q === 'Chengam' && !/temple|kovil|gopuram|shiva|shrine|mandapa/i.test(pg.title || '')) continue;
+            if (info?.width && info.width < 200) continue;
+            return url;
+          }
+        } catch (e) {}
+      }
+
+      // 2) Fallback: Wikipedia REST summary API
+      if (place.wiki) {
+        try {
+          const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(place.wiki)}`);
+          if (r.ok) {
+            const data = await r.json();
+            const url = data?.originalimage?.source || data?.thumbnail?.source;
+            if (url && !/logo|icon|map|flag|svg|diagram/i.test(url)) return url;
+          }
+        } catch (e) {}
+      }
+      return '';
+    }
+
+    function loadNearbyPlacePhotos(destKey) {
+      const d = DESTINATIONS[destKey];
+      if (!d || !d.nearby) return;
+      d.nearby.forEach((place, idx) => {
+        if (place.img) {
+          const el = document.getElementById(`nearby-card-img-${destKey}-${idx}`);
+          if (el) el.src = place.img;
+          return;
+        }
+        fetchBestPlacePhoto(place, d.name).then(url => {
+          if (url) {
+            place.img = url;
+            const el = document.getElementById(`nearby-card-img-${destKey}-${idx}`);
+            if (el) el.src = url;
+          }
+        });
+      });
+    }
+
     function render() {
       const content = document.getElementById('app-content');
       content.innerHTML = activeDest === 'home' ? renderHome() : renderDestination();
       lucide.createIcons();
+      if (activeDest !== 'home') loadNearbyPlacePhotos(activeDest);
     }
 
     // CORE HELPERS & NAVIGATION
