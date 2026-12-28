@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,7 +20,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    @property --border-angle {
+      syntax: '<angle>';
+      inherits: true;
+      initial-value: 0turn;
+    }
+
+    @keyframes spinBorder {
+      to { --border-angle: 1turn; }
+    }
+
+    @keyframes slowSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .logo-ring-spin {
+      animation: slowSpin 14s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .services-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .services-marquee-wrap:hover .services-marquee-track {
+      animation-play-state: paused;
+    }
+
     body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Hide scrollbars cleanly while keeping smooth scrolling */
+    * {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     .tabular-nums { font-variant-numeric: tabular-nums; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
@@ -49,17 +94,72 @@
       -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 100%);
       mask-image: linear-gradient(to left, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 100%);
     }
+
+    /* Single-color Emerald rotating glowing border for cards, modals & hero */
+    .glow-box {
+      position: relative;
+      border-radius: 24px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        rgba(4, 120, 87, 0.22) 0%,
+        rgba(16, 185, 129, 0.14) 55%,
+        #10b981 78%,
+        #34d399 86%,
+        #10b981 92%,
+        rgba(4, 120, 87, 0.22) 100%
+      );
+      animation: spinBorder 4.5s linear infinite;
+    }
+
+    /* Single-color Emerald glowing animated border for all buttons (except logo/plain) */
+    button:not(.no-glow) {
+      position: relative;
+      border: 1.5px solid transparent !important;
+      background-clip: padding-box, border-box !important;
+      background-origin: padding-box, border-box !important;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    button:not(.no-glow)::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0%,
+        transparent 68%,
+        #10b981 86%,
+        #34d399 94%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 4s linear infinite;
+      pointer-events: none;
+    }
+    button:not(.no-glow):hover {
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
   </style>
 </head>
-<body class="bg-[#F4FBF7] text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col">
+<body class="bg-[#F4FBF7] text-slate-900 dark:bg-[#081220] dark:text-slate-100 antialiased min-h-screen flex flex-col">
 
   <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-emerald-100 dark:border-slate-800 shadow-sm">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#081220]/95 backdrop-blur border-b border-emerald-100 dark:border-slate-800 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-left shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center text-white shadow-sm">
-          <i data-lucide="compass" class="w-5 h-5"></i>
+      <button onclick="goHome()" class="no-glow flex items-center gap-2.5 text-left shrink-0">
+        <div class="relative w-11 h-11 flex items-center justify-center">
+          <svg class="logo-ring-spin absolute inset-0 w-full h-full text-amber-400" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
+          </svg>
+          <div class="w-8 h-8 rounded-xl bg-emerald-700 flex items-center justify-center text-white shadow-sm">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+          </div>
         </div>
         <div>
           <div class="text-sm font-extrabold tracking-tight text-emerald-800 dark:text-emerald-400">WanderVista</div>
@@ -69,13 +169,13 @@
 
       <!-- Nav Links -->
       <nav class="hidden md:flex items-center gap-1 text-xs font-bold">
-        <button onclick="goHome()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Home</button>
-        <button onclick="scrollToSection('services')" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Our Services</button>
-        <button onclick="scrollToSection('destinations')" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Destinations</button>
-        <button onclick="openPhotosModal('all')" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Photos</button>
-        <button onclick="openBudgetModal()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Budget</button>
-        <button onclick="openChecklistModal()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">e-Visa</button>
-        <button onclick="openSosModal()" class="px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-700 dark:text-emerald-400 transition">SOS</button>
+        <button onclick="goHome()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Home</button>
+        <button onclick="scrollToSection('services')" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Our Services</button>
+        <button onclick="scrollToSection('destinations')" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Destinations</button>
+        <button onclick="openPhotosModal('all')" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Photos</button>
+        <button onclick="openBudgetModal()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Budget</button>
+        <button onclick="openChecklistModal()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">e-Visa</button>
+        <button onclick="openSosModal()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-700 dark:text-emerald-400 transition">SOS</button>
       </nav>
 
       <!-- Right Actions -->
@@ -97,7 +197,7 @@
           <option value="GBP">GBP</option>
           <option value="INR">INR</option>
         </select>
-        <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Toggle Dark Mode">
+        <button onclick="toggleTheme()" class="no-glow p-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Toggle Dark Mode">
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         </button>
@@ -123,34 +223,66 @@
       <div class="space-y-2">
         <div class="font-bold uppercase tracking-wider text-slate-400 text-[11px]">Destinations</div>
         <div class="flex flex-col items-start gap-1.5">
-          <button onclick="selectDest('thiruvannamalai')" class="hover:text-emerald-400 transition">Thiruvannamalai</button>
-          <button onclick="selectDest('thanjavur')" class="hover:text-emerald-400 transition">Thanjavur</button>
-          <button onclick="selectDest('trichy')" class="hover:text-emerald-400 transition">Trichy (Srirangam)</button>
-          <button onclick="selectDest('kumbakonam')" class="hover:text-emerald-400 transition">Kumbakonam</button>
-          <button onclick="selectDest('madurai')" class="hover:text-emerald-400 transition">Madurai</button>
-          <button onclick="selectDest('rameswaram')" class="hover:text-emerald-400 transition">Rameswaram</button>
-          <button onclick="selectDest('kanchipuram')" class="hover:text-emerald-400 transition">Kanchipuram</button>
-          <button onclick="selectDest('mahabalipuram')" class="hover:text-emerald-400 transition">Mahabalipuram</button>
+          <button onclick="selectDest('thiruvannamalai')" class="no-glow hover:text-emerald-400 transition">Thiruvannamalai</button>
+          <button onclick="selectDest('thanjavur')" class="no-glow hover:text-emerald-400 transition">Thanjavur</button>
+          <button onclick="selectDest('trichy')" class="no-glow hover:text-emerald-400 transition">Trichy (Srirangam)</button>
+          <button onclick="selectDest('kumbakonam')" class="no-glow hover:text-emerald-400 transition">Kumbakonam</button>
+          <button onclick="selectDest('madurai')" class="no-glow hover:text-emerald-400 transition">Madurai</button>
+          <button onclick="selectDest('rameswaram')" class="no-glow hover:text-emerald-400 transition">Rameswaram</button>
+          <button onclick="selectDest('kanchipuram')" class="no-glow hover:text-emerald-400 transition">Kanchipuram</button>
+          <button onclick="selectDest('mahabalipuram')" class="no-glow hover:text-emerald-400 transition">Mahabalipuram</button>
         </div>
       </div>
       <div class="space-y-2">
         <div class="font-bold uppercase tracking-wider text-slate-400 text-[11px]">Book Our Team &amp; Tools</div>
         <div class="flex flex-col items-start gap-1.5">
-          <button onclick="openGuideBookingModal()" class="hover:text-emerald-400 transition">Book End-to-End Service (WhatsApp / Email)</button>
-          <button onclick="openBudgetModal()" class="hover:text-emerald-400 transition">Trip Budget Calculator</button>
-          <button onclick="openChecklistModal()" class="hover:text-emerald-400 transition">India e-Visa &amp; Checklist</button>
-          <button onclick="openSosModal()" class="hover:text-emerald-400 transition">Emergency &amp; Foreigner SOS</button>
+          <button onclick="openGuideBookingModal()" class="no-glow hover:text-emerald-400 transition">Book End-to-End Service (WhatsApp / Email)</button>
+          <button onclick="openBudgetModal()" class="no-glow hover:text-emerald-400 transition">Trip Budget Calculator</button>
+          <button onclick="openChecklistModal()" class="no-glow hover:text-emerald-400 transition">India e-Visa &amp; Checklist</button>
+          <button onclick="openSosModal()" class="no-glow hover:text-emerald-400 transition">Emergency &amp; Foreigner SOS</button>
         </div>
         <p class="text-[10px] text-slate-500 pt-2">
           Demo &amp; informational guide. Emergency numbers (112, 1363, 100, 108) are for reference only. Photos credited to Wikimedia Commons contributors.
         </p>
       </div>
     </div>
+
+    <!-- Running Services Marquee Bar -->
+    <div class="services-marquee-wrap overflow-hidden border-t border-emerald-500/30 bg-[#04101A] py-2.5">
+      <div class="services-marquee-track items-center gap-8 text-xs font-extrabold tracking-wide text-emerald-300">
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i> Multilingual Local Guides</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="hotel" class="w-3.5 h-3.5 text-amber-400"></i> Hotels &amp; Heritage Stays</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="car" class="w-3.5 h-3.5 text-amber-400"></i> Airport Transfers &amp; Cabs</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="map" class="w-3.5 h-3.5 text-amber-400"></i> Custom Temple Circuits</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="globe" class="w-3.5 h-3.5 text-amber-400"></i> e-Visa &amp; Arrival Support</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> 24/7 On-Ground Concierge</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i> Multilingual Local Guides</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="hotel" class="w-3.5 h-3.5 text-amber-400"></i> Hotels &amp; Heritage Stays</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="car" class="w-3.5 h-3.5 text-amber-400"></i> Airport Transfers &amp; Cabs</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="map" class="w-3.5 h-3.5 text-amber-400"></i> Custom Temple Circuits</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="globe" class="w-3.5 h-3.5 text-amber-400"></i> e-Visa &amp; Arrival Support</span>
+        <span class="text-emerald-600">•</span>
+        <span class="inline-flex items-center gap-2 shrink-0"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> 24/7 On-Ground Concierge</span>
+        <span class="text-emerald-600">•</span>
+      </div>
+    </div>
   </footer>
 
   <!-- MODAL BACKDROP -->
   <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
-    <div id="modal-body" class="w-full max-w-4xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-fade-up"></div>
+    <div class="glow-box w-full max-w-4xl">
+      <div id="modal-body" class="w-full bg-white dark:bg-slate-900 rounded-[22px] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-fade-up"></div>
+    </div>
   </div>
 
   <!-- TOAST -->
@@ -256,11 +388,11 @@
           { name: 'Sri Ramana Ashramam', distance: '2 km', drive: '10 min drive', desc: 'Peaceful spiritual retreat dedicated to sage Sri Ramana Maharshi.', wiki: 'Sri_Ramanasramam', history: 'Established around the shrine of Bhagavan Sri Ramana Maharshi (1879–1950), welcoming seekers from around the world.' },
           { name: 'Virupaksha Cave', distance: '3 km', drive: '15 min walk', desc: 'Om-shaped hillside cave where Sri Ramana Maharshi meditated for 17 years.', wiki: 'Arunachala', history: 'Named after saint Virupaksha Deva, this quiet stone cave overlooks the entire Annamalaiyar Temple.' },
           { name: 'Gingee Fort', distance: '38 km', drive: '1 hr drive', desc: 'Dramatic hill fortress spanning three rocky peaks, nicknamed the Troy of the East.', wiki: 'Gingee_Fort', history: 'Fortified by Chola, Vijayanagara, and Maratha rulers, Gingee Fort is an ASI-protected monument.' },
-          { name: 'Parvathamalai', distance: '28 km', drive: '50 min drive', desc: 'Famous 4,560 ft trekking peak with a hilltop Shiva temple and iron-ladder climb.', wiki: 'Parvathamalai', history: 'Revered as a mystical Siddhar peak overlooking endless plains.' },
+          { name: 'Parvathamalai', distance: '28 km', drive: '50 min drive', desc: 'Famous 4,560 ft trekking peak with a hilltop Shiva temple and iron-ladder climb.', wiki: 'Parvathamalai', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Parvathamalai_1.jpg?width=1280', history: 'Revered as a mystical Siddhar peak overlooking endless plains.' },
           { name: 'Javvathu Hills', distance: '72 km', drive: '2 hrs drive', desc: 'Cool Eastern Ghats hill range with waterfalls and Kavalur Observatory.', wiki: 'Javadi_Hills', history: 'Home to indigenous Malayali tribal communities and fragrant sandalwood forests.' },
           { name: 'Seshadri Swamigal Ashram', distance: '2.5 km', drive: '10 min drive', desc: 'Serene spiritual ashram dedicated to saint Sri Seshadri Swamigal.', wiki: 'Seshadri_Swamigal', history: 'Sri Seshadri Swamigal (1870–1929) spent nearly 40 years in Thiruvannamalai guiding devotees.' },
           { name: 'Padavedu Renugambal Temple', distance: '48 km', drive: '1 hr 15 min', desc: 'Ancient Shakti temple nestled amidst lush green hills and valleys.', wiki: 'Padavedu', history: 'Historically linked to the Sambuvarayar dynasty with ancient stone step-tanks nearby.' },
-          { name: 'Chengam Temple', distance: '33 km', drive: '45 min drive', desc: 'Historic town with an ancient Chola-era Shiva temple along NH 77.', wiki: 'Chengam', history: 'Holds rich Chola and Pandya inscriptions and serves as the gateway to Sathanur Dam.' },
+          { name: 'Chengam Temple', distance: '33 km', drive: '45 min drive', desc: 'Historic town with an ancient Chola-era Shiva temple along NH 77.', wiki: 'Chengam', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chengam_Sri_Venukopala_Parthasarathy_Perumal_Temple.jpg?width=1280', history: 'Holds rich Chola and Pandya inscriptions and serves as the gateway to Sathanur Dam.' },
           { name: 'Thennangur Panduranga Temple', distance: '65 km', drive: '1.5 hrs drive', desc: 'Peaceful marble-and-granite temple inspired by Puri Jagannath architecture.', wiki: 'Thennangur', history: 'Known for its spotless courtyards and soulful evening bhajans.' }
         ]
       },
@@ -926,21 +1058,21 @@
       document.getElementById('modal-body').innerHTML = `
         <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between">
           <div>
-            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">India e-Visa &amp; Checklist (${done}/${CHECKLIST_ITEMS.length})</h3>
-            <p class="text-xs text-slate-500">Saved automatically in your browser.</p>
+            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">India e-Visa &amp; Travel Checklist</h3>
+            <p class="text-xs text-slate-500">Track essentials before arriving in Tamil Nadu (${done}/${CHECKLIST_ITEMS.length} ready).</p>
           </div>
           <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-        <div class="p-6 space-y-2.5">
+        <div class="p-6 space-y-3">
           ${CHECKLIST_ITEMS.map(it => {
             const checked = !!checklistState[it.id];
             return `
-              <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-emerald-100 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800/40 cursor-pointer">
-                <span class="flex items-center gap-3">
-                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${it.id}')" class="w-4 h-4 accent-emerald-700 rounded" />
-                  <span class="text-xs font-semibold ${checked ? 'line-through text-slate-400' : ''}">${it.label}</span>
-                </span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-700 text-slate-500">${it.cat}</span>
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-emerald-100 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800/60 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${it.id}')" class="w-4 h-4 accent-emerald-600 rounded" />
+                  <span class="text-xs sm:text-sm font-semibold ${checked ? 'line-through text-slate-400' : ''}">${it.label}</span>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400">${it.cat}</span>
               </label>
             `;
           }).join('')}
@@ -954,6 +1086,36 @@
       checklistState[id] = !checklistState[id];
       try { localStorage.setItem('wandervista_checklist', JSON.stringify(checklistState)); } catch (e) {}
       openChecklistModal();
+    }
+
+    // Fetch the best photo for a nearby place (Wikipedia summary → Wikimedia Commons fallback)
+    async function fetchBestPlacePhoto(place, destName = '') {
+      if (place?.wiki) {
+        try {
+          const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(place.wiki)}`);
+          if (r.ok) {
+            const data = await r.json();
+            const url = data?.originalimage?.source || data?.thumbnail?.source;
+            if (url) return url;
+          }
+        } catch (e) {}
+      }
+      try {
+        const q = `${place?.name || ''} ${destName}`.trim();
+        const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=10&prop=imageinfo&iiprop=url|size&iiurlwidth=1280&format=json&origin=*`);
+        if (r.ok) {
+          const data = await r.json();
+          const pages = Object.values(data?.query?.pages || {});
+          for (const pg of pages) {
+            const info = pg?.imageinfo?.[0];
+            const url = info?.thumburl || info?.url || '';
+            if (!url || !/\.(jpe?g|png|webp)(\?|$)/i.test(url)) continue;
+            if (/logo|icon|map|plan|flag|svg|diagram|stamp/i.test(pg.title || '')) continue;
+            return url;
+          }
+        }
+      } catch (e) {}
+      return null;
     }
 
     // NEARBY PLACE DETAIL MODAL (Photo + History + Live Google Map)
@@ -1044,7 +1206,8 @@
       return `
         <!-- DISCOVER TEMPLES HERO -->
         <div class="max-w-7xl mx-auto px-4 lg:px-6 pt-6">
-          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-white via-[#F4FBF7] to-[#F4FBF7] dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 border border-emerald-100 dark:border-slate-800 shadow-sm">
+          <div class="glow-box">
+          <section class="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-white via-[#F4FBF7] to-[#F4FBF7] dark:from-[#0B172A] dark:via-[#081220] dark:to-[#081220] shadow-sm">
             <!-- Blended Single Thiruvannamalai Rajagopuram on Right -->
             <div class="hidden lg:block absolute inset-y-0 right-0 w-[48%] pointer-events-none">
               <img id="home-hero-img" src="${HOME_HERO_GOPURAM}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="Thiruvannamalai Rajagopuram" class="hero-fade-mask w-full h-full object-cover object-center opacity-90 dark:opacity-55" />
@@ -1121,216 +1284,135 @@
               </div>
             </div>
           </section>
+          </div>
         </div>
 
-        <!-- OUR TOURISM SERVICES -->
+        <!-- OUR SERVICES -->
         <section id="services" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">What We Handle For You</div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Our Tourism Services</h2>
-            </div>
-            <button onclick="openGuideBookingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Book Our Team
-            </button>
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Our End-to-End Services</h2>
+            <p class="text-xs sm:text-sm text-slate-500">From airport pickup to darshan planning, everything arranged by our local Tamil Nadu team.</p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${SERVICES.map((s, idx) => `
-              <button type="button" onclick="openServiceModal(${idx})" class="text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm card-lift space-y-2.5 flex flex-col justify-between">
-                <div class="space-y-2.5">
-                  <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
-                    <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${SERVICES.map(s => `
+              <div class="glow-box">
+                <div class="h-full rounded-[22px] bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+                  <div class="space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                      <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-extrabold">${s.title}</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">${s.desc}</p>
                   </div>
-                  <h3 class="text-sm font-extrabold">${s.title}</h3>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${s.desc}</p>
+                  <div class="pt-2 border-t border-emerald-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                    <span class="font-bold text-emerald-700 dark:text-emerald-400">${s.price}</span>
+                    <button type="button" onclick="openGuideBookingModal('${s.title.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold">Inquire</button>
+                  </div>
                 </div>
-                <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-emerald-50 dark:border-slate-800 w-full">
-                  View Details &amp; Book <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </div>
-              </button>
+              </div>
             `).join('')}
           </div>
         </section>
 
-        <!-- SACRED DESTINATIONS (OORU CARDS) -->
+        <!-- DESTINATIONS -->
         <section id="destinations" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Explore Sacred Towns</div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Sacred Destinations</h2>
-            </div>
-            <button onclick="openPhotosModal('all')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
-              <i data-lucide="images" class="w-3.5 h-3.5"></i> Photos (${GALLERY_PHOTOS.length})
-            </button>
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Sacred Destinations</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Explore 8 iconic Tamil Nadu heritage towns with timings, nearby places &amp; local guides.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             ${Object.entries(DESTINATIONS).map(([key, d]) => `
-              <button type="button" onclick="selectDest('${key}')" class="group text-left bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800 overflow-hidden shadow-sm card-lift flex flex-col">
-                <div class="relative aspect-[4/3] w-full overflow-hidden bg-emerald-950">
-                  <img id="dest-card-img-${key}" src="${d.heroImg}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                  <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur text-white text-[10px] font-bold">
-                    ${d.weather.temp} • ${d.nearby.length} Places
+              <div class="rounded-[22px] bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between card-lift">
+                <div>
+                  <div class="relative aspect-[4/3] bg-emerald-950 overflow-hidden">
+                    <img id="dest-card-img-${key}" src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-4 space-y-1.5">
+                    <h3 class="text-base font-extrabold text-emerald-800 dark:text-emerald-400">${d.name}</h3>
+                    <p class="text-[11px] text-slate-500 line-clamp-2">${d.tagline}</p>
                   </div>
                 </div>
-                <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
-                  <div class="space-y-1">
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">${d.name}</h3>
-                    <p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 line-clamp-1">${d.templeName}</p>
-                    <p class="text-xs text-slate-500 line-clamp-2">${d.tagline}</p>
-                  </div>
-                  <div class="flex items-center justify-between pt-2 border-t border-emerald-50 dark:border-slate-800 text-[11px]">
-                    <span class="font-bold text-slate-600 dark:text-slate-300">Guide ${formatPrice(d.guideRateINR)}+</span>
-                    <span class="font-extrabold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
-                  </div>
+                <div class="px-4 pb-4">
+                  <button type="button" onclick="selectDest('${key}')" class="no-glow w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold">Explore Town →</button>
                 </div>
-              </button>
+              </div>
             `).join('')}
           </div>
         </section>
 
-        <!-- VISITOR REVIEWS & PHOTO UPLOAD -->
-        <section id="reviews" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
-          <div>
-            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Traveler Stories</div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Visitor Reviews &amp; Photos</h2>
+        <!-- VISITOR REVIEWS -->
+        <section class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Traveler Reviews</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Stories from guests who explored Tamil Nadu with WanderVista.</p>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
-              ${visitorReviews.map(r => `
-                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <div class="text-sm font-extrabold">${r.name}</div>
-                      <div class="text-[11px] text-slate-500">${r.country || 'Traveler'}</div>
-                    </div>
-                    <div class="text-amber-400 text-xs font-bold">${'★'.repeat(Math.min(5, Math.max(1, r.rating || 5)))}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${visitorReviews.map(r => `
+              <div class="glow-box">
+                <div class="rounded-[22px] bg-white dark:bg-slate-900 p-5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-extrabold">${r.name} <span class="text-xs font-normal text-slate-400">• ${r.country}</span></div>
+                    <div class="text-amber-400 text-xs">${'★'.repeat(r.rating || 5)}</div>
                   </div>
                   <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${r.text}</p>
-                  ${r.photo ? `<img src="${r.photo}" alt="Visitor photo" class="w-full h-36 object-cover rounded-xl border border-emerald-100 dark:border-slate-700 cursor-pointer" onclick="openLightbox('${r.photo}', '${(r.name || 'Visitor').replace(/'/g, "\\'")}')" />` : ''}
                 </div>
-              `).join('')}
-            </div>
-
-            <form onsubmit="submitReview(event)" class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-5 shadow-sm space-y-3.5 h-fit">
-              <h3 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-400">Share Your Experience</h3>
-              <div class="grid grid-cols-2 gap-2.5">
-                <input id="rev-name" required placeholder="Your Name" class="px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
-                <input id="rev-country" placeholder="Country" class="px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950" />
               </div>
-              <select id="rev-rating" class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950">
-                <option value="5">★★★★★ — Excellent (5/5)</option>
-                <option value="4">★★★★☆ — Very Good (4/5)</option>
-                <option value="3">★★★☆☆ — Good (3/5)</option>
-              </select>
-              <textarea id="rev-text" required rows="3" placeholder="Tell others about your temple visit &amp; our team..." class="w-full px-3 py-2 text-xs rounded-xl border border-emerald-200 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Optional Photo</label>
-                <input id="rev-photo" type="file" accept="image/*" class="w-full text-[11px] text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
-              </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
-                Post Review
-              </button>
-            </form>
+            `).join('')}
           </div>
         </section>
       `;
     }
 
-    function renderDestination() {
-      const d = DESTINATIONS[activeDest];
+    function renderDestination(key) {
+      const d = DESTINATIONS[key];
       if (!d) return renderHome();
-      const aboutText = d.about[activeLang] || d.about.en;
-
+      const about = d.about?.[activeLang] || d.about?.en || d.tagline;
       return `
-        <div class="max-w-7xl mx-auto px-4 lg:px-6 pt-6 space-y-8 animate-fade-up">
-          <!-- Back & Actions Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button onclick="goHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 dark:hover:bg-slate-800 transition">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
-            </button>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openPhotosModal('${activeDest}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 transition">
-                <i data-lucide="images" class="w-3.5 h-3.5"></i> Photos
-              </button>
-              <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold hover:bg-emerald-50 transition">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Itinerary
-              </button>
-              <button onclick="openSosModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> SOS Map
-              </button>
-              <button onclick="openGuideBookingModal('${d.name.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Book This Tour
-              </button>
+        <div class="max-w-7xl mx-auto px-4 lg:px-6 pt-6 space-y-8">
+          <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-xs font-bold">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+          </button>
+
+          <div class="glow-box">
+            <div class="rounded-[22px] bg-white dark:bg-slate-900 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+              <div class="aspect-[16/10] lg:aspect-auto bg-emerald-950">
+                <img src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">${d.templeName}</div>
+                  <h1 class="mass-hero-title text-3xl sm:text-4xl text-slate-900 dark:text-white">${d.name}</h1>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${about}</p>
+                  <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-xs text-emerald-800 dark:text-emerald-300">
+                    <strong>Timings:</strong> ${d.timings}
+                  </div>
+                  <div class="text-xs text-slate-500"><strong>Guide Rate:</strong> ${formatPrice(d.guideRateINR)} / day</div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="openGuideBookingModal('${d.name.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold">Book Guide &amp; Stay</button>
+                  <button type="button" onclick="openPhotosModal('${key}')" class="px-5 py-2.5 rounded-xl border border-emerald-700 text-emerald-800 dark:text-emerald-300 text-xs font-bold">View Photos</button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Destination Hero -->
-          <section class="relative rounded-3xl overflow-hidden bg-emerald-950 text-white shadow-lg min-h-[300px] sm:min-h-[360px] flex items-end">
-            <img src="${d.heroImg}" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${d.name}" class="absolute inset-0 w-full h-full object-cover opacity-80" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent"></div>
-            <div class="relative p-6 sm:p-10 space-y-2 max-w-3xl">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">
-                ${d.weather.temp} • ${d.weather.cond}
-              </div>
-              <h1 class="mass-hero-title text-4xl sm:text-5xl">${d.name}</h1>
-              <p class="text-sm sm:text-base font-semibold text-emerald-200">${d.templeName}</p>
-              <p class="text-xs sm:text-sm text-slate-200">${d.tagline}</p>
-            </div>
-          </section>
-
-          <!-- Quick Facts -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Era</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.era}</div></div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Complex Area</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.area}</div></div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Main Tower</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.tower}</div></div>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 p-4"><div class="text-[10px] font-bold uppercase text-slate-400">Presiding Deity</div><div class="text-sm font-extrabold mt-1">${d.quickFacts.deity}</div></div>
-          </div>
-
-          <!-- About & Timings -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-emerald-100 dark:border-slate-800 p-6 space-y-3">
-              <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">About the Temple</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${aboutText}</p>
-              <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-xs">
-                <strong class="text-emerald-800 dark:text-emerald-300">Pooja Schedule:</strong> ${d.poojaSchedule}
-              </div>
-            </div>
-            <div class="bg-emerald-900 text-white rounded-3xl p-6 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Temple Timings</div>
-                <div class="text-sm font-extrabold">${d.timings}</div>
-                <div class="text-xs text-emerald-100/90 pt-2"><strong>Travel Tip:</strong> ${d.weather.tip}</div>
-              </div>
-              <button onclick="openGuideBookingModal('${d.name.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-                Book Guide &amp; Cab (${formatPrice(d.guideRateINR)}+)
-              </button>
-            </div>
-          </div>
-
-          <!-- Nearby Places Grid -->
           <section class="space-y-4">
-            <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Click any place for photo, history &amp; map</div>
-              <h2 class="text-2xl font-extrabold tracking-tight mt-0.5">Nearby Places Around ${d.name} (${d.nearby.length})</h2>
-            </div>
+            <h2 class="text-2xl font-extrabold">Nearby Places in ${d.name}</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${d.nearby.map((n, idx) => `
-                <button type="button" onclick="openNearbyPlaceDetail(${idx})" class="group text-left bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-slate-800 overflow-hidden shadow-sm card-lift flex flex-col">
-                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-emerald-950">
-                    <img id="nearby-card-img-${activeDest}-${idx}" src="${n.img || `https://placehold.co/800x500/064e3b/a7f3d0?text=${encodeURIComponent(n.name)}`}" loading="lazy" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_IMG}'" alt="${n.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                    <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-slate-950/75 text-white text-[10px] font-bold">${n.distance}</div>
-                    <div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-emerald-700/90 text-white text-[10px] font-bold">${n.drive}</div>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
-                    <div class="space-y-1">
-                      <h3 class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">${n.name}</h3>
-                      <p class="text-xs text-slate-500 line-clamp-2">${n.desc}</p>
+              ${(d.nearby || []).map((p, idx) => `
+                <div class="glow-box">
+                  <div class="h-full rounded-[22px] bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                        <span>${p.distance}</span>
+                        <span>${p.drive}</span>
+                      </div>
+                      <h3 class="text-base font-extrabold">${p.name}</h3>
+                      <p class="text-xs text-slate-500">${p.desc}</p>
                     </div>
-                    <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 border-t border-emerald-50 dark:border-slate-800">
-                      View History &amp; Map <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                    </div>
+                    <button type="button" onclick="openNearbyPlaceDetail(${idx})" class="w-full py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 text-xs font-bold">Details &amp; Map →</button>
                   </div>
-                </button>
+                </div>
               `).join('')}
             </div>
           </section>
@@ -1338,90 +1420,11 @@
       `;
     }
 
-    async function fetchBestPlacePhoto(place, townName) {
-      if (place.img) return place.img;
-      // 1) Try Wikimedia Commons search with relaxed filters for reliable real photos
-      const queries = place.name === 'Pamban Bridge'
-        ? ['Pamban Bridge', 'Pamban Bridge Rameswaram', 'Pamban rail bridge']
-        : place.name === 'APJ Abdul Kalam Memorial'
-        ? ['Kalam Memorial', 'Abdul Kalam Memorial', 'APJ Abdul Kalam', 'Rameswaram memorial']
-        : place.name === 'Kamakshi Amman Temple'
-        ? ['Kamakshi Amman temple', 'Kamakshi Amman temple Kanchipuram', 'Kamakshi temple Kanchipuram']
-        : place.name === 'Krishna’s Butterball' || place.name === "Krishna's Butterball"
-        ? ['Krishna Butter Ball', 'Krishnas Butterball', 'Vaan Irai Kal', 'Butterball Mahabalipuram', 'Mahabalipuram rock']
-        : place.name === 'Agni Theertham'
-        ? ['Agni Theertham', 'Agni Tirtham Rameswaram', 'Rameswaram beach']
-        : place.name === 'Parvathamalai'
-        ? ['Parvathamalai hill', 'Parvathamalai peak', 'Parvathamalai temple', 'Parvathamalai']
-        : place.name === 'Padavedu Renugambal Temple'
-        ? ['Padavedu', 'Padavedu Renugambal', 'Renugambal temple', 'Padaivedu']
-        : place.name === 'Chengam Temple'
-        ? ['Rishabapureeswarar temple', 'Chengam temple', 'Chengam', 'Tamil Nadu temple gopuram']
-        : [place.name, `${place.name} ${townName}`, `${place.name} Tamil Nadu`];
-
-      for (const q of queries) {
-        try {
-          const r = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=20&prop=imageinfo&iiprop=url|size&iiurlwidth=1000&format=json&origin=*`);
-          if (!r.ok) continue;
-          const data = await r.json();
-          const pages = Object.values(data?.query?.pages || {});
-          for (const pg of pages) {
-            const info = pg?.imageinfo?.[0];
-            const url = info?.thumburl || info?.url || '';
-            if (!url || !/\.(jpe?g|png|webp)(\?|$)/i.test(url)) continue;
-            if (/logo|icon|map|plan|flag|svg|diagram|stamp|locator|coat_of_arms|drawing|sketch|botan|plant|leaf|illustration|flora|flower|tree|herb|seed|black.?and.?white|monochrome|bw|grayscale/i.test(pg.title || '')) continue;
-            if (place.name === 'Chengam Temple' && q === 'Chengam' && !/temple|kovil|gopuram|shiva|shrine|mandapa/i.test(pg.title || '')) continue;
-            if (info?.width && info.width < 200) continue;
-            return url;
-          }
-        } catch (e) {}
-      }
-
-      // 2) Fallback: Wikipedia REST summary API
-      if (place.wiki) {
-        try {
-          const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(place.wiki)}`);
-          if (r.ok) {
-            const data = await r.json();
-            const url = data?.originalimage?.source || data?.thumbnail?.source;
-            if (url && !/logo|icon|map|flag|svg|diagram/i.test(url)) return url;
-          }
-        } catch (e) {}
-      }
-      return '';
-    }
-
-    function loadNearbyPlacePhotos(destKey) {
-      const d = DESTINATIONS[destKey];
-      if (!d || !d.nearby) return;
-      d.nearby.forEach((place, idx) => {
-        if (place.img) {
-          const el = document.getElementById(`nearby-card-img-${destKey}-${idx}`);
-          if (el) el.src = place.img;
-          return;
-        }
-        fetchBestPlacePhoto(place, d.name).then(url => {
-          if (url) {
-            place.img = url;
-            const el = document.getElementById(`nearby-card-img-${destKey}-${idx}`);
-            if (el) el.src = url;
-          }
-        });
-      });
-    }
-
     function render() {
-      const content = document.getElementById('app-content');
-      content.innerHTML = activeDest === 'home' ? renderHome() : renderDestination();
-      lucide.createIcons();
-      if (activeDest !== 'home') loadNearbyPlacePhotos(activeDest);
-    }
-
-    // CORE HELPERS & NAVIGATION
-    function formatPrice(inr) {
-      const c = CURRENCY[activeCurr] || CURRENCY.USD;
-      const val = Math.round((Number(inr) || 0) * c.rate);
-      return `${c.sym}${val.toLocaleString()}`;
+      const root = document.getElementById('app-content');
+      if (!root) return;
+      root.innerHTML = activeDest === 'home' ? renderHome() : renderDestination(activeDest);
+      if (window.lucide) lucide.createIcons();
     }
 
     function goHome() {
@@ -1431,7 +1434,6 @@
     }
 
     function selectDest(key) {
-      if (!DESTINATIONS[key]) return;
       activeDest = key;
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1441,10 +1443,19 @@
       if (activeDest !== 'home') {
         activeDest = 'home';
         render();
-        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60);
-      } else {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
       }
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop')?.classList.add('hidden');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
     }
 
     function changeLang(lang) {
@@ -1457,26 +1468,10 @@
       render();
     }
 
-    function toggleTheme() {
-      document.documentElement.classList.toggle('dark');
-    }
-
-    function closeModal() {
-      const backdrop = document.getElementById('modal-backdrop');
-      if (backdrop) backdrop.classList.add('hidden');
-      currentLightboxList = [];
-      currentLightboxIndex = 0;
-    }
-
-    function handleHeroSearch(e) {
-      e.preventDefault();
-      const q = (document.getElementById('hero-search-input')?.value || '').trim().toLowerCase();
-      if (!q) { scrollToSection('destinations'); return; }
-      const match = Object.keys(DESTINATIONS).find(k =>
-        k.includes(q) || DESTINATIONS[k].name.toLowerCase().includes(q) || DESTINATIONS[k].templeName.toLowerCase().includes(q)
-      );
-      if (match) selectDest(match);
-      else showToast(`No destination found for "${q}". Try Thiruvannamalai, Madurai, Thanjavur...`, 'info');
+    function formatPrice(inr) {
+      const c = CURRENCY[activeCurr] || CURRENCY.USD;
+      const val = Math.round(Number(inr || 0) * c.rate);
+      return `${c.sym}${val.toLocaleString()}`;
     }
 
     function copyPhrase(text) {
@@ -1484,70 +1479,45 @@
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(`Copied: ${text}`);
-      } catch (err) {
-        showToast('Could not copy text.', 'error');
-      }
-      ta.remove();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(`Copied: ${text}`);
     }
 
     function updateSosMap(type) {
       activeSosFilter = type;
-      document.querySelectorAll('.sos-filter-btn').forEach(btn => {
-        const isActive = btn.dataset.type === type;
-        btn.className = `sos-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition ${isActive ? 'bg-emerald-700 text-white shadow-sm' : 'bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-slate-200 hover:bg-emerald-100'}`;
-      });
-      const town = activeDest !== 'home' && DESTINATIONS[activeDest] ? DESTINATIONS[activeDest].name : 'Thiruvannamalai';
-      const query = sosCoords ? `${type} near ${sosCoords.lat},${sosCoords.lng}` : `${type} in ${town}, Tamil Nadu`;
-      const lbl = document.getElementById('sos-loc-label');
-      if (lbl) lbl.textContent = sosCoords ? `Using your live GPS (${sosCoords.lat}, ${sosCoords.lng})` : `Showing results near ${town}`;
+      const loc = sosCoords
+        ? `${sosCoords.lat},${sosCoords.lng}`
+        : (activeDest !== 'home' && DESTINATIONS[activeDest] ? `${DESTINATIONS[activeDest].name}, Tamil Nadu` : 'Thiruvannamalai, Tamil Nadu');
+      const query = encodeURIComponent(`${type} near ${loc}`);
       const iframe = document.getElementById('sos-live-map');
-      if (iframe) iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
       const link = document.getElementById('sos-map-link');
-      if (link) link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+      const label = document.getElementById('sos-loc-label');
+      if (iframe) iframe.src = `https://maps.google.com/maps?q=${query}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+      if (link) link.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+      if (label) label.textContent = sosCoords ? `Using Live GPS (${sosCoords.lat}, ${sosCoords.lng})` : `Showing near ${loc}`;
+      document.querySelectorAll('.sos-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-type') === type;
+        btn.className = `sos-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-emerald-700 text-white' : 'bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-slate-200'}`;
+      });
     }
 
-    function openServiceModal(idx) {
-      const s = SERVICES[idx];
-      if (!s) return;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
-              <i data-lucide="${s.icon}" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">${s.title}</h3>
-              <p class="text-xs font-bold text-amber-600 dark:text-amber-400">${s.price}</p>
-            </div>
-          </div>
-          <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="p-6 space-y-5">
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${s.details}</p>
-          <div class="space-y-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">What's Included</div>
-            <ul class="space-y-2">
-              ${s.highlights.map(h => `
-                <li class="flex items-start gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span>${h}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
-          <div class="pt-3 border-t border-emerald-100 dark:border-slate-800 flex flex-wrap justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-emerald-200 dark:border-slate-700 text-xs font-bold">Close</button>
-            <button type="button" onclick="openGuideBookingModal('${s.title.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition">
-              Book This Service →
-            </button>
-          </div>
-        </div>
-      `;
-      document.getElementById('modal-backdrop').classList.remove('hidden');
-      lucide.createIcons();
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const q = (document.getElementById('hero-search-input')?.value || '').trim().toLowerCase();
+      if (!q) {
+        scrollToSection('destinations');
+        return;
+      }
+      const match = Object.keys(DESTINATIONS).find(k =>
+        k.includes(q) || DESTINATIONS[k].name.toLowerCase().includes(q)
+      );
+      if (match) {
+        selectDest(match);
+      } else {
+        showToast('Destination not found — showing all 8 towns.', 'info');
+        scrollToSection('destinations');
+      }
     }
 
     function openGuideBookingModal(defaultDest = '') {
