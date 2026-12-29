@@ -175,6 +175,7 @@
         <button onclick="openPhotosModal('all')" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Photos</button>
         <button onclick="openBudgetModal()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Budget</button>
         <button onclick="openChecklistModal()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">e-Visa</button>
+        <button onclick="scrollToSection('reviews')" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">Reviews</button>
         <button onclick="openSosModal()" class="no-glow px-3 py-2 rounded-xl hover:bg-emerald-50 dark:hover:bg-slate-800 text-emerald-700 dark:text-emerald-400 transition">SOS</button>
       </nav>
 
@@ -240,6 +241,7 @@
           <button onclick="openBudgetModal()" class="no-glow hover:text-emerald-400 transition">Trip Budget Calculator</button>
           <button onclick="openChecklistModal()" class="no-glow hover:text-emerald-400 transition">India e-Visa &amp; Checklist</button>
           <button onclick="openSosModal()" class="no-glow hover:text-emerald-400 transition">Emergency &amp; Foreigner SOS</button>
+          <button onclick="openPresentationModal(0)" class="no-glow text-emerald-400 hover:text-emerald-300 font-bold transition">How to Use / Project Presentation (PDF)</button>
         </div>
         <p class="text-[10px] text-slate-500 pt-2">
           Demo &amp; informational guide. Emergency numbers (112, 1363, 100, 108) are for reference only. Photos credited to Wikimedia Commons contributors.
@@ -1341,7 +1343,7 @@
         </section>
 
         <!-- VISITOR REVIEWS -->
-        <section class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
+        <section id="reviews" class="max-w-7xl mx-auto px-4 lg:px-6 pt-14 space-y-6">
           <div class="text-center max-w-2xl mx-auto space-y-2">
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Traveler Reviews</h2>
             <p class="text-xs sm:text-sm text-slate-500">Stories from guests who explored Tamil Nadu with WanderVista.</p>
@@ -1626,6 +1628,56 @@
       }
       showToast(`Demo request saved & opened in ${channel}!`);
       openGuideBookingModal(dest);
+    }
+
+    const PRESENTATION_SLIDES = [
+      { tag: 'Project Presentation & Overview', title: 'WanderVista: Tamil Nadu Heritage Tours', sub: 'End-to-end digital tourism guide for sacred towns, live GPS safety, and instant trip booking.', items: [] },
+      { tag: 'At a Glance', title: 'Platform Scope & Coverage', sub: 'Everything you need across Tamil Nadu in one app.', items: ['8 Sacred Towns', '40+ Nearby Places', '6 Languages (EN, தமிழ், FR, DE, ES, JA)', '24/7 SOS Support'] },
+      { tag: 'Problem vs Solution', title: 'Why WanderVista Matters', sub: 'Solving key traveler challenges.', items: ['Unified Hub: All 8 towns in one app (no scattered info).', '6 Languages: Instant English to Japanese support.', 'Live GPS SOS: One-tap hospitals, police & medicals.', 'Direct Booking: Instant WhatsApp and Email flow.'] },
+      { tag: 'Core Offerings', title: 'End-to-End Services', sub: 'Arranged by our local Tamil Nadu team.', items: ['Local Guides: Certified guides from ₹3,200/day.', 'Heritage Stays: Verified hotels from ₹2,400/night.', 'Airport Cabs: Private AC rides from ₹1,800/day.', '24/7 Concierge: Live WhatsApp travel support.'] },
+      { tag: 'Module 02', title: 'Sacred Destinations', sub: '8 Iconic Heritage Towns with timings, nearby places & local guides.', items: ['Thiruvannamalai, Thanjavur, Trichy, Kumbakonam', 'Madurai, Rameswaram, Kanchipuram, Mahabalipuram'] },
+      { tag: 'Destination Directory', title: '8 Iconic Heritage Towns', sub: 'Primary landmarks & guide rates.', items: ['Thiruvannamalai — Arunachaleswarar Temple (₹3,500/day)', 'Thanjavur — Brihadeeswarar Temple (₹3,500/day)', 'Trichy — Srirangam Temple (₹3,200/day)', 'Kumbakonam — Adi Kumbeswarar (₹3,200/day)', 'Madurai — Meenakshi Amman (₹3,500/day)', 'Rameswaram — Ramanathaswamy (₹3,500/day)', 'Kanchipuram — Ekambareswarar (₹3,200/day)', 'Mahabalipuram — Shore Temple (₹3,200/day)'] },
+      { tag: 'Built-In Utilities', title: 'Smart Travel Tools', sub: 'Interactive tools included inside the website.', items: ['Budget Calculator: Real-time USD, EUR, GBP, INR estimates.', 'e-Visa Checklist: Interactive passport and packing tracker.', 'Live Photo Gallery: Unique Wikimedia Commons lightbox browser.', 'Nearby Place Maps: Embedded Google Maps with history cards.', 'Theme Toggle: Midnight Navy dark and Mint light modes.'] },
+      { tag: 'Emergency & Foreigner SOS', title: 'One-Tap Safety Support', sub: '112 • 1363 • 100 • 108', items: ['Instant national emergency and tourist helpline integration with live GPS map.', 'Tap to copy Tamil survival phrases for local travel.'] },
+      { tag: 'User Journey', title: '4-Step Booking Flow', sub: 'How to use WanderVista easily.', items: ['1. Discover — Browse 8 towns and services.', '2. Estimate — Calculate cost in 4 currencies.', '3. Inquire — Send via WhatsApp or Email.', '4. Travel Safe — Use GPS SOS and e-Visa tools.'] },
+      { tag: 'Technology Stack', title: 'Frontend & Data Architecture', sub: 'Fast, lightweight & privacy-first.', items: ['Core UI: HTML5, Tailwind CSS, Lucide Icons.', 'Live APIs: Wikipedia, Wikimedia, Google Maps.', 'Privacy-First: Local-only browser storage sync.'] },
+      { tag: 'Traveler Story', title: 'Claire Dubois, France', sub: 'Verified Guest Review', items: ['“The WanderVista team arranged our hotel, airport cab, and Girivalam guide seamlessly!”'] },
+      { tag: 'WanderVista', title: 'Thank You!', sub: 'Questions & Live Demo', items: ['Use the top navigation bar or footer links anytime to explore destinations, calculate budgets, or book our team.'] }
+    ];
+
+    function openPresentationModal(idx = 0) {
+      const total = PRESENTATION_SLIDES.length;
+      const i = Math.max(0, Math.min(total - 1, idx));
+      const s = PRESENTATION_SLIDES[i];
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-emerald-100 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+          <div>
+            <h3 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-400">WanderVista — Project Presentation</h3>
+            <p class="text-xs text-slate-500">Page ${i + 1} of ${total} • How to Use &amp; Overview</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold">Print / PDF</button>
+            <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+        <div class="p-6 space-y-5">
+          <div class="rounded-2xl bg-gradient-to-br from-[#081220] to-emerald-950 border border-emerald-500/30 p-6 sm:p-8 text-white space-y-4 min-h-[260px] flex flex-col justify-center">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">${s.tag}</span>
+            <h2 class="mass-hero-title text-2xl sm:text-4xl text-white">${s.title}</h2>
+            <p class="text-xs sm:text-sm text-emerald-200/90">${s.sub}</p>
+            ${s.items.length ? `<ul class="space-y-2 pt-2 text-xs sm:text-sm text-slate-100">${s.items.map(item => `<li class="flex items-start gap-2.5"><span class="text-amber-400 font-black">•</span><span>${item}</span></li>`).join('')}</ul>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="openPresentationModal(${i - 1})" ${i === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">← Previous</button>
+            <div class="flex items-center gap-1.5">
+              ${PRESENTATION_SLIDES.map((_, dot) => `<button type="button" onclick="openPresentationModal(${dot})" class="no-glow w-2.5 h-2.5 rounded-full ${dot === i ? 'bg-emerald-500 scale-110' : 'bg-slate-600'}" title="Page ${dot + 1}"></button>`).join('')}
+            </div>
+            <button type="button" onclick="openPresentationModal(${i + 1})" ${i === total - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold disabled:opacity-40">Next →</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
